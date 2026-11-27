@@ -1,0 +1,31 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL,
+  username_lc TEXT NOT NULL UNIQUE,
+  verifier_hash TEXT NOT NULL,
+  kdf_iterations INTEGER NOT NULL DEFAULT 310000,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS marks (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  sid TEXT NOT NULL,
+  watched INTEGER NOT NULL DEFAULT 1,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, sid)
+);
+CREATE INDEX IF NOT EXISTS idx_marks_user ON marks(user_id);
+
+CREATE TABLE IF NOT EXISTS throttle (
+  k TEXT PRIMARY KEY,
+  fails INTEGER NOT NULL DEFAULT 0,
+  window_start INTEGER NOT NULL
+);

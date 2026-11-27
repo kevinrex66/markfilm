@@ -1,0 +1,8 @@
+name = "tspdt-watchlist"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "tspdt_users"
+database_name = "tspdt-users"
+database_id = "01c93279-3c38-4f48-88c8-973706e24a34"
