@@ -1,0 +1,496 @@
+<!-- ======================= DEMO 控制台（评审专用） ======================= -->
+<div class="demo" id="demoBar">
+  <button class="demo-pill" id="demoPill" type="button" aria-expanded="false">
+    <span class="dot"></span>DEMO
+  </button>
+  <div class="demo-panel" id="demoPanel" hidden>
+    <h4>评审控制台</h4>
+    <div class="demo-row">
+      <label>视图</label>
+      <div class="demo-seg" id="demo-view">
+        <button type="button" data-v="app" class="on">应用</button>
+        <button type="button" data-v="guide">组件册</button>
+      </div>
+    </div>
+    <div class="demo-row">
+      <label>登录态</label>
+      <div class="demo-seg" id="demo-login">
+        <button type="button" data-v="guest" class="on">游客</button>
+        <button type="button" data-v="user">林晚</button>
+      </div>
+    </div>
+    <div class="demo-row">
+      <label>主题</label>
+      <div class="demo-seg" id="demo-theme">
+        <button type="button" data-v="paper" class="on">白</button>
+        <button type="button" data-v="ink">墨</button>
+      </div>
+    </div>
+    <div class="demo-row">
+      <label>视口</label>
+      <div class="demo-seg" id="demo-vp">
+        <button type="button" data-v="desk" class="on">桌面</button>
+        <button type="button" data-v="phone">手机</button>
+      </div>
+    </div>
+    <div class="demo-row">
+      <label>场景</label>
+      <select id="demoScene">
+        <option value="">默认</option>
+        <option value="empty">空结果</option>
+        <option value="detail">档案详情</option>
+        <option value="auth">阅览证</option>
+        <option value="import">调档导入</option>
+        <option value="stamp">标记演示</option>
+        <option value="profile">个人空间</option>
+      </select>
+    </div>
+    <div class="demo-hint">评审脚手架：仅用于切换状态，不会出现在正式页面。</div>
+  </div>
+</div>
+
+<div class="frame-label">VIEWPORT · 390</div>
+
+<!-- ======================= 应用 ======================= -->
+<div class="app" id="app">
+
+  <header class="mast wrap">
+    <div class="mast-rule"></div>
+    <div class="mast-top">
+      <div class="brand">
+        <span class="brand-seal serif">卷</span>
+        <span class="brand-word">
+          <span class="brand-cn">影卷</span>
+          <span class="brand-lat">Cinefold</span>
+        </span>
+        <span class="brand-tag mono">观影档案馆</span>
+      </div>
+      <div class="account" id="account"></div>
+    </div>
+
+    <nav class="vol-tabs" id="volTabs" aria-label="片单卷宗"></nav>
+
+    <div class="hero">
+      <div class="hero-kicker">
+        <span class="kicker-mono" id="heroKicker">卷壹 · 正典档案 — TSPDT 1000 GREATEST FILMS</span>
+        <span class="kicker-sub" id="heroKickerSub">2025 年 1 月版</span>
+      </div>
+      <div class="hero-line">
+        <h1 class="hero-title" id="heroTitle">TSPDT</h1>
+        <span class="hero-seal" id="heroSeal" aria-hidden="true">正典</span>
+      </div>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="ledger" id="stats"></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="homeView">
+    <section class="explorer" id="explorer">
+      <div class="sec-head">
+        <h2>馆藏构成 <span class="lat">Collection Profile</span></h2>
+        <button class="sec-collapse" id="explorerToggle" type="button" aria-expanded="true">收起</button>
+      </div>
+      <div class="explorer-body" id="explorerBody">
+        <div class="notes" id="notes"></div>
+        <div class="panels">
+          <div class="panel s12">
+            <div class="panel-h">
+              <h3>类型 <span class="lat">Genres</span></h3>
+              <span class="ph-note">点击条形筛选，再点取消</span>
+            </div>
+            <div class="bars-two" id="bars-genre" data-dim="genre"></div>
+          </div>
+          <div class="panel s5">
+            <div class="panel-h">
+              <h3>年代 <span class="lat">Decades</span></h3>
+              <div class="seg" id="time-seg">
+                <button type="button" data-view="decade" class="on">年代</button>
+                <button type="button" data-view="year">年份</button>
+              </div>
+            </div>
+            <div class="decades" id="bars-decade" data-dim="decade"></div>
+          </div>
+          <div class="panel s7">
+            <div class="panel-h">
+              <h3>国家 / 地区 <span class="lat">Countries</span></h3>
+              <span class="ph-note">Top 10 · 完整列表见检索台</span>
+            </div>
+            <div class="bars" id="bars-country" data-dim="country"></div>
+          </div>
+          <div class="panel s12">
+            <div class="panel-h">
+              <h3>导演 <span class="lat">Directors</span></h3>
+              <span class="ph-note">高频导演 Top 15 · 全部导演见检索台</span>
+            </div>
+            <div class="bars-two" id="bars-director" data-dim="director"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="ico" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="4.4"/><path d="M9.4 9.4 13 13"/>
+          </svg>
+        </span>
+        <input id="q" type="search" placeholder="检索 片名 / 导演 / 演员 / 类型 / 年份" autocomplete="off" spellcheck="false" aria-label="检索片库">
+      </div>
+      <div class="seg" id="status-seg" role="group" aria-label="观看状态">
+        <button type="button" data-status="unwatched" class="on">未看<b id="n-unwatched">0</b></button>
+        <button type="button" data-status="watched">已看<b id="n-watched">0</b></button>
+        <button type="button" data-status="all">全部</button>
+      </div>
+      <select id="sel-year" aria-label="按年份筛选"></select>
+      <select id="sel-director" aria-label="按导演筛选"></select>
+      <select id="sel-country" aria-label="按国家筛选"></select>
+      <select id="sel-sort" aria-label="排序">
+        <option value="rank">按卷内名次</option>
+        <option value="year-desc">年份：新 → 旧</option>
+        <option value="year-asc">年份：旧 → 新</option>
+        <option value="rating">评分：高 → 低</option>
+        <option value="title">片名</option>
+      </select>
+      <button id="reset" class="btn btn-line" type="button">重置</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="result-line">
+      <span id="count"></span>
+      <span>点击卡片查阅档案</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <svg width="120" height="86" viewBox="0 0 120 86" fill="none" stroke="var(--ink3)" stroke-width="1.3">
+        <path d="M14 30h92v44a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V30Z"/>
+        <path d="M14 30 22 12h76l8 18" stroke-dasharray="3 3"/>
+        <path d="M32 30v-8h44v8" />
+        <path d="M26 46h34M26 55h26M26 64h18" stroke="var(--seal)" stroke-width="1.6"/>
+        <circle cx="92" cy="56" r="9" stroke="var(--seal)"/>
+        <path d="M88 56h8M92 52v8" stroke="var(--seal)"/>
+      </svg>
+      <h3>档案盒是空的</h3>
+      <p id="empty-text">当前检索条件下没有影片。试试放宽筛选，或重置检索。</p>
+      <button class="btn btn-seal" type="button" onclick="resetAll()">重置检索</button>
+    </div>
+  </main>
+
+  <main class="wrap profile" id="profileView" hidden>
+    <div class="prof-band">
+      <div class="prof-id">
+        <div class="prof-seal serif" id="profSeal">卷</div>
+        <div>
+          <div class="prof-kicker">Reader Card · 观影档案</div>
+          <h1 class="prof-name" id="profName">—</h1>
+          <div class="prof-sub" id="profCert"></div>
+        </div>
+      </div>
+      <div class="prof-mile" id="profMilestones"></div>
+      <div class="prof-actions">
+        <button class="btn btn-line" type="button" id="profBack">← 返回馆藏</button>
+      </div>
+    </div>
+
+    <div class="panels" style="margin-top:16px">
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>总进度 <span class="lat">Overall</span></h3>
+          <span class="ph-note">点击卷宗，查看该卷的看片进度</span>
+        </div>
+        <div class="prof-total">
+          <div>
+            <div class="big-n"><b id="profWatched">0</b><span>/ <span id="profAll">0</span> 部已看</span></div>
+            <div class="big-bar"><i id="profBar" style="width:0"></i></div>
+            <div class="big-cap mono" id="profCap"></div>
+          </div>
+          <div class="prof-cats" id="profCats"></div>
+        </div>
+      </div>
+
+      <div class="panel s5">
+        <div class="panel-h">
+          <h3>年代 <span class="lat">Decades</span></h3>
+          <span class="ph-note">已看影片的年代落点</span>
+        </div>
+        <div class="decades" id="prof-decade"></div>
+      </div>
+      <div class="panel s7">
+        <div class="panel-h">
+          <h3>国家 / 地区 <span class="lat">Countries</span></h3>
+          <span class="ph-note">已看影片 Top 8</span>
+        </div>
+        <div class="bars" id="prof-country"></div>
+      </div>
+
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>导演 <span class="lat">Directors</span></h3>
+          <span class="ph-note">已看影片 Top 12 · 你的作者地图</span>
+        </div>
+        <div class="bars-two" id="prof-director"></div>
+      </div>
+
+      <div class="panel s7">
+        <div class="panel-h">
+          <h3>观影日志 <span class="lat">Viewing Log</span></h3>
+          <span class="ph-note" id="profRecentNote"></span>
+        </div>
+        <div class="timeline" id="profLog"></div>
+      </div>
+      <div class="panel s5">
+        <div class="panel-h">
+          <h3>阅览注记 <span class="lat">Marginalia</span></h3>
+        </div>
+        <div class="notes one" id="profNotes"></div>
+      </div>
+
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>已看片目 <span class="lat">Watched</span></h3>
+          <button class="btn btn-line" type="button" id="profAllBtn" style="padding:6px 11px">查看全部 →</button>
+        </div>
+        <div class="grid prof-grid" id="profGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon wrap">
+    <div class="colo-grid">
+      <div class="colo-col">
+        <div class="colo-mark">Cinefold · 影卷 — 观影档案馆</div>
+        <p class="colo-p">数据来源：TSPDT 1000、戛纳金棕榈、奥斯卡最佳影片、威尼斯金狮、视与听 2022、Letterboxd Top 500 与豆瓣电影。</p>
+      </div>
+      <div class="colo-col">
+        <div class="colo-mark">阅览说明</div>
+        <p class="colo-p">浏览无须登录；看过的影片标记「看过」，进度保存在账号中、跨设备同步。密码不落明文。断网时仍可翻阅片库与海报。</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================= 组件册 ======================= -->
+<div class="guide" id="guide" hidden>
+  <div class="guide-head">
+    <div class="guide-kicker">Design System · Review Draft</div>
+    <h1>组件册 <span style="font:400 .5em var(--mono);letter-spacing:.2em;color:var(--ink3)">v0.1</span></h1>
+    <p class="guide-sub">「放映档案馆」方向的可复用件：白纸、墨黑、橄榄印。全部组件在「白 / 墨」两种主题下可用；下拉控制台可切换主题与视口查验。</p>
+  </div>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">01</span><h2>色板</h2><span class="lat">Palette</span></div>
+    <p class="g-note">白主题为基准；墨主题覆写同名令牌：canvas #14160F · card #1B1E14 · ink #E9EADD · seal #9CB465。</p>
+    <div class="swatches">
+      <div class="sw"><div class="sw-chip" style="background:#f5f5f1"></div><div class="sw-meta"><div class="sw-name">canvas 画布白</div><div class="sw-hex">#F5F5F1</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#ffffff"></div><div class="sw-meta"><div class="sw-name">card 卡片白</div><div class="sw-hex">#FFFFFF</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#ecece7"></div><div class="sw-meta"><div class="sw-name">well 凹槽灰</div><div class="sw-hex">#ECECE7</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#191b15"></div><div class="sw-meta"><div class="sw-name">ink 主墨</div><div class="sw-hex">#191B15</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#4c5142"></div><div class="sw-meta"><div class="sw-name">ink2 次墨</div><div class="sw-hex">#4C5142</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#767b6a"></div><div class="sw-meta"><div class="sw-name">ink3 弱墨</div><div class="sw-hex">#767B6A</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#5a6b2f"></div><div class="sw-meta"><div class="sw-name">seal 橄榄印</div><div class="sw-hex">#5A6B2F</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#46551f"></div><div class="sw-meta"><div class="sw-name">seal-deep 印泥深</div><div class="sw-hex">#46551F</div></div></div>
+      <div class="sw"><div class="sw-chip" style="background:#6d7a45"></div><div class="sw-meta"><div class="sw-name">brass 评分绿</div><div class="sw-hex">#6D7A45</div></div></div>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">02</span><h2>字体</h2><span class="lat">Type</span></div>
+    <p class="g-note">三套系统字：宋（标题/片名）、等宽（编号/标签/按钮）、黑体（正文）。零网络字体，离线可用。</p>
+    <div class="type-ramp">
+      <div class="tr-row"><span class="tr-tag">Display · Serif</span><span style="font:700 44px/1.1 var(--serif);letter-spacing:.01em">影史千佳</span><span style="font:700 44px/1.1 var(--serif)">TSPDT</span></div>
+      <div class="tr-row"><span class="tr-tag">Title · Serif</span><span style="font:600 16px/1.4 var(--serif)">馆藏构成 · 档案卡标题 14px</span></div>
+      <div class="tr-row"><span class="tr-tag">Body · Sans</span><span style="font:13px/1.7 var(--sans);color:var(--ink2)">正文：浏览无须登录，看过的影片标记「看过」，进度即刻入档。</span></div>
+      <div class="tr-row"><span class="tr-tag">Mono · Label</span><span class="mono" style="font-size:10px;letter-spacing:.24em;color:var(--ink3)">CINEFOLD ARCHIVE · NO.0001 · 2025 TSPDT</span></div>
+      <div class="tr-row"><span class="tr-tag">Mono · Numeral</span><span class="mono" style="font-size:23px;font-weight:600">1000 / 8.58 / 1902–2021</span></div>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">03</span><h2>标记与按钮</h2><span class="lat">Marks &amp; Buttons</span></div>
+    <p class="g-note">「看过」标记以档案印样式呈现：竖排双框，带 0.34s 砸下动画；再点一下即可撤销。</p>
+    <div class="comp-grid">
+      <div class="spec"><span class="spec-label">Stamp 已看标记</span><div class="spec-pad" style="display:flex;gap:26px;align-items:center;justify-content:center;padding:26px 0 20px">
+        <span class="stamp" style="position:static;display:grid;width:34px;padding:8px 0;font-size:14px">已看</span>
+        <span class="stamp" style="position:static;display:grid;width:44px;padding:11px 0;font-size:18px">已看</span>
+      </div></div>
+      <div class="spec"><span class="spec-label">Buttons 按钮</span><div class="spec-pad comp-row" style="padding-top:22px">
+        <button class="btn btn-seal" type="button">标记看过</button>
+        <button class="btn btn-line" type="button">按钮描边</button>
+        <button class="btn btn-text" type="button">文字按钮</button>
+      </div></div>
+      <div class="spec"><span class="spec-label">Mark Btn 标记按钮</span><div class="spec-pad comp-row" style="padding-top:22px">
+        <button class="stamp-btn on" type="button">已看</button>
+        <button class="stamp-btn" type="button">标记为已看</button>
+      </div></div>
+      <div class="spec"><span class="spec-label">Watch Toggle 角标</span><div class="spec-pad" style="position:relative;height:74px;background:var(--well);border-radius:2px;overflow:hidden">
+        <span class="watch-tgl" style="position:absolute">看过</span>
+        <span class="watch-tgl" style="position:absolute;left:auto;right:84px">已看</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">04</span><h2>表单</h2><span class="lat">Forms</span></div>
+    <div class="comp-grid">
+      <div class="spec"><span class="spec-label">Search 检索</span><div class="spec-pad" style="padding-top:20px">
+        <div class="search" style="flex:none"><span class="ico"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4.4"/><path d="M9.4 9.4 13 13"/></svg></span><input placeholder="检索 片名 / 导演 / 演员…" aria-label="示例检索框"></div>
+      </div></div>
+      <div class="spec"><span class="spec-label">Select 下拉</span><div class="spec-pad" style="padding-top:20px">
+        <select aria-label="示例下拉"><option>全部年份</option></select>
+      </div></div>
+      <div class="spec"><span class="spec-label">Field 划线输入</span><div class="spec-pad" style="padding-top:16px">
+        <label class="f-field"><span class="flabel">用户名</span><input placeholder="2–20 位，支持中文" aria-label="示例输入"></label>
+      </div></div>
+      <div class="spec"><span class="spec-label">Seg 分段</span><div class="spec-pad" style="padding-top:20px">
+        <div class="seg"><button type="button" class="on">未看<b>882</b></button><button type="button">已看<b>118</b></button><button type="button">全部</button></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">05</span><h2>标签与徽章</h2><span class="lat">Tags &amp; Badges</span></div>
+    <div class="spec"><span class="spec-label">Tags · Chip · Rate</span><div class="spec-pad comp-row" style="padding-top:20px">
+      <span class="tag">剧情</span><span class="tag">悬疑</span><span class="tag">黑色电影</span>
+      <span class="rate"><span class="star">★</span>9.2</span>
+      <span class="chip">导演：希区柯克 <span class="x">×</span></span>
+      <span class="chip">类型：悬疑 <span class="x">×</span></span>
+      <span class="mono" style="font-size:10px;letter-spacing:.12em;color:var(--seal)">No.0001</span>
+    </div></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">06</span><h2>档案卡</h2><span class="lat">Archive Card</span></div>
+    <p class="g-note">卡面：编号条 + 裁切角标 + 海报；已看：降饱和 + 落印。悬停上浮 2px。</p>
+    <div class="comp-row" style="align-items:flex-start"><div id="guideCards" style="display:flex;gap:14px;flex-wrap:wrap"></div></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">07</span><h2>图表</h2><span class="lat">Charts</span></div>
+    <p class="g-note">条形用「斜纹印泥」，选中转实底朱砂；年代柱为墨柱，选朱。</p>
+    <div class="spec"><span class="spec-label">Bar Row</span><div class="spec-pad" style="padding-top:18px;max-width:420px">
+      <div class="bars">
+        <div class="bar-row"><span class="lbl">剧情</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="num">779</span></div>
+        <div class="bar-row"><span class="lbl">爱情</span><span class="track"><span class="fill" style="width:32%"></span></span><span class="num">248</span></div>
+        <div class="bar-row"><span class="lbl">喜剧</span><span class="track"><span class="fill" style="width:24%"></span></span><span class="num">186</span></div>
+        <div class="bar-row active"><span class="lbl">悬疑</span><span class="track"><span class="fill" style="width:14%"></span></span><span class="num">109</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">08</span><h2>档案行与弹层</h2><span class="lat">Record Rows</span></div>
+    <div class="spec"><span class="spec-label">Dotted Leader Fields</span><div class="spec-pad" style="padding-top:18px;max-width:460px">
+      <div class="fields" style="margin:0">
+        <div class="field-row"><span class="k">导演</span><span class="ldr"></span><span class="v">奥逊·威尔斯</span></div>
+        <div class="field-row"><span class="k">主演</span><span class="ldr"></span><span class="v">奥逊·威尔斯 / 约瑟夫·科顿</span></div>
+        <div class="field-row"><span class="k">类型</span><span class="ldr"></span><span class="v">剧情 / 悬疑</span></div>
+        <div class="field-row"><span class="k">国家</span><span class="ldr"></span><span class="v">美国</span></div>
+      </div>
+    </div></div>
+    <div class="spec" style="margin-top:12px"><span class="spec-label">Toast 纸笺</span><div class="spec-pad" style="padding-top:18px">
+      <div class="toast show" style="position:static;transform:none;max-width:none;margin:0">
+        <span>《公民凯恩》已标记看过</span><button type="button">撤销</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="g-sec">
+    <div class="g-sec-h"><span class="idx">09</span><h2>空态</h2><span class="lat">Empty State</span></div>
+    <div class="spec"><div class="empty" style="padding:34px 16px 30px">
+      <svg width="96" height="70" viewBox="0 0 120 86" fill="none" stroke="var(--ink3)" stroke-width="1.3">
+        <path d="M14 30h92v44a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V30Z"/>
+        <path d="M14 30 22 12h76l8 18" stroke-dasharray="3 3"/>
+        <path d="M32 30v-8h44v8"/>
+        <path d="M26 46h34M26 55h26M26 64h18" stroke="var(--seal)" stroke-width="1.6"/>
+        <circle cx="92" cy="56" r="9" stroke="var(--seal)"/>
+        <path d="M88 56h8M92 52v8" stroke="var(--seal)"/>
+      </svg>
+      <h3>档案盒是空的</h3>
+      <p>当前检索条件下没有影片。试试放宽筛选，或重置检索。</p>
+    </div></div>
+  </section>
+</div>
+
+<!-- ======================= 弹层 ======================= -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-mask" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="影片档案">
+    <button class="modal-x" data-close aria-label="关闭">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="modal" id="auth" aria-hidden="true">
+  <div class="modal-mask" data-auth-close></div>
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="阅览证">
+    <button class="modal-x" data-auth-close aria-label="关闭">×</button>
+    <div class="sheet-head">
+      <div class="sheet-seal serif">阅</div>
+      <h2 id="auth-title">阅览证</h2>
+      <p>登录或新办 · 你的看过记录只属于你 · 跨设备同步</p>
+    </div>
+    <div class="seg sheet-tabs" id="auth-tabs">
+      <button type="button" data-auth-tab="login" class="on">登录</button>
+      <button type="button" data-auth-tab="register">新办</button>
+    </div>
+    <div class="sheet-body" id="auth-body">
+      <form id="auth-form" autocomplete="on">
+        <label class="f-field"><span class="flabel">用户名</span>
+          <input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="2–20 位，支持中文"></label>
+        <label class="f-field"><span class="flabel">密码</span>
+          <input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="至少 8 位"></label>
+        <label class="f-field confirm-row"><span class="flabel">确认密码</span>
+          <input name="confirm" type="password" minlength="8" placeholder="再输入一次"></label>
+        <button class="btn btn-seal sheet-submit" type="submit" id="auth-submit">登录</button>
+        <p class="sheet-err" id="auth-err"></p>
+      </form>
+      <p class="sheet-note">密码只在本浏览器内做不可逆处理，服务器不保存明文。</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="import" aria-hidden="true">
+  <div class="modal-mask" data-import-close></div>
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="调档：导入豆瓣已看">
+    <button class="modal-x" type="button" data-import-close aria-label="关闭">×</button>
+    <div class="sheet-head">
+      <div class="sheet-seal serif">档</div>
+      <h2>调档</h2>
+      <p>读取公开的豆瓣「看过」 · 匹配馆藏 · 一键标记</p>
+    </div>
+    <div class="sheet-body">
+      <div id="import-step-uid">
+        <label class="f-field"><span class="flabel">豆瓣 ID 或主页链接</span>
+          <input id="import-uid" autocomplete="off" spellcheck="false" placeholder="例：ahbei 或 douban.com/people/…"></label>
+        <p class="sheet-note" style="text-align:left;margin:0 0 16px">需要「看过」对所有人可见。只读取匹配项，不会改动豆瓣数据；被豆瓣匿名隐藏的条目会在结果里列出，供你手动勾选。</p>
+        <button class="btn btn-seal sheet-submit" type="button" id="import-scan">开始调档</button>
+        <p class="sheet-err" id="import-err"></p>
+      </div>
+      <div id="import-step-progress" hidden>
+        <div class="prog-track"><span id="import-bar"></span></div>
+        <p class="imp-status" id="import-status" aria-live="polite">正在查阅…</p>
+        <button class="btn btn-line" type="button" id="import-cancel">取消</button>
+      </div>
+      <div id="import-step-result" hidden>
+        <p class="imp-status" id="import-result-text"></p>
+        <ul class="imp-list" id="import-list"></ul>
+        <div class="imp-hidden" id="import-hidden" hidden>
+          <p class="imp-hidden-h" id="import-hidden-h"></p>
+          <div class="imp-hidden-list" id="import-hidden-list"></div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-seal sheet-submit" type="button" id="import-confirm">标记</button>
+          <button class="btn btn-line" type="button" data-import-close>取消</button>
+        </div>
+        <p class="sheet-err" id="import-result-err"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo">撤销</button>
+</div>

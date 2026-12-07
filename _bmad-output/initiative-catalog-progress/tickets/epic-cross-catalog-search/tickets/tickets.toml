@@ -1,0 +1,13 @@
+# Story breakdown for epic-cross-catalog-search; table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Search across all catalogs"
+description = "输入搜索词时跨 6 个官方片单检索电影，结果去重并标注所属片单；清空后恢复当前片单。"
+verify = "在任一非当前片单中找一部独有电影，搜索能命中并显示片单标记；同一电影只出现一次；清空后回到当前片单；390px 无横向溢出。"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

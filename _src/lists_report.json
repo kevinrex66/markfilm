@@ -1,0 +1,4038 @@
+{
+ "palme": {
+  "entries": 86,
+  "resolved": 86,
+  "unique_sids": 86,
+  "by_source": {
+   "award": 86,
+   "library": 0,
+   "search": 0,
+   "wikidata+zh": 0,
+   "mirror": 0
+  },
+  "unresolved": [],
+  "review": []
+ },
+ "oscar": {
+  "entries": 99,
+  "resolved": 99,
+  "unique_sids": 99,
+  "by_source": {
+   "award": 99,
+   "library": 0,
+   "search": 0,
+   "wikidata+zh": 0,
+   "mirror": 0
+  },
+  "unresolved": [],
+  "review": []
+ },
+ "venice": {
+  "entries": 71,
+  "resolved": 71,
+  "unique_sids": 71,
+  "by_source": {
+   "award": 69,
+   "library": 0,
+   "search": 2,
+   "wikidata+zh": 0,
+   "mirror": 0
+  },
+  "unresolved": [],
+  "review": []
+ },
+ "sight_sound": {
+  "entries": 99,
+  "resolved": 99,
+  "unique_sids": 99,
+  "by_source": {
+   "award": 0,
+   "library": 0,
+   "search": 0,
+   "wikidata+zh": 0,
+   "mirror": 99
+  },
+  "unresolved": [],
+  "review": []
+ },
+ "letterboxd": {
+  "entries": 495,
+  "resolved": 495,
+  "unique_sids": 495,
+  "by_source": {
+   "award": 0,
+   "library": 0,
+   "search": 0,
+   "wikidata+zh": 0,
+   "mirror": 495
+  },
+  "unresolved": [],
+  "review": [
+   {
+    "rank": 1,
+    "title": "切腹",
+    "year": 1962,
+    "sid": "1304920",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 2,
+    "title": "人间的条件(第五、六部)",
+    "year": 1961,
+    "sid": "1441039",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 3,
+    "title": "十二怒汉",
+    "year": 1957,
+    "sid": "1293182",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 4,
+    "title": "自己去看",
+    "year": 1985,
+    "sid": "1422186",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 5,
+    "title": "天国与地狱",
+    "year": 1963,
+    "sid": "1293663",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 6,
+    "title": "七武士",
+    "year": 1954,
+    "sid": "1295399",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 7,
+    "title": "肖申克的救赎",
+    "year": 1994,
+    "sid": "1292052",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 8,
+    "title": "教父2",
+    "year": 1974,
+    "sid": "1299131",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 9,
+    "title": "人间的条件(第一、二部)",
+    "year": 1959,
+    "sid": "1298561",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 10,
+    "title": "上帝之城",
+    "year": 2002,
+    "sid": "1292208",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 11,
+    "title": "指环王3：王者无敌",
+    "year": 2003,
+    "sid": "1291552",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 12,
+    "title": "辛德勒的名单",
+    "year": 1993,
+    "sid": "1295124",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 13,
+    "title": "一一",
+    "year": 2000,
+    "sid": "1292434",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 14,
+    "title": "生之欲",
+    "year": 1952,
+    "sid": "1293847",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 15,
+    "title": "天堂电影院",
+    "year": 1988,
+    "sid": "1291828",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 16,
+    "title": "寄生虫",
+    "year": 2019,
+    "sid": "27010768",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 17,
+    "title": "黄金三镖客",
+    "year": 1966,
+    "sid": "1401118",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 18,
+    "title": "教父",
+    "year": 1972,
+    "sid": "1291841",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 19,
+    "title": "乱",
+    "year": 1985,
+    "sid": "1296196",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 20,
+    "title": "怒火青春",
+    "year": 1995,
+    "sid": "1306449",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 21,
+    "title": "洞",
+    "year": 1960,
+    "sid": "1424334",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 22,
+    "title": "秋日奏鸣曲",
+    "year": 1978,
+    "sid": "1297268",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 23,
+    "title": "蝙蝠侠：黑暗骑士",
+    "year": 2008,
+    "sid": "1851857",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 24,
+    "title": "牯岭街少年杀人事件",
+    "year": 1991,
+    "sid": "1292329",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 25,
+    "title": "人间的条件(第三、四部)",
+    "year": 1959,
+    "sid": "1441038",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 26,
+    "title": "萤火虫之墓",
+    "year": 1988,
+    "sid": "1293318",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 27,
+    "title": "新世纪福音战士剧场版：Air/真心为你",
+    "year": 1997,
+    "sid": "1308892",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 28,
+    "title": "阿尔及尔之战",
+    "year": 1966,
+    "sid": "1419005",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 29,
+    "title": "我是古巴",
+    "year": 1964,
+    "sid": "1432669",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 30,
+    "title": "好家伙",
+    "year": 1990,
+    "sid": "1292268",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 31,
+    "title": "雁南飞",
+    "year": 1957,
+    "sid": "1302077",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 32,
+    "title": "血色将至",
+    "year": 2007,
+    "sid": "1945780",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 33,
+    "title": "星际穿越",
+    "year": 2014,
+    "sid": "1889243",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 34,
+    "title": "焦土之城",
+    "year": 2010,
+    "sid": "4935242",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 35,
+    "title": "砂之女",
+    "year": 1964,
+    "sid": "1295812",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 36,
+    "title": "生活多美好",
+    "year": 1946,
+    "sid": "1293749",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 37,
+    "title": "光荣之路",
+    "year": 1957,
+    "sid": "1292969",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 38,
+    "title": "指环王2：双塔奇兵",
+    "year": 2002,
+    "sid": "1291572",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 39,
+    "title": "安德烈·卢布廖夫",
+    "year": 1966,
+    "sid": "1298248",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 40,
+    "title": "日落大道",
+    "year": 1950,
+    "sid": "1298733",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 41,
+    "title": "现代启示录",
+    "year": 1979,
+    "sid": "1292260",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 42,
+    "title": "千与千寻",
+    "year": 2001,
+    "sid": "1291561",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 43,
+    "title": "上升",
+    "year": 1977,
+    "sid": "1303255",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 44,
+    "title": "东京物语",
+    "year": 1953,
+    "sid": "1291568",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 45,
+    "title": "桃色公寓",
+    "year": 1960,
+    "sid": "1394218",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 46,
+    "title": "燃烧女子的肖像",
+    "year": 2019,
+    "sid": "30257175",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 47,
+    "title": "爆裂鼓手",
+    "year": 2014,
+    "sid": "25773932",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 48,
+    "title": "杀人回忆",
+    "year": 2003,
+    "sid": "1300299",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 49,
+    "title": "阿拉伯的劳伦斯",
+    "year": 1962,
+    "sid": "1292349",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 50,
+    "title": "圣女贞德蒙难记",
+    "year": 1928,
+    "sid": "1293783",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 51,
+    "title": "摇摆少女",
+    "year": 2004,
+    "sid": "1361254",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 52,
+    "title": "美丽人生",
+    "year": 1997,
+    "sid": "1292063",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 53,
+    "title": "无人知晓",
+    "year": 2004,
+    "sid": "1292337",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 54,
+    "title": "控方证人",
+    "year": 1957,
+    "sid": "1296141",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 55,
+    "title": "巴里·林登",
+    "year": 1975,
+    "sid": "1292472",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 56,
+    "title": "红菱艳",
+    "year": 1948,
+    "sid": "1299204",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 57,
+    "title": "欣德·拉贾布之声",
+    "year": 2025,
+    "sid": "37445715",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 58,
+    "title": "钢琴家",
+    "year": 2002,
+    "sid": "1296736",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 59,
+    "title": "霸王别姬",
+    "year": 1993,
+    "sid": "1291546",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 60,
+    "title": "星球大战2：帝国反击战",
+    "year": 1980,
+    "sid": "1296528",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 61,
+    "title": "特写",
+    "year": 1990,
+    "sid": "1303521",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 62,
+    "title": "山椒大夫",
+    "year": 1954,
+    "sid": "1303573",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 63,
+    "title": "蜘蛛侠：纵横宇宙",
+    "year": 2023,
+    "sid": "30391186",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 64,
+    "title": "芬妮与亚历山大",
+    "year": 1982,
+    "sid": "1292784",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 65,
+    "title": "醉酒的女人",
+    "year": 1974,
+    "sid": "1293525",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 66,
+    "title": "一次别离",
+    "year": 2011,
+    "sid": "5964718",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 67,
+    "title": "幽灵公主",
+    "year": 1997,
+    "sid": "1297359",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 68,
+    "title": "为所应为",
+    "year": 1989,
+    "sid": "1293958",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 69,
+    "title": "蜘蛛侠：平行宇宙",
+    "year": 2018,
+    "sid": "26374197",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 70,
+    "title": "爱的曝光",
+    "year": 2008,
+    "sid": "2361266",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 71,
+    "title": "小姐",
+    "year": 2016,
+    "sid": "25977027",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 72,
+    "title": "指环王1：护戒使者",
+    "year": 2001,
+    "sid": "1291571",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 73,
+    "title": "心灵捕手",
+    "year": 1997,
+    "sid": "1292656",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 74,
+    "title": "西部往事",
+    "year": 1968,
+    "sid": "1293394",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 75,
+    "title": "纸月亮",
+    "year": 1973,
+    "sid": "1303357",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 76,
+    "title": "卡比利亚之夜",
+    "year": 1957,
+    "sid": "1294781",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 77,
+    "title": "潜行者",
+    "year": 1979,
+    "sid": "1295656",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 78,
+    "title": "七宗罪",
+    "year": 1995,
+    "sid": "1292223",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 79,
+    "title": "大象席地而坐",
+    "year": 2018,
+    "sid": "27172891",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 80,
+    "title": "红胡子",
+    "year": 1965,
+    "sid": "1296679",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 81,
+    "title": "大树之歌",
+    "year": 1959,
+    "sid": "1295720",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 82,
+    "title": "焦点新闻",
+    "year": 1969,
+    "sid": "1299026",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 83,
+    "title": "沙丘2",
+    "year": 2024,
+    "sid": "35575567",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 84,
+    "title": "未麻的部屋",
+    "year": 1997,
+    "sid": "1395091",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 85,
+    "title": "飞越疯人院",
+    "year": 1975,
+    "sid": "1292224",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 86,
+    "title": "花样年华",
+    "year": 2000,
+    "sid": "1291557",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 87,
+    "title": "纽伦堡的审判",
+    "year": 1961,
+    "sid": "1292589",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 88,
+    "title": "假面",
+    "year": 1966,
+    "sid": "1294438",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 89,
+    "title": "莫扎特传",
+    "year": 1984,
+    "sid": "1293399",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 90,
+    "title": "姥姥的外孙",
+    "year": 2024,
+    "sid": "36328210",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 91,
+    "title": "无耻混蛋",
+    "year": 2009,
+    "sid": "1438652",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 92,
+    "title": "恐惧的代价",
+    "year": 1953,
+    "sid": "1299932",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 93,
+    "title": "彗星美人",
+    "year": 1950,
+    "sid": "1401385",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 94,
+    "title": "何处是我朋友的家",
+    "year": 1987,
+    "sid": "1301897",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 95,
+    "title": "婚姻生活",
+    "year": 1973,
+    "sid": "1292981",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 96,
+    "title": "后窗",
+    "year": 1954,
+    "sid": "1299080",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 97,
+    "title": "哈尔的移动城堡",
+    "year": 2004,
+    "sid": "1308807",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 98,
+    "title": "撒旦探戈",
+    "year": 1994,
+    "sid": "1422088",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 99,
+    "title": "德州巴黎",
+    "year": 1984,
+    "sid": "1302061",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 101,
+    "title": "老男孩",
+    "year": 2003,
+    "sid": "1308865",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 102,
+    "title": "福尔摩斯二世",
+    "year": 1924,
+    "sid": "1303408",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 103,
+    "title": "死亡诗社",
+    "year": 1989,
+    "sid": "1291548",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 104,
+    "title": "如此美好的一天",
+    "year": 2012,
+    "sid": "19965194",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 105,
+    "title": "中央车站",
+    "year": 1998,
+    "sid": "1292218",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 106,
+    "title": "怪物",
+    "year": 2023,
+    "sid": "35797709",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 107,
+    "title": "双峰：与火同行",
+    "year": 1992,
+    "sid": "1303472",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 108,
+    "title": "无间道风云",
+    "year": 2006,
+    "sid": "1315316",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 109,
+    "title": "怪形",
+    "year": 1982,
+    "sid": "1296794",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 110,
+    "title": "雨中曲",
+    "year": 1952,
+    "sid": "1293460",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 111,
+    "title": "奥德赛",
+    "year": 2026,
+    "sid": "36808876",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 112,
+    "title": "影子部队",
+    "year": 1969,
+    "sid": "1466419",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 113,
+    "title": "死囚越狱",
+    "year": 1956,
+    "sid": "1303562",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 114,
+    "title": "被解救的姜戈",
+    "year": 2012,
+    "sid": "6307447",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 115,
+    "title": "大红灯笼高高挂",
+    "year": 1991,
+    "sid": "1293323",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 116,
+    "title": "囚徒",
+    "year": 2013,
+    "sid": "3592859",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 117,
+    "title": "永恒和一日",
+    "year": 1998,
+    "sid": "1293455",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 118,
+    "title": "爵士春秋",
+    "year": 1979,
+    "sid": "1299330",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 119,
+    "title": "步履不停",
+    "year": 2008,
+    "sid": "2222996",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 120,
+    "title": "沉默的羔羊",
+    "year": 1991,
+    "sid": "1293544",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 121,
+    "title": "我仍在此",
+    "year": 2024,
+    "sid": "35512487",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 122,
+    "title": "特殊的一天",
+    "year": 1977,
+    "sid": "1293395",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 123,
+    "title": "剧场版魔法少女小圆 新篇 叛逆的故事",
+    "year": 2013,
+    "sid": "10569151",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 124,
+    "title": "从海底出击",
+    "year": 1981,
+    "sid": "1293909",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 125,
+    "title": "词语",
+    "year": 1955,
+    "sid": "1303566",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 126,
+    "title": "蓝白红三部曲之红",
+    "year": 1994,
+    "sid": "1292047",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 127,
+    "title": "柳媚花娇",
+    "year": 1967,
+    "sid": "1301648",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 128,
+    "title": "你逃我也逃",
+    "year": 1942,
+    "sid": "1303418",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 129,
+    "title": "大独裁者",
+    "year": 1940,
+    "sid": "1295646",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 130,
+    "title": "完美的日子",
+    "year": 2023,
+    "sid": "35902857",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 131,
+    "title": "家宴",
+    "year": 1998,
+    "sid": "1292908",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 132,
+    "title": "盗火线",
+    "year": 1995,
+    "sid": "1295686",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 133,
+    "title": "晚春",
+    "year": 1949,
+    "sid": "1307265",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 134,
+    "title": "樱桃的滋味",
+    "year": 1997,
+    "sid": "1296177",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 135,
+    "title": "妈咪",
+    "year": 2014,
+    "sid": "25745651",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 136,
+    "title": "象人",
+    "year": 1980,
+    "sid": "1293200",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 137,
+    "title": "大地之歌",
+    "year": 1955,
+    "sid": "1306019",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 138,
+    "title": "蔷薇的葬礼",
+    "year": 1969,
+    "sid": "1449471",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 139,
+    "title": "野草莓",
+    "year": 1957,
+    "sid": "1293071",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 140,
+    "title": "相见恨晚",
+    "year": 1945,
+    "sid": "1294364",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 141,
+    "title": "洛可兄弟",
+    "year": 1960,
+    "sid": "1303558",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 142,
+    "title": "第七封印",
+    "year": 1957,
+    "sid": "1293234",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 143,
+    "title": "挽救计划",
+    "year": 2026,
+    "sid": "35010610",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 144,
+    "title": "小偷家族",
+    "year": 2018,
+    "sid": "27622447",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 145,
+    "title": "城市之光",
+    "year": 1931,
+    "sid": "1293908",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 146,
+    "title": "热天午后",
+    "year": 1975,
+    "sid": "1293374",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 147,
+    "title": "雾中风景",
+    "year": 1988,
+    "sid": "1294252",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 148,
+    "title": "爱在日落黄昏时",
+    "year": 2004,
+    "sid": "1291990",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 150,
+    "title": "致命魔术",
+    "year": 2006,
+    "sid": "1780330",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 151,
+    "title": "惊魂记",
+    "year": 1960,
+    "sid": "1293181",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 152,
+    "title": "镜子",
+    "year": 1975,
+    "sid": "1299248",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 153,
+    "title": "黑球",
+    "year": 2026,
+    "sid": "37215318",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 154,
+    "title": "柏林苍穹下",
+    "year": 1987,
+    "sid": "1292504",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 155,
+    "title": "唐人街",
+    "year": 1974,
+    "sid": "1293889",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 156,
+    "title": "绿里奇迹",
+    "year": 1999,
+    "sid": "1300374",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 157,
+    "title": "老无所依",
+    "year": 2007,
+    "sid": "1857099",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 158,
+    "title": "人类之子",
+    "year": 2006,
+    "sid": "1478064",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 159,
+    "title": "用心棒",
+    "year": 1961,
+    "sid": "1292515",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 160,
+    "title": "监狱剧院",
+    "year": 2023,
+    "sid": "36489127",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 161,
+    "title": "困在时间里的父亲",
+    "year": 2020,
+    "sid": "33432655",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 162,
+    "title": "奇幻核子战",
+    "year": 1964,
+    "sid": "1293514",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 163,
+    "title": "蒲公英",
+    "year": 1985,
+    "sid": "1294009",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 164,
+    "title": "了不起的狐狸爸爸",
+    "year": 2009,
+    "sid": "1759386",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 165,
+    "title": "奇爱博士",
+    "year": 1964,
+    "sid": "1322848",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 166,
+    "title": "地下",
+    "year": 1995,
+    "sid": "1292206",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 167,
+    "title": "碧血金沙",
+    "year": 1948,
+    "sid": "1292516",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 168,
+    "title": "黑潮",
+    "year": 1992,
+    "sid": "1292681",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 169,
+    "title": "终结者2：审判日",
+    "year": 1991,
+    "sid": "1291844",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 170,
+    "title": "海洋之歌",
+    "year": 2014,
+    "sid": "11584019",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 171,
+    "title": "天鹰战士：最后的冲击",
+    "year": 2021,
+    "sid": "10428501",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 172,
+    "title": "焚尸人",
+    "year": 1969,
+    "sid": "1486017",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 173,
+    "title": "爱在黎明破晓前",
+    "year": 1995,
+    "sid": "1296339",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 174,
+    "title": "生生长流",
+    "year": 1992,
+    "sid": "1303471",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 175,
+    "title": "鲸鱼马戏团",
+    "year": 2000,
+    "sid": "1416898",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 176,
+    "title": "四百击",
+    "year": 1959,
+    "sid": "1300056",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 177,
+    "title": "夺命剑",
+    "year": 1967,
+    "sid": "1300738",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 178,
+    "title": "窃听风暴",
+    "year": 2006,
+    "sid": "1900841",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 179,
+    "title": "德尔苏·乌扎拉",
+    "year": 1975,
+    "sid": "1300034",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 180,
+    "title": "秘密与谎言",
+    "year": 1996,
+    "sid": "1294477",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 181,
+    "title": "钢铁巨人",
+    "year": 1999,
+    "sid": "1293863",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 182,
+    "title": "狩猎",
+    "year": 2012,
+    "sid": "6985810",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 183,
+    "title": "M就是凶手",
+    "year": 1931,
+    "sid": "1293381",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 184,
+    "title": "蓦然回首",
+    "year": 2024,
+    "sid": "36765646",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 185,
+    "title": "热情如火",
+    "year": 1959,
+    "sid": "1292574",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 186,
+    "title": "坠入",
+    "year": 2006,
+    "sid": "1890572",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 187,
+    "title": "式日",
+    "year": 2000,
+    "sid": "1307322",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 188,
+    "title": "X圣治",
+    "year": 1997,
+    "sid": "1304665",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 189,
+    "title": "卡萨布兰卡",
+    "year": 1942,
+    "sid": "1296753",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 190,
+    "title": "星际5555：异星梦系统秘传",
+    "year": 2003,
+    "sid": "1460443",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 191,
+    "title": "偷自行车的人",
+    "year": 1948,
+    "sid": "1295873",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 192,
+    "title": "首演之夜",
+    "year": 1977,
+    "sid": "1292768",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 193,
+    "title": "双虎屠龙",
+    "year": 1962,
+    "sid": "1295134",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 194,
+    "title": "牺牲",
+    "year": 1986,
+    "sid": "1294531",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 195,
+    "title": "天堂的孩子",
+    "year": 1945,
+    "sid": "1300375",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 196,
+    "title": "阿基拉",
+    "year": 1988,
+    "sid": "1302770",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 197,
+    "title": "倒扣的王牌",
+    "year": 1951,
+    "sid": "1293841",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 198,
+    "title": "千惊万险",
+    "year": 1977,
+    "sid": "1299812",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 199,
+    "title": "伤物语3：冷血篇",
+    "year": 2017,
+    "sid": "26635321",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 200,
+    "title": "重庆森林",
+    "year": 1994,
+    "sid": "1291999",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 201,
+    "title": "搏击俱乐部",
+    "year": 1999,
+    "sid": "1292000",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 202,
+    "title": "玛丽和麦克斯",
+    "year": 2009,
+    "sid": "3072124",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 203,
+    "title": "灵欲春宵",
+    "year": 1966,
+    "sid": "1295137",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 204,
+    "title": "平步青云",
+    "year": 1946,
+    "sid": "1299411",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 205,
+    "title": "夜",
+    "year": 1961,
+    "sid": "1361252",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 206,
+    "title": "辉夜姬物语",
+    "year": 2013,
+    "sid": "4099231",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 207,
+    "title": "蜘蛛巢城",
+    "year": 1957,
+    "sid": "1294827",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 208,
+    "title": "留校联盟",
+    "year": 2023,
+    "sid": "35496212",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 209,
+    "title": "拯救大兵瑞恩",
+    "year": 1998,
+    "sid": "1292849",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 210,
+    "title": "妥瑞氏与我",
+    "year": 2025,
+    "sid": "36860441",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 211,
+    "title": "电视台风云",
+    "year": 1976,
+    "sid": "1297531",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 212,
+    "title": "东京教父",
+    "year": 2003,
+    "sid": "1310177",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 213,
+    "title": "下妻物语",
+    "year": 2004,
+    "sid": "1388175",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 214,
+    "title": "男人的争斗",
+    "year": 1955,
+    "sid": "1299885",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 215,
+    "title": "我们如此相爱",
+    "year": 1974,
+    "sid": "1306049",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 216,
+    "title": "双重赔偿",
+    "year": 1944,
+    "sid": "1293226",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 217,
+    "title": "让娜·迪尔曼",
+    "year": 1975,
+    "sid": "1868933",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 218,
+    "title": "大河之歌",
+    "year": 1956,
+    "sid": "1306559",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 219,
+    "title": "穆赫兰道",
+    "year": 2001,
+    "sid": "1292217",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 220,
+    "title": "乡愁",
+    "year": 1983,
+    "sid": "1291556",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 221,
+    "title": "音乐之声",
+    "year": 1965,
+    "sid": "1294408",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 222,
+    "title": "八部半",
+    "year": 1963,
+    "sid": "1361276",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 223,
+    "title": "灌篮高手",
+    "year": 2022,
+    "sid": "35315950",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 224,
+    "title": "猎人之夜",
+    "year": 1955,
+    "sid": "1293582",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 225,
+    "title": "甜蜜的生活",
+    "year": 1960,
+    "sid": "1293271",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 226,
+    "title": "少年的你",
+    "year": 2019,
+    "sid": "30166972",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 227,
+    "title": "四月三周两天",
+    "year": 2007,
+    "sid": "2078989",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 228,
+    "title": "黄昏双镖客",
+    "year": 1965,
+    "sid": "1295586",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 229,
+    "title": "纯真时刻",
+    "year": 1996,
+    "sid": "1420238",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 230,
+    "title": "雨月物语",
+    "year": 1953,
+    "sid": "1303577",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 231,
+    "title": "狼行者",
+    "year": 2020,
+    "sid": "26694926",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 232,
+    "title": "桂河大桥",
+    "year": 1957,
+    "sid": "1294958",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 233,
+    "title": "安逸的生活",
+    "year": 1962,
+    "sid": "1979027",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 234,
+    "title": "桃色血案",
+    "year": 1959,
+    "sid": "1293177",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 235,
+    "title": "他人之颜",
+    "year": 1966,
+    "sid": "1432779",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 236,
+    "title": "机器人总动员",
+    "year": 2008,
+    "sid": "2131459",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 237,
+    "title": "黄金时代",
+    "year": 1946,
+    "sid": "1294100",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 238,
+    "title": "异形",
+    "year": 1979,
+    "sid": "1300868",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 239,
+    "title": "穿着鞋子的贝壳马塞尔",
+    "year": 2021,
+    "sid": "35588343",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 240,
+    "title": "谜一样的双眼",
+    "year": 2009,
+    "sid": "4066125",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 241,
+    "title": "风烛泪",
+    "year": 1952,
+    "sid": "1296097",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 242,
+    "title": "摩登时代",
+    "year": 1936,
+    "sid": "1294371",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 243,
+    "title": "阿依达，你往何处去？",
+    "year": 2020,
+    "sid": "34951210",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 244,
+    "title": "钦奈风云",
+    "year": 2018,
+    "sid": "30331056",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 245,
+    "title": "梦",
+    "year": 1990,
+    "sid": "1299112",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 246,
+    "title": "盗梦空间",
+    "year": 2010,
+    "sid": "3541415",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 247,
+    "title": "喜剧之王",
+    "year": 1982,
+    "sid": "1292772",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 248,
+    "title": "暖暖内含光",
+    "year": 2004,
+    "sid": "1308777",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 249,
+    "title": "大都会",
+    "year": 1927,
+    "sid": "1298107",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 250,
+    "title": "成功的滋味",
+    "year": 1957,
+    "sid": "1302808",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 251,
+    "title": "第三人",
+    "year": 1949,
+    "sid": "1295451",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 252,
+    "title": "千年女优",
+    "year": 2001,
+    "sid": "1307394",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 253,
+    "title": "小孩与鹰",
+    "year": 1969,
+    "sid": "1297920",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 254,
+    "title": "马卡里奧",
+    "year": 1960,
+    "sid": "1799114",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 255,
+    "title": "你的名字。",
+    "year": 2016,
+    "sid": "26683290",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 256,
+    "title": "瞬息全宇宙",
+    "year": 2022,
+    "sid": "30314848",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 257,
+    "title": "何以为家",
+    "year": 2018,
+    "sid": "30170448",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 258,
+    "title": "布达佩斯大饭店",
+    "year": 2014,
+    "sid": "11525673",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 259,
+    "title": "爱",
+    "year": 2012,
+    "sid": "4798707",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 260,
+    "title": "出租车司机",
+    "year": 1976,
+    "sid": "1292222",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 261,
+    "title": "花火",
+    "year": 1997,
+    "sid": "1302642",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 262,
+    "title": "小鞋子",
+    "year": 1997,
+    "sid": "1303021",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 263,
+    "title": "木兰花",
+    "year": 1999,
+    "sid": "1293564",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 264,
+    "title": "共同警备区",
+    "year": 2000,
+    "sid": "1306664",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 265,
+    "title": "白马之子",
+    "year": 1982,
+    "sid": "3278608",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 266,
+    "title": "美丽的真相",
+    "year": 2024,
+    "sid": "36905385",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 267,
+    "title": "马尼拉：在霓虹灯的魔爪下",
+    "year": 1975,
+    "sid": "3155872",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 268,
+    "title": "百战将军",
+    "year": 1943,
+    "sid": "1299816",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 269,
+    "title": "声之形",
+    "year": 2016,
+    "sid": "26264454",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 270,
+    "title": "素媛",
+    "year": 2013,
+    "sid": "21937452",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 271,
+    "title": "乌龟也会飞",
+    "year": 2004,
+    "sid": "1400935",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 272,
+    "title": "卢丹的恶魔",
+    "year": 1971,
+    "sid": "1823255",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 273,
+    "title": "冬日之光",
+    "year": 1963,
+    "sid": "1296792",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 274,
+    "title": "猜火车",
+    "year": 1996,
+    "sid": "1292528",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 275,
+    "title": "2001太空漫游",
+    "year": 1968,
+    "sid": "1292226",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 276,
+    "title": "诗",
+    "year": 2010,
+    "sid": "3212965",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 277,
+    "title": "我在伊朗长大",
+    "year": 2007,
+    "sid": "1962116",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 278,
+    "title": "低俗小说",
+    "year": 1994,
+    "sid": "1291832",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 279,
+    "title": "末路狂花",
+    "year": 1991,
+    "sid": "1291992",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 280,
+    "title": "活着",
+    "year": 1994,
+    "sid": "1292365",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 281,
+    "title": "神秘肌肤",
+    "year": 2004,
+    "sid": "1309210",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 282,
+    "title": "狮子王",
+    "year": 1994,
+    "sid": "1301753",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 283,
+    "title": "影武者",
+    "year": 1980,
+    "sid": "1303067",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 284,
+    "title": "美食总动员",
+    "year": 2007,
+    "sid": "1793491",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 285,
+    "title": "猎鹿人",
+    "year": 1978,
+    "sid": "1292403",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 286,
+    "title": "怪谈",
+    "year": 1964,
+    "sid": "1303083",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 287,
+    "title": "黑暗中的舞者",
+    "year": 2000,
+    "sid": "1291562",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 288,
+    "title": "赌城风云",
+    "year": 1995,
+    "sid": "1299799",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 289,
+    "title": "楚门的世界",
+    "year": 1998,
+    "sid": "1292064",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 290,
+    "title": "美国往事",
+    "year": 1984,
+    "sid": "1292262",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 291,
+    "title": "阳光小美女",
+    "year": 2006,
+    "sid": "1777612",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 292,
+    "title": "杀死比尔",
+    "year": 2003,
+    "sid": "1291580",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 293,
+    "title": "飞向太空",
+    "year": 1972,
+    "sid": "1300977",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 294,
+    "title": "回到未来",
+    "year": 1985,
+    "sid": "1300555",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 295,
+    "title": "新桥恋人",
+    "year": 1991,
+    "sid": "1291559",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 296,
+    "title": "孤注一掷",
+    "year": 1969,
+    "sid": "1295851",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 297,
+    "title": "金属之声",
+    "year": 2019,
+    "sid": "26716348",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 298,
+    "title": "被遗忘的人们",
+    "year": 1950,
+    "sid": "1303579",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 299,
+    "title": "独行杀手",
+    "year": 1967,
+    "sid": "1300966",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 300,
+    "title": "蛇之拥抱",
+    "year": 2015,
+    "sid": "26349397",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 301,
+    "title": "迷魂记",
+    "year": 1958,
+    "sid": "1297294",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 302,
+    "title": "排球少年！！垃圾场决战",
+    "year": 2024,
+    "sid": "36060209",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 303,
+    "title": "闪灵",
+    "year": 1980,
+    "sid": "1292225",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 304,
+    "title": "因父之名",
+    "year": 1993,
+    "sid": "1297009",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 305,
+    "title": "秋刀鱼之味",
+    "year": 1962,
+    "sid": "1294433",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 306,
+    "title": "尼瓦那乐队秀：电影版",
+    "year": 2025,
+    "sid": "37213494",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 307,
+    "title": "不可饶恕",
+    "year": 1992,
+    "sid": "1293566",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 308,
+    "title": "流浪者之歌",
+    "year": 1988,
+    "sid": "1303525",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 309,
+    "title": "库巴兰吉之夜",
+    "year": 2019,
+    "sid": "34971761",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 310,
+    "title": "晒后假日",
+    "year": 2022,
+    "sid": "35876302",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 311,
+    "title": "春光乍泄",
+    "year": 1997,
+    "sid": "1292679",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 312,
+    "title": "骗中骗",
+    "year": 1973,
+    "sid": "1292269",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 313,
+    "title": "荒野机器人",
+    "year": 2024,
+    "sid": "36689857",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 314,
+    "title": "白丝带",
+    "year": 2009,
+    "sid": "2464346",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 315,
+    "title": "驾驶我的车",
+    "year": 2021,
+    "sid": "35235502",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 316,
+    "title": "琳达！琳达！琳达！",
+    "year": 2005,
+    "sid": "1432699",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 317,
+    "title": "羞耻",
+    "year": 1968,
+    "sid": "1293677",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 318,
+    "title": "RRR",
+    "year": 2022,
+    "sid": "30214145",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 319,
+    "title": "双姝怨",
+    "year": 1961,
+    "sid": "1298771",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 320,
+    "title": "愤怒的公牛",
+    "year": 1980,
+    "sid": "1293155",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 321,
+    "title": "罗斯玛丽的婴儿",
+    "year": 1968,
+    "sid": "1293852",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 322,
+    "title": "甜蜜蜜",
+    "year": 1996,
+    "sid": "1305164",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 323,
+    "title": "红圈",
+    "year": 1970,
+    "sid": "1401915",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 324,
+    "title": "春宵苦短，少女前进吧！",
+    "year": 2017,
+    "sid": "26935251",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 325,
+    "title": "不羁夜",
+    "year": 1997,
+    "sid": "1292965",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 326,
+    "title": "阿祖尔和阿斯马尔",
+    "year": 2006,
+    "sid": "1950821",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 327,
+    "title": "茶之味",
+    "year": 2004,
+    "sid": "1309079",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 328,
+    "title": "你妈妈也一样",
+    "year": 2001,
+    "sid": "1303333",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 329,
+    "title": "罗马假日",
+    "year": 1953,
+    "sid": "1293839",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 330,
+    "title": "角斗士",
+    "year": 2000,
+    "sid": "1293530",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 331,
+    "title": "最后一场电影",
+    "year": 1971,
+    "sid": "1298026",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 332,
+    "title": "禁闭岛",
+    "year": 2010,
+    "sid": "2334904",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 333,
+    "title": "再见，孩子们",
+    "year": 1987,
+    "sid": "1292586",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 334,
+    "title": "小小的我",
+    "year": 2024,
+    "sid": "36498717",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 335,
+    "title": "瓦塞浦黑帮(下)",
+    "year": 2012,
+    "sid": "11532879",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 336,
+    "title": "登龙一梦",
+    "year": 1957,
+    "sid": "1301907",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 337,
+    "title": "史崔特先生的故事",
+    "year": 1999,
+    "sid": "1298506",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 338,
+    "title": "天使爱美丽",
+    "year": 2001,
+    "sid": "1292215",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 339,
+    "title": "饲养乌鸦",
+    "year": 1976,
+    "sid": "1303813",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 340,
+    "title": "对一个不容怀疑的公民的调查",
+    "year": 1970,
+    "sid": "1303078",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 341,
+    "title": "风之谷",
+    "year": 1984,
+    "sid": "1291585",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 342,
+    "title": "辣手神探",
+    "year": 1992,
+    "sid": "1293147",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 343,
+    "title": "沉睡的人",
+    "year": 1974,
+    "sid": "1940739",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 344,
+    "title": "如父如子",
+    "year": 2013,
+    "sid": "10571509",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 345,
+    "title": "西北偏北",
+    "year": 1959,
+    "sid": "1295872",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 346,
+    "title": "兰闺惊变",
+    "year": 1962,
+    "sid": "1292597",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 347,
+    "title": "早安",
+    "year": 1959,
+    "sid": "1298063",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 348,
+    "title": "乐土",
+    "year": 2022,
+    "sid": "35870056",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 349,
+    "title": "伴我同行",
+    "year": 1986,
+    "sid": "1292925",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 350,
+    "title": "哈姆奈特",
+    "year": 2025,
+    "sid": "35618471",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 351,
+    "title": "鬼妈妈",
+    "year": 2009,
+    "sid": "1919245",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 352,
+    "title": "全金属外壳",
+    "year": 1987,
+    "sid": "1300055",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 353,
+    "title": "关于我母亲的一切",
+    "year": 1999,
+    "sid": "1291937",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 354,
+    "title": "月光男孩",
+    "year": 2016,
+    "sid": "26648249",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 355,
+    "title": "大幻影",
+    "year": 1937,
+    "sid": "1294808",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 356,
+    "title": "寻子遇仙记",
+    "year": 1921,
+    "sid": "1293270",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 357,
+    "title": "克劳斯：圣诞节的秘密",
+    "year": 2019,
+    "sid": "26858510",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 358,
+    "title": "龙猫",
+    "year": 1988,
+    "sid": "1291560",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 359,
+    "title": "小妇人",
+    "year": 2019,
+    "sid": "26348103",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 360,
+    "title": "恶魔",
+    "year": 1955,
+    "sid": "1293213",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 361,
+    "title": "都灵之马",
+    "year": 2011,
+    "sid": "3285632",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 362,
+    "title": "火线",
+    "year": 1984,
+    "sid": "2004405",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 363,
+    "title": "玩乐时间",
+    "year": 1967,
+    "sid": "1303543",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 364,
+    "title": "同流者",
+    "year": 1970,
+    "sid": "1300955",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 365,
+    "title": "伊万的童年",
+    "year": 1962,
+    "sid": "1294421",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 366,
+    "title": "侧耳倾听",
+    "year": 1995,
+    "sid": "1297052",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 367,
+    "title": "罗生门",
+    "year": 1950,
+    "sid": "1291879",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 368,
+    "title": "总统班底",
+    "year": 1976,
+    "sid": "1293715",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 369,
+    "title": "西葫芦的生活",
+    "year": 2016,
+    "sid": "24860289",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 370,
+    "title": "阿甘正传",
+    "year": 1994,
+    "sid": "1292720",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 371,
+    "title": "公民凯恩",
+    "year": 1941,
+    "sid": "1292288",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 372,
+    "title": "爱情是狗娘",
+    "year": 2000,
+    "sid": "1292216",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 373,
+    "title": "漫长的告别",
+    "year": 1973,
+    "sid": "1299236",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 374,
+    "title": "一夜风流",
+    "year": 1934,
+    "sid": "1295684",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 375,
+    "title": "东京奏鸣曲",
+    "year": 2008,
+    "sid": "2032143",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 376,
+    "title": "冬眠",
+    "year": 2014,
+    "sid": "21770915",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 377,
+    "title": "艾特熊和赛娜鼠",
+    "year": 2012,
+    "sid": "6518638",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 378,
+    "title": "心理游戏",
+    "year": 2004,
+    "sid": "1477916",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 379,
+    "title": "街童",
+    "year": 1980,
+    "sid": "1298835",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 380,
+    "title": "预言者",
+    "year": 2009,
+    "sid": "3077739",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 381,
+    "title": "蓝色巨星",
+    "year": 2023,
+    "sid": "35634583",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 382,
+    "title": "记忆碎片",
+    "year": 2000,
+    "sid": "1304447",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 383,
+    "title": "西线无战事",
+    "year": 1930,
+    "sid": "1295116",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 384,
+    "title": "黑客帝国",
+    "year": 1999,
+    "sid": "1291843",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 385,
+    "title": "蜗牛回忆录",
+    "year": 2024,
+    "sid": "36467821",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 386,
+    "title": "永远的莉莉亚",
+    "year": 2002,
+    "sid": "1298973",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 387,
+    "title": "街角的商店",
+    "year": 1940,
+    "sid": "1299166",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 388,
+    "title": "狗镇",
+    "year": 2003,
+    "sid": "1298759",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 389,
+    "title": "三傻大闹宝莱坞",
+    "year": 2009,
+    "sid": "3793023",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 390,
+    "title": "歌厅",
+    "year": 1972,
+    "sid": "1296282",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 391,
+    "title": "塞琳和朱莉出航记",
+    "year": 1974,
+    "sid": "1418141",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 392,
+    "title": "愤怒的葡萄",
+    "year": 1940,
+    "sid": "1292465",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 393,
+    "title": "将军号",
+    "year": 1926,
+    "sid": "1292778",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 394,
+    "title": "五至七时的克莱奥",
+    "year": 1962,
+    "sid": "1294565",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 395,
+    "title": "兰闺艳血",
+    "year": 1950,
+    "sid": "1302923",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 396,
+    "title": "熔炉",
+    "year": 2011,
+    "sid": "5912992",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 397,
+    "title": "呼喊与细语",
+    "year": 1972,
+    "sid": "1296147",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 399,
+    "title": "日以作夜",
+    "year": 1973,
+    "sid": "1293299",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 400,
+    "title": "为奴十二年",
+    "year": 2013,
+    "sid": "6879185",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 401,
+    "title": "花木兰",
+    "year": 1998,
+    "sid": "1294833",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 402,
+    "title": "母亲",
+    "year": 2009,
+    "sid": "3036460",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 403,
+    "title": "历劫佳人",
+    "year": 1958,
+    "sid": "1294756",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 404,
+    "title": "恐惧吞噬灵魂",
+    "year": 1974,
+    "sid": "1294092",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 405,
+    "title": "喋血双雄",
+    "year": 1989,
+    "sid": "1296519",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 406,
+    "title": "关于莉莉周的一切",
+    "year": 2001,
+    "sid": "1292219",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 407,
+    "title": "少年收容所",
+    "year": 2013,
+    "sid": "20470260",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 408,
+    "title": "日出",
+    "year": 1927,
+    "sid": "1295753",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 409,
+    "title": "美国X档案",
+    "year": 1998,
+    "sid": "1293527",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 410,
+    "title": "虎豹小霸王",
+    "year": 1969,
+    "sid": "1297602",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 411,
+    "title": "监狱淌血",
+    "year": 2003,
+    "sid": "1308643",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 412,
+    "title": "罗马，不设防的城市",
+    "year": 1945,
+    "sid": "1296669",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 413,
+    "title": "大逃亡",
+    "year": 1963,
+    "sid": "1294947",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 414,
+    "title": "黑天鹅",
+    "year": 2010,
+    "sid": "1978709",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 415,
+    "title": "绿光",
+    "year": 1986,
+    "sid": "1294039",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 416,
+    "title": "爱的激流",
+    "year": 1984,
+    "sid": "1303532",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 417,
+    "title": "魅影缝匠",
+    "year": 2017,
+    "sid": "26809592",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 418,
+    "title": "橄榄树下的情人",
+    "year": 1994,
+    "sid": "1303465",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 419,
+    "title": "谁杀死了阿历克斯队长",
+    "year": 2010,
+    "sid": "6890402",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 420,
+    "title": "疯狂的麦克斯4：狂暴之路",
+    "year": 2015,
+    "sid": "3592854",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 421,
+    "title": "蛊惑兄弟",
+    "year": 2000,
+    "sid": "1307874",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 422,
+    "title": "男孩超级白",
+    "year": 2014,
+    "sid": "25825574",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 423,
+    "title": "艳倒群雌",
+    "year": 1995,
+    "sid": "1298972",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 424,
+    "title": "赤胆屠龙",
+    "year": 1959,
+    "sid": "1298497",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 425,
+    "title": "布朗克斯的故事",
+    "year": 1993,
+    "sid": "1295070",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 426,
+    "title": "铁窗喋血",
+    "year": 1967,
+    "sid": "1293698",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 427,
+    "title": "断背山",
+    "year": 2005,
+    "sid": "1418834",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 428,
+    "title": "鬼火",
+    "year": 1963,
+    "sid": "1395247",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 429,
+    "title": "黄牛惨案",
+    "year": 1943,
+    "sid": "1300732",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 430,
+    "title": "码头风云",
+    "year": 1954,
+    "sid": "1292521",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 431,
+    "title": "星球大战",
+    "year": 1977,
+    "sid": "1293838",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 432,
+    "title": "骄傲",
+    "year": 2014,
+    "sid": "25740192",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 433,
+    "title": "野马",
+    "year": 2015,
+    "sid": "26372545",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 434,
+    "title": "大路",
+    "year": 1954,
+    "sid": "1292719",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 435,
+    "title": "驯龙高手",
+    "year": 2010,
+    "sid": "2353023",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 436,
+    "title": "下一站，天国",
+    "year": 1998,
+    "sid": "1294413",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 437,
+    "title": "堕落天使",
+    "year": 1995,
+    "sid": "1298112",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 438,
+    "title": "电话谋杀案",
+    "year": 1954,
+    "sid": "1301231",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 439,
+    "title": "绝境盟约",
+    "year": 2023,
+    "sid": "35693512",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 440,
+    "title": "触不可及",
+    "year": 2011,
+    "sid": "6786002",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 441,
+    "title": "迷墙",
+    "year": 1982,
+    "sid": "1296157",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 442,
+    "title": "过往人生",
+    "year": 2023,
+    "sid": "34963356",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 443,
+    "title": "奥本海默",
+    "year": 2023,
+    "sid": "35593344",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 444,
+    "title": "疤面煞星",
+    "year": 1983,
+    "sid": "1292065",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 445,
+    "title": "夺宝奇兵",
+    "year": 1981,
+    "sid": "1296717",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 448,
+    "title": "第二个妈妈",
+    "year": 2015,
+    "sid": "26276385",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 449,
+    "title": "回归",
+    "year": 2003,
+    "sid": "1308074",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 450,
+    "title": "纳什维尔",
+    "year": 1975,
+    "sid": "1293037",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 451,
+    "title": "史密斯先生到华盛顿",
+    "year": 1939,
+    "sid": "1297127",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 452,
+    "title": "伟大的寂静",
+    "year": 1968,
+    "sid": "1305946",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 453,
+    "title": "处女泉",
+    "year": 1960,
+    "sid": "1293156",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 454,
+    "title": "纽约提喻法",
+    "year": 2008,
+    "sid": "2028819",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 455,
+    "title": "12年级的失败",
+    "year": 2023,
+    "sid": "36629878",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 456,
+    "title": "梦呓雨林",
+    "year": 2017,
+    "sid": "26929023",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 457,
+    "title": "潘神的迷宫",
+    "year": 2006,
+    "sid": "1767042",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 458,
+    "title": "情感价值",
+    "year": 2025,
+    "sid": "36413501",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 459,
+    "title": "父影之下",
+    "year": 2025,
+    "sid": "37231952",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 460,
+    "title": "哈利·波特与阿兹卡班的囚徒",
+    "year": 2004,
+    "sid": "1291544",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 461,
+    "title": "午夜牛郎",
+    "year": 1969,
+    "sid": "1297628",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 462,
+    "title": "蜂巢幽灵",
+    "year": 1973,
+    "sid": "1401900",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 463,
+    "title": "情书",
+    "year": 1995,
+    "sid": "1292220",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 464,
+    "title": "巨蟒与圣杯",
+    "year": 1975,
+    "sid": "1294917",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 465,
+    "title": "惩罚公园",
+    "year": 1971,
+    "sid": "1432777",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 466,
+    "title": "天堂魅影",
+    "year": 1974,
+    "sid": "1754975",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 467,
+    "title": "幸福",
+    "year": 1965,
+    "sid": "1483516",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 468,
+    "title": "魔女宅急便",
+    "year": 1989,
+    "sid": "1307811",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 469,
+    "title": "红线",
+    "year": 2009,
+    "sid": "3903715",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 470,
+    "title": "战国英豪",
+    "year": 1958,
+    "sid": "1303110",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 471,
+    "title": "傲慢与偏见",
+    "year": 2005,
+    "sid": "1418200",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 472,
+    "title": "瑟堡的雨伞",
+    "year": 1964,
+    "sid": "1301646",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 473,
+    "title": "第二生命",
+    "year": 1966,
+    "sid": "1294877",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 474,
+    "title": "饮食男女",
+    "year": 1994,
+    "sid": "1291818",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 475,
+    "title": "广岛之恋",
+    "year": 1959,
+    "sid": "1302050",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 476,
+    "title": "泯灭天使",
+    "year": 1962,
+    "sid": "1303556",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 477,
+    "title": "慕德家一夜",
+    "year": 1969,
+    "sid": "1296283",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 478,
+    "title": "还有明天",
+    "year": 2023,
+    "sid": "36445098",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 479,
+    "title": "爱丽丝城市漫游记",
+    "year": 1974,
+    "sid": "1293306",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 480,
+    "title": "大菩萨岭",
+    "year": 1966,
+    "sid": "1440164",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 481,
+    "title": "降临",
+    "year": 2016,
+    "sid": "21324900",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 482,
+    "title": "窃听大阴谋",
+    "year": 1974,
+    "sid": "1296908",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 483,
+    "title": "夺魂索",
+    "year": 1948,
+    "sid": "1301230",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 484,
+    "title": "像电影里一样坠入爱河",
+    "year": 2023,
+    "sid": "36642152",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 485,
+    "title": "豹",
+    "year": 1963,
+    "sid": "1293146",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 486,
+    "title": "狼屋",
+    "year": 2018,
+    "sid": "26754734",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 487,
+    "title": "犹在镜中",
+    "year": 1961,
+    "sid": "1302488",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 488,
+    "title": "椿三十郎",
+    "year": 1962,
+    "sid": "1293310",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 489,
+    "title": "后来的我们",
+    "year": 2018,
+    "sid": "26683723",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 490,
+    "title": "淘金记",
+    "year": 1925,
+    "sid": "1298817",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 491,
+    "title": "王子与公主",
+    "year": 2000,
+    "sid": "1305791",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 492,
+    "title": "这很河狸",
+    "year": 2022,
+    "sid": "36465526",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 493,
+    "title": "三女性",
+    "year": 1977,
+    "sid": "1293599",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 494,
+    "title": "跳出我天地",
+    "year": 2000,
+    "sid": "1301169",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 495,
+    "title": "关于伊丽",
+    "year": 2009,
+    "sid": "3445575",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 496,
+    "title": "亲密",
+    "year": 2022,
+    "sid": "35205617",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 497,
+    "title": "星际牛仔 天国之门",
+    "year": 2001,
+    "sid": "1307031",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 498,
+    "title": "小鱼",
+    "year": 2020,
+    "sid": "30483011",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 499,
+    "title": "九个皇后",
+    "year": 2000,
+    "sid": "1400650",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   },
+   {
+    "rank": 500,
+    "title": "落水狗",
+    "year": 1992,
+    "sid": "1299603",
+    "conf": "mid",
+    "note": "mirror:163582467; rank approximate until search recovers"
+   }
+  ]
+ },
+ "_totals": {
+  "unique_sids": 709,
+  "new_to_existing_library": 351,
+  "enrich_fails": []
+ }
+}

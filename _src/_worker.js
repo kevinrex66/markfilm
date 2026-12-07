@@ -73,9 +73,10 @@ const VERIFIER_RE = /^[A-Za-z0-9+/]{43}=?$/;
 const SID_RE = /^\d{1,12}$/;
 const UID_RE = /^[A-Za-z0-9._-]{1,40}$/;
 
-const DOUBAN_PAGE_SIZE = 15;
+const DOUBAN_PAGE_SIZE = 30;
 const DOUBAN_MAX_START = 4500;
 const IMPORT_MAX_SIDS = 1000;
+const MIN_WATCH_AT = Date.UTC(1980, 0, 1);
 const DOUBAN_HEADERS = {
   'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   'referer': 'https://movie.douban.com/',
@@ -85,6 +86,25 @@ const DOUBAN_HEADERS = {
 
 function clientIp(request) {
   return request.headers.get('CF-Connecting-IP') || 'unknown';
+}
+
+function cleanDoubanText(html, max) {
+  const text = String(html)
+    .replace(/<span class="pl">[\s\S]*?<\/span>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#(\d+);/g, (m, n) => {
+      const c = Number(n);
+      return Number.isFinite(c) && c > 0 && c < 0x110000 ? String.fromCodePoint(c) : m;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text ? text.slice(0, max) : null;
 }
 
 async function throttleCheck(env, key) {
@@ -117,6 +137,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    const LEGACY_HOST = 'tspdt-watchlist.pages.dev';
+    if (url.hostname === LEGACY_HOST && request.method === 'GET'
+        && !path.startsWith('/api/') && path !== '/sw.js'
+        && (request.headers.get('accept') || '').includes('text/html')) {
+      return Response.redirect('https://cinefold.pages.dev' + path + url.search, 301);
+    }
 
     try {
       if (path.startsWith('/api/')) {
@@ -152,7 +179,7 @@ export default {
             throw e;
           }
           const cookie = await createSession(env, userId, request);
-          return json({ user: { username }, marks: [] }, 200, { 'Set-Cookie': cookie });
+          return json({ user: { username }, marks: [], markTimes: [], ratings: [] }, 200, { 'Set-Cookie': cookie });
         }
 
         if (path === '/api/login' && request.method === 'POST') {
@@ -181,9 +208,16 @@ export default {
             .bind(Date.now(), Date.now(), user.id).run();
           const cookie = await createSession(env, user.id, request);
           const marks = await env.tspdt_users.prepare(
-            'SELECT m.douban_id AS sid FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
+            'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating ' +
+            'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
           ).bind(user.id, 'watched').all();
-          return json({ user: { username: user.username }, marks: (marks.results || []).map(r => r.sid) }, 200, { 'Set-Cookie': cookie });
+          const rows = marks.results || [];
+          return json({
+            user: { username: user.username },
+            marks: rows.map(r => r.sid),
+            markTimes: rows.map(r => [r.sid, r.at]),
+            ratings: rows.filter(r => r.rating != null).map(r => [r.sid, r.rating]),
+          }, 200, { 'Set-Cookie': cookie });
         }
 
         if (path === '/api/logout' && request.method === 'POST') {
@@ -207,9 +241,30 @@ export default {
           const user = await currentUser(request, env);
           if (!user) return json({ user: null }, 401);
           const marks = await env.tspdt_users.prepare(
-            'SELECT m.douban_id AS sid FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
+            'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating ' +
+            'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
           ).bind(user.id, 'watched').all();
-          return json({ user: { username: user.username }, marks: (marks.results || []).map(r => r.sid) });
+          const rows = marks.results || [];
+          return json({
+            user: { username: user.username },
+            marks: rows.map(r => r.sid),
+            markTimes: rows.map(r => [r.sid, r.at]),
+            ratings: rows.filter(r => r.rating != null).map(r => [r.sid, r.rating]),
+          });
+        }
+
+        if (path === '/api/marks' && request.method === 'GET') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          const sid = String(url.searchParams.get('sid') || '');
+          if (!SID_RE.test(sid)) return json({ error: 'invalid_sid' }, 400);
+          const row = await env.tspdt_users.prepare(
+            'SELECT mk.rating, mk.comment, COALESCE(mk.watched_at, mk.created_at) AS at ' +
+            'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ? AND m.douban_id = ?'
+          ).bind(user.id, 'watched', sid).first();
+          return json({
+            mark: row ? { watched: true, at: row.at, rating: row.rating, comment: row.comment || null } : null,
+          });
         }
 
         if (path === '/api/marks' && request.method === 'POST') {
@@ -219,6 +274,18 @@ export default {
           if (!body) return json({ error: 'bad_json' }, 400);
           const sid = String(body.sid || '');
           const watched = !!body.watched;
+          const hasRating = Object.prototype.hasOwnProperty.call(body, 'rating');
+          let rating = null;
+          if (hasRating && body.rating != null) {
+            rating = Number(body.rating);
+            if (!Number.isFinite(rating) || rating < 0 || rating > 10) return json({ error: 'invalid_rating' }, 400);
+            rating = Math.round(rating * 2) / 2;
+          }
+          const hasComment = Object.prototype.hasOwnProperty.call(body, 'comment');
+          let comment = null;
+          if (hasComment && body.comment != null) {
+            comment = String(body.comment).replace(/\s+/g, ' ').trim().slice(0, 1000) || null;
+          }
           if (!SID_RE.test(sid)) return json({ error: 'invalid_sid' }, 400);
           const movie = await env.tspdt_users.prepare('SELECT id FROM movies WHERE douban_id = ?').bind(sid).first();
           if (!movie) return json({ error: 'movie_not_found' }, 404);
@@ -228,12 +295,20 @@ export default {
               'INSERT INTO marks (user_id, movie_id, status, watched_at, created_at, updated_at) VALUES (?, ?, \'watched\', ?, ?, ?) ' +
               'ON CONFLICT(user_id, movie_id) DO UPDATE SET status = \'watched\', watched_at = COALESCE(marks.watched_at, excluded.watched_at), updated_at = excluded.updated_at'
             ).bind(user.id, movie.id, now, now, now).run();
+            const sets = [], binds = [];
+            if (hasRating){ sets.push('rating = ?'); binds.push(rating); }
+            if (hasComment){ sets.push('comment = ?'); binds.push(comment); }
+            if (sets.length){
+              sets.push('updated_at = ?'); binds.push(now, user.id, movie.id);
+              await env.tspdt_users.prepare('UPDATE marks SET ' + sets.join(', ') + ' WHERE user_id = ? AND movie_id = ?')
+                .bind(...binds).run();
+            }
           } else {
             await env.tspdt_users.prepare('DELETE FROM marks WHERE user_id = ? AND movie_id = ?').bind(user.id, movie.id).run();
           }
           const cnt = await env.tspdt_users.prepare("SELECT COUNT(*) AS n FROM marks WHERE user_id = ? AND status = 'watched'")
             .bind(user.id).first();
-          return json({ ok: true, count: (cnt && cnt.n) || 0 });
+          return json({ ok: true, count: (cnt && cnt.n) || 0, rating, comment });
         }
 
         if (path === '/api/marks/import' && request.method === 'POST') {
@@ -241,19 +316,55 @@ export default {
           if (!user) return json({ error: 'login_required' }, 401);
           const body = await readJson(request);
           if (!body) return json({ error: 'bad_json' }, 400);
-          const raw = Array.isArray(body.sids) ? body.sids : [];
-          const sids = [...new Set(raw.map(s => String(s)).filter(s => SID_RE.test(s)))];
-          if (!sids.length) return json({ error: '没有可导入的影片' }, 400);
-          if (sids.length > IMPORT_MAX_SIDS) return json({ error: '单次最多导入 ' + IMPORT_MAX_SIDS + ' 部' }, 400);
+          const raw = Array.isArray(body.items) ? body.items : (Array.isArray(body.sids) ? body.sids : []);
           const now = Date.now();
+          const bySid = new Map();
+          for (const it of raw) {
+            const rec = (typeof it === 'object' && it !== null) ? it : { sid: it };
+            const sid = String(rec.sid || '');
+            if (!SID_RE.test(sid)) continue;
+            let at = Number(rec.at);
+            if (!Number.isFinite(at) || at < MIN_WATCH_AT || at > now + 864e5) at = null;
+            let rating = null;
+            if (rec.rating != null) {
+              rating = Number(rec.rating);
+              if (!Number.isFinite(rating) || rating < 0 || rating > 10) rating = null;
+              else rating = Math.round(rating * 2) / 2;
+            }
+            let comment = typeof rec.comment === 'string'
+              ? rec.comment.replace(/\s+/g, ' ').trim().slice(0, 1000) || null
+              : null;
+            const prev = bySid.get(sid);
+            if (!prev) bySid.set(sid, { at, rating, comment });
+            else {
+              if (prev.at == null && at != null) prev.at = at;
+              if (prev.rating == null && rating != null) prev.rating = rating;
+              if (!prev.comment && comment) prev.comment = comment;
+            }
+          }
+          const items = [...bySid.entries()].map(([sid, rec]) => ({ sid, at: rec.at, rating: rec.rating, comment: rec.comment }));
+          if (!items.length) return json({ error: '没有可导入的影片' }, 400);
+          if (items.length > IMPORT_MAX_SIDS) return json({ error: '单次最多导入 ' + IMPORT_MAX_SIDS + ' 部' }, 400);
           await env.tspdt_users.prepare(
-            'INSERT INTO marks (user_id, movie_id, status, watched_at, created_at, updated_at) ' +
-            'SELECT ?, m.id, \'watched\', ?, ?, ? FROM movies m JOIN json_each(?) j ON j.value = m.douban_id WHERE 1 ' +
-            'ON CONFLICT(user_id, movie_id) DO UPDATE SET status = \'watched\', watched_at = COALESCE(marks.watched_at, excluded.watched_at), updated_at = excluded.updated_at'
-          ).bind(user.id, now, now, now, JSON.stringify(sids)).run();
+            'INSERT INTO marks (user_id, movie_id, status, watched_at, rating, comment, created_at, updated_at) ' +
+            'SELECT ?, m.id, \'watched\', json_extract(j.value, \'$.at\'), json_extract(j.value, \'$.rating\'), json_extract(j.value, \'$.comment\'), ?, ? ' +
+            'FROM movies m JOIN json_each(?) j ON json_extract(j.value, \'$.sid\') = m.douban_id WHERE 1 ' +
+            'ON CONFLICT(user_id, movie_id) DO UPDATE SET status = \'watched\', ' +
+            'watched_at = COALESCE(excluded.watched_at, marks.watched_at, excluded.updated_at), ' +
+            'rating = COALESCE(marks.rating, excluded.rating), ' +
+            'comment = COALESCE(marks.comment, excluded.comment), ' +
+            'updated_at = excluded.updated_at'
+          ).bind(user.id, now, now, JSON.stringify(items)).run();
           const cnt = await env.tspdt_users.prepare("SELECT COUNT(*) AS n FROM marks WHERE user_id = ? AND status = 'watched'")
             .bind(user.id).first();
           return json({ ok: true, count: (cnt && cnt.n) || 0 });
+        }
+
+        if (path === '/api/marks/clear' && request.method === 'POST') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          const res = await env.tspdt_users.prepare('DELETE FROM marks WHERE user_id = ?').bind(user.id).run();
+          return json({ ok: true, count: (res.meta && res.meta.changes) || 0 });
         }
 
         if (path === '/api/import/douban' && request.method === 'GET') {
@@ -268,36 +379,72 @@ export default {
           let res;
           try {
             res = await fetch(
-              'https://movie.douban.com/people/' + uid + '/collect?start=' + start + '&sort=time&rating=all&filter=all&mode=grid',
+              'https://movie.douban.com/people/' + uid + '/collect?start=' + start + '&sort=time&rating=all&filter=all&mode=list',
               { headers: DOUBAN_HEADERS, redirect: 'follow' }
             );
           } catch (e) {
-            return json({ error: '读取豆瓣失败，请稍后重试' }, 502);
+            return json({ error: '读取豆瓜失败，请稍后重试' }, 502);
           }
           if (!String(res.url || '').startsWith('https://movie.douban.com/')) {
-            return json({ error: '豆瓣要求安全验证，请稍后再试' }, 502);
+            return json({ error: '豆瓜要求安全验证，请稍后再试' }, 502);
           }
-          if (res.status === 404) return json({ error: '没有找到这个豆瓣用户' }, 404);
+          if (res.status === 404) return json({ error: '没有找到这个豆瓜用户' }, 404);
           if (res.status === 403) return json({ error: '该用户的收藏不公开，无法读取' }, 403);
-          if (res.status !== 200) return json({ error: '豆瓣暂时不可用，请稍后重试' }, 502);
+          if (res.status !== 200) return json({ error: '豆瓜暂时不可用，请稍后重试' }, 502);
           const page = await res.text();
           if (page.includes('没有权限') || page.includes('仅自己可见')) {
             return json({ error: '该用户的收藏不公开，无法读取' }, 403);
           }
-          const sids = [...new Set(Array.from(page.matchAll(/subject\/(\d+)/g), m => m[1]))];
+          /* 列表模式逐条目解析：sid、看过日期、个人星级（ratingN-t / allstarN0）与短评 */
+          const seen = new Map();
+          for (const chunk of page.split(/<div class="item(?:[^"]*)?"/).slice(1)) {
+            const sidMatch = chunk.match(/subject\/(\d+)/);
+            if (!sidMatch) continue;
+            const sid = sidMatch[1];
+            const dateDiv = chunk.match(/<div class="date"[^>]*>([\s\S]*?)<\/div>/);
+            const dateSpan = dateDiv ? null : chunk.match(/<span class="date"[^>]*>([\s\S]*?)<\/span>/);
+            const dateScope = dateDiv ? dateDiv[1] : (dateSpan ? dateSpan[1] : '');
+            let at = null;
+            const dateMatch = dateScope.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (dateMatch) {
+              const [y, m, d] = [Number(dateMatch[1]), Number(dateMatch[2]), Number(dateMatch[3])];
+              const t = Date.UTC(y, m - 1, d, 12);
+              if (Number.isFinite(t) && t >= MIN_WATCH_AT && t <= Date.now() + 864e5) at = t;
+            }
+            const starMatch = chunk.match(/class="rating([1-5])-t"/) || chunk.match(/class="allstar([1-5])0[\s"]/);
+            const rating = starMatch ? Number(starMatch[1]) * 2 : null;
+            const cm = chunk.match(/<div class="comment">([\s\S]*?)<\/div>/);
+            const comment = cm ? cleanDoubanText(cm[1], 1000) : null;
+            const prev = seen.get(sid);
+            if (!prev) seen.set(sid, { at, rating, comment });
+            else {
+              if (prev.at == null && at != null) prev.at = at;
+              if (prev.rating == null && rating != null) prev.rating = rating;
+              if (!prev.comment && comment) prev.comment = comment;
+            }
+          }
+          const items = [...seen.entries()].map(([sid, rec]) => ({ sid, at: rec.at, rating: rec.rating, comment: rec.comment }));
+          const sids = items.map(x => x.sid);
           const totalMatch = page.match(/看过的影视\((\d+)\)/);
           const total = totalMatch ? Number(totalMatch[1]) : null;
           if (!sids.length && total && start + DOUBAN_PAGE_SIZE <= total) {
             return json({ error: '豆瓣返回了异常页面，请稍后重试' }, 502);
           }
           let matched = [];
+          let matchedItems = [];
           if (sids.length) {
             const rows = await env.tspdt_users.prepare(
               'SELECT douban_id FROM movies WHERE douban_id IN (' + sids.map(() => '?').join(',') + ')'
             ).bind(...sids).all();
-            matched = (rows.results || []).map(r => r.douban_id);
+            const libSet = new Set((rows.results || []).map(r => r.douban_id));
+            matched = sids.filter(s => libSet.has(s));
+            matchedItems = items.filter(x => libSet.has(x.sid));
           }
-          return json({ matched, scanned: sids.length, total, done: sids.length === 0, next: start + DOUBAN_PAGE_SIZE });
+          return json({
+            matched, items: matchedItems,
+            scanned: sids.length, total,
+            done: sids.length === 0, next: start + DOUBAN_PAGE_SIZE,
+          });
         }
 
         return json({ error: 'not_found' }, 404);

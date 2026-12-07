@@ -1,0 +1,4820 @@
+{
+ "letterboxd": {
+  "1|Harakiri": {
+   "sid": "36993040",
+   "title": "Harakiri",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "2|The Human Condition III: A Soldier's Prayer": {
+   "sid": "1441039",
+   "title": "The Human Condition III: A Soldier's Prayer",
+   "year": null,
+   "conf": "high",
+   "votes": 4421,
+   "attempts": 1,
+   "note": "corrected (parts 5-6)"
+  },
+  "3|12 Angry Men": {
+   "sid": "1293182",
+   "title": "12 Angry Men",
+   "year": null,
+   "conf": "high",
+   "votes": 594351,
+   "attempts": 1
+  },
+  "4|Come and See": {
+   "sid": "35191230",
+   "title": "Come and See",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "5|High and Low": {
+   "sid": "6866815",
+   "title": "High and Low",
+   "year": null,
+   "conf": "high",
+   "votes": 32174,
+   "attempts": 1
+  },
+  "6|Seven Samurai": {
+   "sid": "1295399",
+   "title": "Seven Samurai",
+   "year": null,
+   "conf": "high",
+   "votes": 244194,
+   "attempts": 1
+  },
+  "7|The Shawshank Redemption": {
+   "sid": "1292052",
+   "title": "The Shawshank Redemption",
+   "year": null,
+   "conf": "high",
+   "votes": 3369405,
+   "attempts": 1
+  },
+  "8|The Godfather Part II": {
+   "sid": "26100958",
+   "title": "The Godfather Part II",
+   "year": null,
+   "conf": "high",
+   "votes": 1181173,
+   "attempts": 1
+  },
+  "9|The Human Condition I: No Greater Love": {
+   "sid": "1298561",
+   "title": "The Human Condition I: No Greater Love",
+   "year": null,
+   "conf": "mid",
+   "votes": 6415,
+   "attempts": 1
+  },
+  "10|City of God": {
+   "sid": "1292208",
+   "title": "City of God",
+   "year": null,
+   "conf": "high",
+   "votes": 340696,
+   "attempts": 1
+  },
+  "11|The Lord of the Rings: The Return of the King": {
+   "sid": "1291552",
+   "title": "The Lord of the Rings: The Return of the King",
+   "year": null,
+   "conf": "high",
+   "votes": 981627,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "12|Schindler's List": {
+   "sid": "1295124",
+   "title": "Schindler's List",
+   "year": null,
+   "conf": "high",
+   "votes": 1267513,
+   "attempts": 1
+  },
+  "13|Yi Yi": {
+   "sid": "1292434",
+   "title": "Yi Yi",
+   "year": null,
+   "conf": "high",
+   "votes": 536605,
+   "attempts": 1
+  },
+  "14|Cinema Paradiso": {
+   "sid": "1291828",
+   "title": "Cinema Paradiso",
+   "year": null,
+   "conf": "high",
+   "votes": 754266,
+   "attempts": 1
+  },
+  "15|Ikiru": {
+   "sid": "1293847",
+   "title": "Ikiru",
+   "year": null,
+   "conf": "high",
+   "votes": 58637,
+   "attempts": 1
+  },
+  "16|The Good, the Bad and the Ugly": {
+   "sid": "1401118",
+   "title": "The Good, the Bad and the Ugly",
+   "year": null,
+   "conf": "high",
+   "votes": 148328,
+   "attempts": 1
+  },
+  "17|Parasite": {
+   "sid": "5198049",
+   "title": "Parasite",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "18|The Godfather": {
+   "sid": "1291841",
+   "title": "The Godfather",
+   "year": null,
+   "conf": "high",
+   "votes": 1131500,
+   "attempts": 1
+  },
+  "19|Ran": {
+   "sid": "5125147",
+   "title": "Ran",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "20|La Haine": {
+   "sid": "5220208",
+   "title": "La Haine",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "21|Le Trou": {
+   "sid": "34955225",
+   "title": "Le Trou",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "22|Autumn Sonata": {
+   "sid": "1297268",
+   "title": "Autumn Sonata",
+   "year": null,
+   "conf": "high",
+   "votes": 57795,
+   "attempts": 1
+  },
+  "23|The Dark Knight": {
+   "sid": "1851857",
+   "title": "The Dark Knight",
+   "year": null,
+   "conf": "high",
+   "votes": 1220246,
+   "attempts": 1
+  },
+  "24|The Human Condition II: Road to Eternity": {
+   "sid": "1441038",
+   "title": "The Human Condition II: Road to Eternity",
+   "year": null,
+   "conf": "high",
+   "votes": 0,
+   "attempts": 2,
+   "note": "corrected via list data"
+  },
+  "25|A Brighter Summer Day": {
+   "sid": "1292329",
+   "title": "A Brighter Summer Day",
+   "year": null,
+   "conf": "high",
+   "votes": 385397,
+   "attempts": 1
+  },
+  "26|Grave of the Fireflies": {
+   "sid": "1293318",
+   "title": "Grave of the Fireflies",
+   "year": null,
+   "conf": "high",
+   "votes": 441258,
+   "attempts": 1
+  },
+  "27|Neon Genesis Evangelion: The End of Evangelion": {
+   "sid": "1308892",
+   "title": "Neon Genesis Evangelion: The End of Evangelion",
+   "year": null,
+   "conf": "high",
+   "votes": 208347,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "28|The Battle of Algiers": {
+   "sid": "1419005",
+   "title": "The Battle of Algiers",
+   "year": null,
+   "conf": "high",
+   "votes": 13258,
+   "attempts": 1
+  },
+  "29|I Am Cuba": {
+   "sid": "1432669",
+   "title": "I Am Cuba",
+   "year": null,
+   "conf": "high",
+   "votes": 23477,
+   "attempts": 1
+  },
+  "30|The Cranes Are Flying": {
+   "sid": "1302077",
+   "title": "The Cranes Are Flying",
+   "year": null,
+   "conf": "high",
+   "votes": 24691,
+   "attempts": 1
+  },
+  "31|GoodFellas": {
+   "sid": "10539885",
+   "title": "GoodFellas",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "32|La Bola Negra": {
+   "sid": "37215318",
+   "title": "La Bola Negra",
+   "year": null,
+   "conf": "high",
+   "votes": 50757,
+   "attempts": 1
+  },
+  "33|Interstellar": {
+   "sid": "1889243",
+   "title": "Interstellar",
+   "year": null,
+   "conf": "high",
+   "votes": 2244348,
+   "attempts": 1
+  },
+  "34|There Will Be Blood": {
+   "sid": "1945780",
+   "title": "There Will Be Blood",
+   "year": null,
+   "conf": "high",
+   "votes": 116120,
+   "attempts": 1
+  },
+  "35|Incendies": {
+   "sid": "4935242",
+   "title": "Incendies",
+   "year": null,
+   "conf": "high",
+   "votes": 110552,
+   "attempts": 1
+  },
+  "36|Woman in the Dunes": {
+   "sid": "1295812",
+   "title": "Woman in the Dunes",
+   "year": null,
+   "conf": "high",
+   "votes": 17384,
+   "attempts": 1
+  },
+  "37|It's a Wonderful Life": {
+   "sid": "1293749",
+   "title": "It's a Wonderful Life",
+   "year": null,
+   "conf": "high",
+   "votes": 125312,
+   "attempts": 1
+  },
+  "38|Paths of Glory": {
+   "sid": "3914532",
+   "title": "Paths of Glory",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "39|Club Kid": {
+   "sid": "37496381",
+   "title": "Club Kid",
+   "year": null,
+   "conf": "mid",
+   "votes": 1078,
+   "attempts": 1
+  },
+  "40|The Lord of the Rings: The Two Towers": {
+   "sid": "1291572",
+   "title": "The Lord of the Rings: The Two Towers",
+   "year": null,
+   "conf": "high",
+   "votes": 981631,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "41|Andrei Rublev": {
+   "sid": "1298248",
+   "title": "Andrei Rublev",
+   "year": null,
+   "conf": "high",
+   "votes": 24791,
+   "attempts": 1
+  },
+  "42|Sunset Boulevard": {
+   "sid": "25720144",
+   "title": "Sunset Boulevard",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "43|The Ascent": {
+   "sid": "5179811",
+   "title": "The Ascent",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "44|Apocalypse Now": {
+   "sid": "1292260",
+   "title": "Apocalypse Now",
+   "year": null,
+   "conf": "high",
+   "votes": 135288,
+   "attempts": 1
+  },
+  "45|Spirited Away": {
+   "sid": "1291561",
+   "title": "Spirited Away",
+   "year": null,
+   "conf": "high",
+   "votes": 2585131,
+   "attempts": 1
+  },
+  "46|The Apartment": {
+   "sid": "1394218",
+   "title": "The Apartment",
+   "year": null,
+   "conf": "high",
+   "votes": 69799,
+   "attempts": 1
+  },
+  "47|Portrait of a Lady on Fire": {
+   "sid": "30257175",
+   "title": "Portrait of a Lady on Fire",
+   "year": null,
+   "conf": "high",
+   "votes": 285235,
+   "attempts": 1
+  },
+  "48|Tokyo Story": {
+   "sid": "3991933",
+   "title": "Tokyo Story",
+   "year": null,
+   "conf": "high",
+   "votes": 196222,
+   "attempts": 1
+  },
+  "49|Memories of Murder": {
+   "sid": "1300299",
+   "title": "Memories of Murder",
+   "year": null,
+   "conf": "high",
+   "votes": 859415,
+   "attempts": 1
+  },
+  "50|Whiplash": {
+   "sid": "5059645",
+   "title": "Whiplash",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "51|Lawrence of Arabia": {
+   "sid": "1418247",
+   "title": "Lawrence of Arabia",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "52|Swing Girls": {
+   "sid": "1361254",
+   "title": "Swing Girls",
+   "year": null,
+   "conf": "high",
+   "votes": 72145,
+   "attempts": 1
+  },
+  "53|Life Is Beautiful": {
+   "sid": "1302206",
+   "title": "Life Is Beautiful",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "54|Witness for the Prosecution": {
+   "sid": "1296141",
+   "title": "Witness for the Prosecution",
+   "year": null,
+   "conf": "high",
+   "votes": 771372,
+   "attempts": 1
+  },
+  "55|The Passion of Joan of Arc": {
+   "sid": "36185588",
+   "title": "The Passion of Joan of Arc",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "56|Nobody Knows": {
+   "sid": "1292337",
+   "title": "Nobody Knows",
+   "year": null,
+   "conf": "high",
+   "votes": 382257,
+   "attempts": 1
+  },
+  "57|Mishima: A Life in Four Chapters": {
+   "sid": "1305345",
+   "title": "Mishima: A Life in Four Chapters",
+   "year": null,
+   "conf": "high",
+   "votes": 0,
+   "attempts": 2,
+   "note": "resolved via public search"
+  },
+  "58|Barry Lyndon": {
+   "sid": "1292472",
+   "title": "Barry Lyndon",
+   "year": null,
+   "conf": "high",
+   "votes": 61157,
+   "attempts": 1
+  },
+  "59|The Voice of Hind Rajab": {
+   "sid": "37445715",
+   "title": "The Voice of Hind Rajab",
+   "year": null,
+   "conf": "mid",
+   "votes": 2602,
+   "attempts": 1
+  },
+  "60|Farewell My Concubine": {
+   "sid": "1291546",
+   "title": "Farewell My Concubine",
+   "year": null,
+   "conf": "high",
+   "votes": 2469171,
+   "attempts": 1
+  },
+  "61|The Red Shoes": {
+   "sid": "5049738",
+   "title": "The Red Shoes",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "62|The Pianist": {
+   "sid": "1292001",
+   "title": "The Pianist",
+   "year": null,
+   "conf": "high",
+   "votes": 1915964,
+   "attempts": 1
+  },
+  "63|The Empire Strikes Back": {
+   "sid": "1296528",
+   "title": "The Empire Strikes Back",
+   "year": null,
+   "conf": "high",
+   "votes": 122423,
+   "attempts": 1
+  },
+  "64|Sansho the Bailiff": {
+   "sid": "1303573",
+   "title": "Sansho the Bailiff",
+   "year": null,
+   "conf": "mid",
+   "votes": 7880,
+   "attempts": 1
+  },
+  "65|Close-Up": {
+   "sid": "3053314",
+   "title": "Close-Up",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "66|Spider-Man: Across the Spider-Verse": {
+   "sid": "30391186",
+   "title": "Spider-Man: Across the Spider-Verse",
+   "year": null,
+   "conf": "high",
+   "votes": 524450,
+   "attempts": 1
+  },
+  "67|A Woman Under the Influence": {
+   "sid": "1293525",
+   "title": "A Woman Under the Influence",
+   "year": null,
+   "conf": "mid",
+   "votes": 6347,
+   "attempts": 1
+  },
+  "68|A Separation": {
+   "sid": "5964718",
+   "title": "A Separation",
+   "year": null,
+   "conf": "high",
+   "votes": 273616,
+   "attempts": 1
+  },
+  "69|Princess Mononoke": {
+   "sid": "1297359",
+   "title": "Princess Mononoke",
+   "year": null,
+   "conf": "high",
+   "votes": 685507,
+   "attempts": 1
+  },
+  "70|Fanny and Alexander": {
+   "sid": "1292784",
+   "title": "Fanny and Alexander",
+   "year": null,
+   "conf": "high",
+   "votes": 24648,
+   "attempts": 1
+  },
+  "71|Spider-Man: Into the Spider-Verse": {
+   "sid": "26374197",
+   "title": "Spider-Man: Into the Spider-Verse",
+   "year": null,
+   "conf": "high",
+   "votes": 778474,
+   "attempts": 1
+  },
+  "72|Do the Right Thing": {
+   "sid": "1293958",
+   "title": "Do the Right Thing",
+   "year": null,
+   "conf": "high",
+   "votes": 19175,
+   "attempts": 1
+  },
+  "73|Love Exposure": {
+   "sid": "2361266",
+   "title": "Love Exposure",
+   "year": null,
+   "conf": "high",
+   "votes": 64192,
+   "attempts": 1
+  },
+  "74|Good Will Hunting": {
+   "sid": "1292656",
+   "title": "Good Will Hunting",
+   "year": null,
+   "conf": "high",
+   "votes": 833402,
+   "attempts": 1
+  },
+  "75|The Lord of the Rings: The Fellowship of the Ring": {
+   "sid": "1291571",
+   "title": "The Lord of the Rings: The Fellowship of the Ring",
+   "year": null,
+   "conf": "high",
+   "votes": 981633,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "76|The Handmaiden": {
+   "sid": "25977027",
+   "title": "The Handmaiden",
+   "year": null,
+   "conf": "high",
+   "votes": 601632,
+   "attempts": 1
+  },
+  "77|Nights of Cabiria": {
+   "sid": "1294781",
+   "title": "Nights of Cabiria",
+   "year": null,
+   "conf": "high",
+   "votes": 53672,
+   "attempts": 1
+  },
+  "78|Paper Moon": {
+   "sid": "1303357",
+   "title": "Paper Moon",
+   "year": null,
+   "conf": "high",
+   "votes": 21534,
+   "attempts": 1
+  },
+  "79|Once Upon a Time in the West": {
+   "sid": "1293394",
+   "title": "Once Upon a Time in the West",
+   "year": null,
+   "conf": "high",
+   "votes": 68162,
+   "attempts": 1
+  },
+  "80|An Elephant Sitting Still": {
+   "sid": "27172891",
+   "title": "An Elephant Sitting Still",
+   "year": null,
+   "conf": "high",
+   "votes": 237277,
+   "attempts": 1
+  },
+  "81|Se7en": {
+   "sid": "27140101",
+   "title": "Se7en",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "82|Stalker": {
+   "sid": "3312344",
+   "title": "Stalker",
+   "year": null,
+   "conf": "high",
+   "votes": 110868,
+   "attempts": 1
+  },
+  "83|Red Beard": {
+   "sid": "1296679",
+   "title": "Red Beard",
+   "year": null,
+   "conf": "high",
+   "votes": 22460,
+   "attempts": 1
+  },
+  "84|Z": {
+   "sid": "2132473",
+   "title": "Z",
+   "year": null,
+   "conf": "high",
+   "votes": 359730,
+   "attempts": 1
+  },
+  "85|Apur Sansar": {
+   "sid": "1295720",
+   "title": "Apur Sansar",
+   "year": null,
+   "conf": "mid",
+   "votes": 6573,
+   "attempts": 1
+  },
+  "86|Dune: Part Two": {
+   "sid": "35575567",
+   "title": "Dune: Part Two",
+   "year": null,
+   "conf": "high",
+   "votes": 565198,
+   "attempts": 1
+  },
+  "87|Judgment at Nuremberg": {
+   "sid": "1292589",
+   "title": "Judgment at Nuremberg",
+   "year": null,
+   "conf": "high",
+   "votes": 12416,
+   "attempts": 1
+  },
+  "88|Amadeus": {
+   "sid": "1293399",
+   "title": "Amadeus",
+   "year": null,
+   "conf": "high",
+   "votes": 106433,
+   "attempts": 1
+  },
+  "89|Wildwood": {
+   "sid": "10562215",
+   "title": "Wildwood",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "90|One Flew Over the Cuckoo's Nest": {
+   "sid": "1292224",
+   "title": "One Flew Over the Cuckoo's Nest",
+   "year": null,
+   "conf": "high",
+   "votes": 615260,
+   "attempts": 1
+  },
+  "91|Perfect Blue": {
+   "sid": "1395091",
+   "title": "Perfect Blue",
+   "year": null,
+   "conf": "high",
+   "votes": 440515,
+   "attempts": 1
+  },
+  "92|How to Make Millions Before Grandma Dies": {
+   "sid": "36328210",
+   "title": "How to Make Millions Before Grandma Dies",
+   "year": null,
+   "conf": "high",
+   "votes": 374419,
+   "attempts": 1
+  },
+  "93|In the Mood for Love": {
+   "sid": "1291557",
+   "title": "In the Mood for Love",
+   "year": null,
+   "conf": "high",
+   "votes": 829542,
+   "attempts": 1
+  },
+  "94|Persona": {
+   "sid": "1294438",
+   "title": "Persona",
+   "year": null,
+   "conf": "high",
+   "votes": 47310,
+   "attempts": 1
+  },
+  "95|The Wages of Fear": {
+   "sid": "35410060",
+   "title": "The Wages of Fear",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "96|Inglourious Basterds": {
+   "sid": "1438652",
+   "title": "Inglourious Basterds",
+   "year": null,
+   "conf": "high",
+   "votes": 581845,
+   "attempts": 1
+  },
+  "97|Howl's Moving Castle": {
+   "sid": "1308807",
+   "title": "Howl's Moving Castle",
+   "year": null,
+   "conf": "high",
+   "votes": 1323856,
+   "attempts": 1
+  },
+  "98|All About Eve": {
+   "sid": "3231841",
+   "title": "All About Eve",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "99|Where Is the Friend's House?": {
+   "sid": "1301897",
+   "title": "Where Is the Friend's House?",
+   "year": null,
+   "conf": "high",
+   "votes": 57084,
+   "attempts": 1
+  },
+  "100|Scenes from a Marriage": {
+   "sid": "1292981",
+   "title": "Scenes from a Marriage",
+   "year": null,
+   "conf": "high",
+   "votes": 35295,
+   "attempts": 1
+  },
+  "101|Rear Window": {
+   "sid": "1299080",
+   "title": "Rear Window",
+   "year": null,
+   "conf": "high",
+   "votes": 242051,
+   "attempts": 1
+  },
+  "102|Satantango": {
+   "sid": "1422088",
+   "title": "Satantango",
+   "year": null,
+   "conf": "high",
+   "votes": 16877,
+   "attempts": 1
+  },
+  "103|Dead Poets Society": {
+   "sid": "1291548",
+   "title": "Dead Poets Society",
+   "year": null,
+   "conf": "high",
+   "votes": 908765,
+   "attempts": 1
+  },
+  "104|Chainsaw Man – The Movie: Reze Arc": {
+   "sid": "37291780",
+   "title": "Chainsaw Man – The Movie: Reze Arc",
+   "year": null,
+   "conf": "high",
+   "votes": 0,
+   "attempts": 2,
+   "note": "resolved via public search"
+  },
+  "105|Oldboy": {
+   "sid": "1308865",
+   "title": "Oldboy",
+   "year": null,
+   "conf": "high",
+   "votes": 340462,
+   "attempts": 1
+  },
+  "106|Twin Peaks: Fire Walk with Me": {
+   "sid": "1303472",
+   "title": "Twin Peaks: Fire Walk with Me",
+   "year": null,
+   "conf": "high",
+   "votes": 21847,
+   "attempts": 1
+  },
+  "107|Paris, Texas": {
+   "sid": "1302061",
+   "title": "Paris, Texas",
+   "year": null,
+   "conf": "high",
+   "votes": 101991,
+   "attempts": 1
+  },
+  "108|Central Station": {
+   "sid": "1292218",
+   "title": "Central Station",
+   "year": null,
+   "conf": "high",
+   "votes": 125994,
+   "attempts": 1
+  },
+  "109|It's Such a Beautiful Day": {
+   "sid": "19965194",
+   "title": "It's Such a Beautiful Day",
+   "year": null,
+   "conf": "mid",
+   "votes": 2914,
+   "attempts": 1
+  },
+  "110|Sherlock Jr.": {
+   "sid": "1303408",
+   "title": "Sherlock Jr.",
+   "year": null,
+   "conf": "high",
+   "votes": 36018,
+   "attempts": 1
+  },
+  "111|Monster": {
+   "sid": "35797709",
+   "title": "Monster",
+   "year": null,
+   "conf": "high",
+   "votes": 269723,
+   "attempts": 1
+  },
+  "112|The Departed": {
+   "sid": "1315316",
+   "title": "The Departed",
+   "year": null,
+   "conf": "high",
+   "votes": 147160,
+   "attempts": 1
+  },
+  "113|Raise the Red Lantern": {
+   "sid": "1293323",
+   "title": "Raise the Red Lantern",
+   "year": null,
+   "conf": "high",
+   "votes": 395681,
+   "attempts": 1
+  },
+  "114|Singin' in the Rain": {
+   "sid": "1293460",
+   "title": "Singin' in the Rain",
+   "year": null,
+   "conf": "high",
+   "votes": 278195,
+   "attempts": 1
+  },
+  "115|The Thing": {
+   "sid": "37236859",
+   "title": "The Thing",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "116|Army of Shadows": {
+   "sid": "1466419",
+   "title": "Army of Shadows",
+   "year": null,
+   "conf": "high",
+   "votes": 12414,
+   "attempts": 1
+  },
+  "117|Django Unchained": {
+   "sid": "6307447",
+   "title": "Django Unchained",
+   "year": null,
+   "conf": "high",
+   "votes": 712343,
+   "attempts": 1
+  },
+  "118|Prisoners": {
+   "sid": "1291544",
+   "title": "Prisoners",
+   "year": null,
+   "conf": "high",
+   "votes": 914657,
+   "attempts": 1
+  },
+  "119|Eternity and a Day": {
+   "sid": "1293455",
+   "title": "Eternity and a Day",
+   "year": null,
+   "conf": "high",
+   "votes": 57263,
+   "attempts": 1
+  },
+  "120|All That Jazz": {
+   "sid": "1299330",
+   "title": "All That Jazz",
+   "year": null,
+   "conf": "high",
+   "votes": 13190,
+   "attempts": 1
+  },
+  "121|A Man Escaped": {
+   "sid": "1303562",
+   "title": "A Man Escaped",
+   "year": null,
+   "conf": "high",
+   "votes": 24896,
+   "attempts": 1
+  },
+  "122|Still Walking": {
+   "sid": "34865267",
+   "title": "Still Walking",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "123|Puella Magi Madoka Magica the Movie Part III: Rebellion": {
+   "sid": "10569151",
+   "title": "Puella Magi Madoka Magica the Movie Part III: Rebellion",
+   "year": null,
+   "conf": "high",
+   "votes": 28689,
+   "attempts": 1
+  },
+  "124|The Silence of the Lambs": {
+   "sid": "1293544",
+   "title": "The Silence of the Lambs",
+   "year": null,
+   "conf": "high",
+   "votes": 1037684,
+   "attempts": 1
+  },
+  "125|A Special Day": {
+   "sid": "1293395",
+   "title": "A Special Day",
+   "year": null,
+   "conf": "mid",
+   "votes": 5158,
+   "attempts": 1
+  },
+  "126|I'm Still Here": {
+   "sid": "36913871",
+   "title": "I'm Still Here",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "127|Das Boot": {
+   "sid": "1293909",
+   "title": "Das Boot",
+   "year": null,
+   "conf": "high",
+   "votes": 53023,
+   "attempts": 1
+  },
+  "128|The Odyssey": {
+   "sid": "3134482",
+   "title": "The Odyssey",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "129|Three Colours: Red": {
+   "sid": "1292047",
+   "title": "Three Colours: Red",
+   "year": null,
+   "conf": "high",
+   "votes": 148748,
+   "attempts": 1
+  },
+  "130|To Be or Not to Be": {
+   "sid": "5093109",
+   "title": "To Be or Not to Be",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "131|Ordet": {
+   "sid": "5167523",
+   "title": "Ordet",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "132|The Young Girls of Rochefort": {
+   "sid": "1301648",
+   "title": "The Young Girls of Rochefort",
+   "year": null,
+   "conf": "mid",
+   "votes": 5586,
+   "attempts": 1
+  },
+  "133|Heat": {
+   "sid": "26393424",
+   "title": "Heat",
+   "year": null,
+   "conf": "mid",
+   "votes": 160,
+   "attempts": 1
+  },
+  "134|The Great Dictator": {
+   "sid": "1295646",
+   "title": "The Great Dictator",
+   "year": null,
+   "conf": "high",
+   "votes": 93205,
+   "attempts": 1
+  },
+  "135|Perfect Days": {
+   "sid": "37303768",
+   "title": "Perfect Days",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "136|The Elephant Man": {
+   "sid": "5187490",
+   "title": "The Elephant Man",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "137|The Celebration": {
+   "sid": "1292908",
+   "title": "The Celebration",
+   "year": null,
+   "conf": "high",
+   "votes": 13885,
+   "attempts": 1
+  },
+  "138|Late Spring": {
+   "sid": "36749548",
+   "title": "Late Spring",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "139|Taste of Cherry": {
+   "sid": "1296177",
+   "title": "Taste of Cherry",
+   "year": null,
+   "conf": "high",
+   "votes": 53501,
+   "attempts": 1
+  },
+  "140|Rocco and His Brothers": {
+   "sid": "1303558",
+   "title": "Rocco and His Brothers",
+   "year": null,
+   "conf": "mid",
+   "votes": 7333,
+   "attempts": 1
+  },
+  "141|Mommy": {
+   "sid": "37314846",
+   "title": "Mommy",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "142|Pather Panchali": {
+   "sid": "1306019",
+   "title": "Pather Panchali",
+   "year": null,
+   "conf": "high",
+   "votes": 13687,
+   "attempts": 1
+  },
+  "143|Wild Strawberries": {
+   "sid": "1293071",
+   "title": "Wild Strawberries",
+   "year": null,
+   "conf": "high",
+   "votes": 103961,
+   "attempts": 1
+  },
+  "144|Funeral Parade of Roses": {
+   "sid": "1449471",
+   "title": "Funeral Parade of Roses",
+   "year": null,
+   "conf": "mid",
+   "votes": 6042,
+   "attempts": 1
+  },
+  "145|Brief Encounter": {
+   "sid": "36913089",
+   "title": "Brief Encounter",
+   "year": null,
+   "conf": "high",
+   "votes": 12574,
+   "attempts": 1
+  },
+  "146|Shoplifters": {
+   "sid": "27622447",
+   "title": "Shoplifters",
+   "year": null,
+   "conf": "high",
+   "votes": 911006,
+   "attempts": 1
+  },
+  "147|Project Hail Mary": {
+   "sid": "35010610",
+   "title": "Project Hail Mary",
+   "year": null,
+   "conf": "high",
+   "votes": 583636,
+   "attempts": 1
+  },
+  "148|The Seventh Seal": {
+   "sid": "1293234",
+   "title": "The Seventh Seal",
+   "year": null,
+   "conf": "high",
+   "votes": 67582,
+   "attempts": 1
+  },
+  "149|The Prestige": {
+   "sid": "1780330",
+   "title": "The Prestige",
+   "year": null,
+   "conf": "high",
+   "votes": 986619,
+   "attempts": 1
+  },
+  "150|Landscape in the Mist": {
+   "sid": "1294252",
+   "title": "Landscape in the Mist",
+   "year": null,
+   "conf": "high",
+   "votes": 62963,
+   "attempts": 1
+  },
+  "151|Dog Day Afternoon": {
+   "sid": "1293374",
+   "title": "Dog Day Afternoon",
+   "year": null,
+   "conf": "high",
+   "votes": 125333,
+   "attempts": 1
+  },
+  "152|City Lights": {
+   "sid": "5198996",
+   "title": "City Lights",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "153|Before Sunset": {
+   "sid": "1291990",
+   "title": "Before Sunset",
+   "year": null,
+   "conf": "high",
+   "votes": 674247,
+   "attempts": 1
+  },
+  "154|The Green Mile": {
+   "sid": "1300374",
+   "title": "The Green Mile",
+   "year": null,
+   "conf": "high",
+   "votes": 399511,
+   "attempts": 1
+  },
+  "155|Mirror": {
+   "sid": "5967821",
+   "title": "Mirror",
+   "year": null,
+   "conf": "high",
+   "votes": 74120,
+   "attempts": 1
+  },
+  "156|Psycho": {
+   "sid": "1293181",
+   "title": "Psycho",
+   "year": null,
+   "conf": "high",
+   "votes": 369182,
+   "attempts": 1
+  },
+  "157|Chinatown": {
+   "sid": "27619748",
+   "title": "Chinatown",
+   "year": null,
+   "conf": "high",
+   "votes": 1151860,
+   "attempts": 1
+  },
+  "158|Wings of Desire": {
+   "sid": "1292504",
+   "title": "Wings of Desire",
+   "year": null,
+   "conf": "high",
+   "votes": 60464,
+   "attempts": 1
+  },
+  "159|Fail Safe": {
+   "sid": "37228368",
+   "title": "Fail Safe",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "160|Underground": {
+   "sid": "1292206",
+   "title": "Underground",
+   "year": null,
+   "conf": "high",
+   "votes": 89856,
+   "attempts": 1
+  },
+  "161|No Country for Old Men": {
+   "sid": "1857099",
+   "title": "No Country for Old Men",
+   "year": null,
+   "conf": "high",
+   "votes": 368815,
+   "attempts": 1
+  },
+  "162|Song of the Sea": {
+   "sid": "5233264",
+   "title": "Song of the Sea",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "163|Sing Sing": {
+   "sid": "5221441",
+   "title": "Sing Sing",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "164|Children of Men": {
+   "sid": "1478064",
+   "title": "Children of Men",
+   "year": null,
+   "conf": "high",
+   "votes": 97845,
+   "attempts": 1
+  },
+  "165|Yojimbo": {
+   "sid": "1292515",
+   "title": "Yojimbo",
+   "year": null,
+   "conf": "high",
+   "votes": 67160,
+   "attempts": 1
+  },
+  "166|The Father": {
+   "sid": "6738586",
+   "title": "The Father",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "167|Malcolm X": {
+   "sid": "1292681",
+   "title": "Malcolm X",
+   "year": null,
+   "conf": "mid",
+   "votes": 5441,
+   "attempts": 1
+  },
+  "168|Fantastic Mr. Fox": {
+   "sid": "1759386",
+   "title": "Fantastic Mr. Fox",
+   "year": null,
+   "conf": "high",
+   "votes": 219417,
+   "attempts": 1
+  },
+  "169|Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb": {
+   "sid": "1322848",
+   "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+   "year": null,
+   "conf": "high",
+   "votes": 124201,
+   "attempts": 1
+  },
+  "170|The Cremator": {
+   "sid": "1486017",
+   "title": "The Cremator",
+   "year": null,
+   "conf": "mid",
+   "votes": 6001,
+   "attempts": 1
+  },
+  "171|Evangelion: 3.0+1.0 Thrice Upon a Time": {
+   "sid": "1457573",
+   "title": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+   "year": null,
+   "conf": "high",
+   "votes": 208356,
+   "attempts": 1,
+   "note": "needs lookup"
+  },
+  "172|The Treasure of the Sierra Madre": {
+   "sid": "1292516",
+   "title": "The Treasure of the Sierra Madre",
+   "year": null,
+   "conf": "high",
+   "votes": 11973,
+   "attempts": 1
+  },
+  "173|Tampopo": {
+   "sid": "1294009",
+   "title": "Tampopo",
+   "year": null,
+   "conf": "high",
+   "votes": 16039,
+   "attempts": 1
+  },
+  "174|Terminator 2: Judgment Day": {
+   "sid": "1291844",
+   "title": "Terminator 2: Judgment Day",
+   "year": null,
+   "conf": "high",
+   "votes": 398585,
+   "attempts": 1
+  },
+  "175|Dersu Uzala": {
+   "sid": "1300034",
+   "title": "Dersu Uzala",
+   "year": null,
+   "conf": "high",
+   "votes": 12439,
+   "attempts": 1
+  },
+  "176|Life, and Nothing More…": {
+   "sid": "1303471",
+   "title": "Life, and Nothing More…",
+   "year": null,
+   "conf": "high",
+   "votes": 30009,
+   "attempts": 1
+  },
+  "177|Samurai Rebellion": {
+   "sid": "1300738",
+   "title": "Samurai Rebellion",
+   "year": null,
+   "conf": "high",
+   "votes": 15516,
+   "attempts": 1
+  },
+  "178|Werckmeister Harmonies": {
+   "sid": "1416898",
+   "title": "Werckmeister Harmonies",
+   "year": null,
+   "conf": "high",
+   "votes": 22475,
+   "attempts": 1
+  },
+  "179|Before Sunrise": {
+   "sid": "1296339",
+   "title": "Before Sunrise",
+   "year": null,
+   "conf": "high",
+   "votes": 825763,
+   "attempts": 1
+  },
+  "180|The Lives of Others": {
+   "sid": "1900841",
+   "title": "The Lives of Others",
+   "year": null,
+   "conf": "high",
+   "votes": 643408,
+   "attempts": 1
+  },
+  "181|The Fall": {
+   "sid": "35700395",
+   "title": "The Fall",
+   "year": null,
+   "conf": "high",
+   "votes": 238496,
+   "attempts": 1
+  },
+  "182|The 400 Blows": {
+   "sid": "1300056",
+   "title": "The 400 Blows",
+   "year": null,
+   "conf": "high",
+   "votes": 149284,
+   "attempts": 1
+  },
+  "183|The Iron Giant": {
+   "sid": "1293863",
+   "title": "The Iron Giant",
+   "year": null,
+   "conf": "high",
+   "votes": 34458,
+   "attempts": 1
+  },
+  "184|The Hunt": {
+   "sid": "6985810",
+   "title": "The Hunt",
+   "year": null,
+   "conf": "high",
+   "votes": 484592,
+   "attempts": 1
+  },
+  "185|Secrets & Lies": {
+   "sid": "1294477",
+   "title": "Secrets & Lies",
+   "year": null,
+   "conf": "high",
+   "votes": 12819,
+   "attempts": 1
+  },
+  "186|Some Like It Hot": {
+   "sid": "26879060",
+   "title": "Some Like It Hot",
+   "year": null,
+   "conf": "high",
+   "votes": 180734,
+   "attempts": 1
+  },
+  "187|Look Back": {
+   "sid": "36765646",
+   "title": "Look Back",
+   "year": null,
+   "conf": "high",
+   "votes": 184905,
+   "attempts": 1
+  },
+  "188|Ritual": {
+   "sid": "25699575",
+   "title": "Ritual",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "189|M": {
+   "sid": "25772709",
+   "title": "M",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "190|Interstella 5555: The 5tory of the 5ecret 5tar 5ystem": {
+   "sid": "1460443",
+   "title": "Interstella 5555: The 5tory of the 5ecret 5tar 5ystem",
+   "year": null,
+   "conf": "mid",
+   "votes": 2449,
+   "attempts": 1
+  },
+  "191|Opening Night": {
+   "sid": "26340624",
+   "title": "Opening Night",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "192|Casablanca": {
+   "sid": "5062081",
+   "title": "Casablanca",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "193|Cure": {
+   "sid": "3606979",
+   "title": "Cure",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "194|Kizumonogatari Part 3: Reiketsu": {
+   "sid": "35550795",
+   "title": "Kizumonogatari Part 3: Reiketsu",
+   "year": null,
+   "conf": "high",
+   "votes": 92192,
+   "attempts": 1
+  },
+  "195|Children of Paradise": {
+   "sid": "1300375",
+   "title": "Children of Paradise",
+   "year": null,
+   "conf": "mid",
+   "votes": 6927,
+   "attempts": 1
+  },
+  "196|The Man Who Shot Liberty Valance": {
+   "sid": "1295134",
+   "title": "The Man Who Shot Liberty Valance",
+   "year": null,
+   "conf": "mid",
+   "votes": 7260,
+   "attempts": 1
+  },
+  "197|The Devils": {
+   "sid": "1482072",
+   "title": "The Devils",
+   "year": null,
+   "conf": "high",
+   "votes": 866616,
+   "attempts": 1
+  },
+  "198|Bicycle Thieves": {
+   "sid": "5205421",
+   "title": "Bicycle Thieves",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "199|Ace in the Hole": {
+   "sid": "5178132",
+   "title": "Ace in the Hole",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "200|Akira": {
+   "sid": "25942379",
+   "title": "Akira",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "201|The Sacrifice": {
+   "sid": "26995177",
+   "title": "The Sacrifice",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "202|We All Loved Each Other So Much": {
+   "sid": "1306049",
+   "title": "We All Loved Each Other So Much",
+   "year": null,
+   "conf": "mid",
+   "votes": 1918,
+   "attempts": 1
+  },
+  "203|Sorcerer": {
+   "sid": "1295038",
+   "title": "Sorcerer",
+   "year": null,
+   "conf": "high",
+   "votes": 1458418,
+   "attempts": 1
+  },
+  "204|Fight Club": {
+   "sid": "1292000",
+   "title": "Fight Club",
+   "year": null,
+   "conf": "high",
+   "votes": 1001556,
+   "attempts": 1
+  },
+  "205|Mary and Max": {
+   "sid": "3072124",
+   "title": "Mary and Max",
+   "year": null,
+   "conf": "high",
+   "votes": 480071,
+   "attempts": 1
+  },
+  "206|Who's Afraid of Virginia Woolf?": {
+   "sid": "1295137",
+   "title": "Who's Afraid of Virginia Woolf?",
+   "year": null,
+   "conf": "mid",
+   "votes": 6564,
+   "attempts": 1
+  },
+  "207|Chungking Express": {
+   "sid": "1291999",
+   "title": "Chungking Express",
+   "year": null,
+   "conf": "high",
+   "votes": 942701,
+   "attempts": 1
+  },
+  "208|Kamikaze Girls": {
+   "sid": "1388175",
+   "title": "Kamikaze Girls",
+   "year": null,
+   "conf": "high",
+   "votes": 91472,
+   "attempts": 1
+  },
+  "209|The Holdovers": {
+   "sid": "35496212",
+   "title": "The Holdovers",
+   "year": null,
+   "conf": "high",
+   "votes": 46154,
+   "attempts": 1
+  },
+  "210|A Matter of Life and Death": {
+   "sid": "36801000",
+   "title": "A Matter of Life and Death",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "211|The Tale of The Princess Kaguya": {
+   "sid": "35665988",
+   "title": "The Tale of The Princess Kaguya",
+   "year": null,
+   "conf": "high",
+   "votes": 298734,
+   "attempts": 1
+  },
+  "212|Tokyo Godfathers": {
+   "sid": "1310177",
+   "title": "Tokyo Godfathers",
+   "year": null,
+   "conf": "high",
+   "votes": 302117,
+   "attempts": 1
+  },
+  "213|I Swear": {
+   "sid": "5206403",
+   "title": "I Swear",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "214|Saving Private Ryan": {
+   "sid": "1292849",
+   "title": "Saving Private Ryan",
+   "year": null,
+   "conf": "high",
+   "votes": 742617,
+   "attempts": 1
+  },
+  "215|Network": {
+   "sid": "34954281",
+   "title": "Network",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "216|La Notte": {
+   "sid": "36440122",
+   "title": "La Notte",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "217|Rififi": {
+   "sid": "1299885",
+   "title": "Rififi",
+   "year": null,
+   "conf": "mid",
+   "votes": 6507,
+   "attempts": 1
+  },
+  "218|The Sound of Music": {
+   "sid": "1294408",
+   "title": "The Sound of Music",
+   "year": null,
+   "conf": "high",
+   "votes": 698651,
+   "attempts": 1
+  },
+  "219|Aparajito": {
+   "sid": "1306559",
+   "title": "Aparajito",
+   "year": null,
+   "conf": "mid",
+   "votes": 7760,
+   "attempts": 1
+  },
+  "220|Throne of Blood": {
+   "sid": "1294827",
+   "title": "Throne of Blood",
+   "year": null,
+   "conf": "high",
+   "votes": 40537,
+   "attempts": 1
+  },
+  "221|Better Days": {
+   "sid": "5126812",
+   "title": "Better Days",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "222|Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles": {
+   "sid": "1868933",
+   "title": "Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles",
+   "year": null,
+   "conf": "high",
+   "votes": 21686,
+   "attempts": 1
+  },
+  "223|Double Indemnity": {
+   "sid": "1293226",
+   "title": "Double Indemnity",
+   "year": null,
+   "conf": "high",
+   "votes": 57936,
+   "attempts": 1
+  },
+  "224|Mulholland Drive": {
+   "sid": "1292217",
+   "title": "Mulholland Drive",
+   "year": null,
+   "conf": "high",
+   "votes": 522492,
+   "attempts": 1
+  },
+  "225|Nostalgia": {
+   "sid": "26325289",
+   "title": "Nostalgia",
+   "year": null,
+   "conf": "mid",
+   "votes": 279,
+   "attempts": 1
+  },
+  "226|The First Slam Dunk": {
+   "sid": "35315950",
+   "title": "The First Slam Dunk",
+   "year": null,
+   "conf": "high",
+   "votes": 332463,
+   "attempts": 1
+  },
+  "227|8½": {
+   "sid": "1361276",
+   "title": "8½",
+   "year": null,
+   "conf": "high",
+   "votes": 1566587,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "228|La Dolce Vita": {
+   "sid": "38179182",
+   "title": "La Dolce Vita",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "229|4 Months, 3 Weeks and 2 Days": {
+   "sid": "2078989",
+   "title": "4 Months, 3 Weeks and 2 Days",
+   "year": null,
+   "conf": "high",
+   "votes": 53540,
+   "attempts": 1
+  },
+  "230|The Night of the Hunter": {
+   "sid": "1293582",
+   "title": "The Night of the Hunter",
+   "year": null,
+   "conf": "high",
+   "votes": 13483,
+   "attempts": 1
+  },
+  "231|Wolfwalkers": {
+   "sid": "26694926",
+   "title": "Wolfwalkers",
+   "year": null,
+   "conf": "high",
+   "votes": 48284,
+   "attempts": 1
+  },
+  "232|For a Few Dollars More": {
+   "sid": "1295586",
+   "title": "For a Few Dollars More",
+   "year": null,
+   "conf": "high",
+   "votes": 66541,
+   "attempts": 1
+  },
+  "233|A Moment of Innocence": {
+   "sid": "1420238",
+   "title": "A Moment of Innocence",
+   "year": null,
+   "conf": "mid",
+   "votes": 6380,
+   "attempts": 1
+  },
+  "234|Meiyazhagan": {
+   "sid": "36905385",
+   "title": "Meiyazhagan",
+   "year": null,
+   "conf": "mid",
+   "votes": 216,
+   "attempts": 1
+  },
+  "235|Il Sorpasso": {
+   "sid": "1979027",
+   "title": "Il Sorpasso",
+   "year": null,
+   "conf": "mid",
+   "votes": 1455,
+   "attempts": 1
+  },
+  "236|WALL·E": {
+   "sid": "2131459",
+   "title": "WALL·E",
+   "year": null,
+   "conf": "high",
+   "votes": 1533889,
+   "attempts": 1
+  },
+  "237|Ugetsu": {
+   "sid": "1303577",
+   "title": "Ugetsu",
+   "year": null,
+   "conf": "high",
+   "votes": 34704,
+   "attempts": 1
+  },
+  "238|The Secret in Their Eyes": {
+   "sid": "4066125",
+   "title": "The Secret in Their Eyes",
+   "year": null,
+   "conf": "high",
+   "votes": 106641,
+   "attempts": 1
+  },
+  "239|The Face of Another": {
+   "sid": "1432779",
+   "title": "The Face of Another",
+   "year": null,
+   "conf": "mid",
+   "votes": 9535,
+   "attempts": 1
+  },
+  "240|The Best Years of Our Lives": {
+   "sid": "1294100",
+   "title": "The Best Years of Our Lives",
+   "year": null,
+   "conf": "mid",
+   "votes": 7497,
+   "attempts": 1
+  },
+  "241|Quo Vadis, Aida?": {
+   "sid": "34951210",
+   "title": "Quo Vadis, Aida?",
+   "year": null,
+   "conf": "high",
+   "votes": 10483,
+   "attempts": 1
+  },
+  "242|The Bridge on the River Kwai": {
+   "sid": "1294958",
+   "title": "The Bridge on the River Kwai",
+   "year": null,
+   "conf": "high",
+   "votes": 31124,
+   "attempts": 1
+  },
+  "243|Anatomy of a Murder": {
+   "sid": "1293177",
+   "title": "Anatomy of a Murder",
+   "year": null,
+   "conf": "mid",
+   "votes": 8258,
+   "attempts": 1
+  },
+  "244|Marcel the Shell with Shoes On": {
+   "sid": "35588343",
+   "title": "Marcel the Shell with Shoes On",
+   "year": null,
+   "conf": "mid",
+   "votes": 8814,
+   "attempts": 1
+  },
+  "245|Alien": {
+   "sid": "36845757",
+   "title": "Alien",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "246|Dreams": {
+   "sid": "35426925",
+   "title": "Dreams",
+   "year": null,
+   "conf": "high",
+   "votes": 474550,
+   "attempts": 1
+  },
+  "247|Vada Chennai": {
+   "sid": "30331056",
+   "title": "Vada Chennai",
+   "year": null,
+   "conf": "mid",
+   "votes": 144,
+   "attempts": 1
+  },
+  "248|Capernaum": {
+   "sid": "30170448",
+   "title": "Capernaum",
+   "year": null,
+   "conf": "high",
+   "votes": 1179991,
+   "attempts": 1
+  },
+  "249|Inception": {
+   "sid": "3541415",
+   "title": "Inception",
+   "year": null,
+   "conf": "high",
+   "votes": 2371610,
+   "attempts": 1
+  },
+  "250|Macario": {
+   "sid": "1799114",
+   "title": "Macario",
+   "year": null,
+   "conf": "mid",
+   "votes": 156,
+   "attempts": 1
+  },
+  "251|Umberto D.": {
+   "sid": "3310472",
+   "title": "Umberto D.",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "252|Modern Times": {
+   "sid": "5919557",
+   "title": "Modern Times",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "253|The King of Comedy": {
+   "sid": "1302425",
+   "title": "The King of Comedy",
+   "year": null,
+   "conf": "high",
+   "votes": 1122036,
+   "attempts": 1
+  },
+  "254|Turtles Can Fly": {
+   "sid": "1400935",
+   "title": "Turtles Can Fly",
+   "year": null,
+   "conf": "high",
+   "votes": 12798,
+   "attempts": 1
+  },
+  "255|Eternal Sunshine of the Spotless Mind": {
+   "sid": "1308777",
+   "title": "Eternal Sunshine of the Spotless Mind",
+   "year": null,
+   "conf": "high",
+   "votes": 309429,
+   "attempts": 1
+  },
+  "256|Your Name.": {
+   "sid": "26683290",
+   "title": "Your Name.",
+   "year": null,
+   "conf": "high",
+   "votes": 1629090,
+   "attempts": 1
+  },
+  "257|Millennium Actress": {
+   "sid": "1307394",
+   "title": "Millennium Actress",
+   "year": null,
+   "conf": "high",
+   "votes": 327783,
+   "attempts": 1
+  },
+  "258|Children of Heaven": {
+   "sid": "1303021",
+   "title": "Children of Heaven",
+   "year": null,
+   "conf": "high",
+   "votes": 478757,
+   "attempts": 1
+  },
+  "259|A Taxi Driver": {
+   "sid": "1292222",
+   "title": "A Taxi Driver",
+   "year": null,
+   "conf": "high",
+   "votes": 268626,
+   "attempts": 1
+  },
+  "260|Amour": {
+   "sid": "36489679",
+   "title": "Amour",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "261|Kes": {
+   "sid": "1297920",
+   "title": "Kes",
+   "year": null,
+   "conf": "high",
+   "votes": 14424,
+   "attempts": 1
+  },
+  "262|Sweet Smell of Success": {
+   "sid": "1302808",
+   "title": "Sweet Smell of Success",
+   "year": null,
+   "conf": "mid",
+   "votes": 3536,
+   "attempts": 1
+  },
+  "263|Metropolis": {
+   "sid": "37045719",
+   "title": "Metropolis",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "264|Joint Security Area": {
+   "sid": "1306664",
+   "title": "Joint Security Area",
+   "year": null,
+   "conf": "high",
+   "votes": 188782,
+   "attempts": 1
+  },
+  "265|The Third Man": {
+   "sid": "5060437",
+   "title": "The Third Man",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "266|The Grand Budapest Hotel": {
+   "sid": "11525673",
+   "title": "The Grand Budapest Hotel",
+   "year": null,
+   "conf": "high",
+   "votes": 1108825,
+   "attempts": 1
+  },
+  "267|Fireworks": {
+   "sid": "1302642",
+   "title": "Fireworks",
+   "year": null,
+   "conf": "high",
+   "votes": 144414,
+   "attempts": 1
+  },
+  "268|Manila in the Claws of Light": {
+   "sid": "3155872",
+   "title": "Manila in the Claws of Light",
+   "year": null,
+   "conf": "mid",
+   "votes": 1066,
+   "attempts": 1
+  },
+  "269|Everything Everywhere All at Once": {
+   "sid": "30314848",
+   "title": "Everything Everywhere All at Once",
+   "year": null,
+   "conf": "high",
+   "votes": 654039,
+   "attempts": 1
+  },
+  "270|Poetry": {
+   "sid": "26811532",
+   "title": "Poetry",
+   "year": null,
+   "conf": "high",
+   "votes": 158209,
+   "attempts": 1
+  },
+  "271|Hope": {
+   "sid": "21937452",
+   "title": "Hope",
+   "year": null,
+   "conf": "high",
+   "votes": 790724,
+   "attempts": 1
+  },
+  "272|A Silent Voice: The Movie": {
+   "sid": "26264454",
+   "title": "A Silent Voice: The Movie",
+   "year": null,
+   "conf": "high",
+   "votes": 189399,
+   "attempts": 1
+  },
+  "273|Magnolia": {
+   "sid": "5202370",
+   "title": "Magnolia",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "274|Thelma & Louise": {
+   "sid": "38230729",
+   "title": "Thelma & Louise",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "275|The Life and Death of Colonel Blimp": {
+   "sid": "1299816",
+   "title": "The Life and Death of Colonel Blimp",
+   "year": null,
+   "conf": "mid",
+   "votes": 1318,
+   "attempts": 1
+  },
+  "276|Trainspotting": {
+   "sid": "1292528",
+   "title": "Trainspotting",
+   "year": null,
+   "conf": "high",
+   "votes": 451023,
+   "attempts": 1
+  },
+  "277|To Live": {
+   "sid": "1292365",
+   "title": "To Live",
+   "year": null,
+   "conf": "high",
+   "votes": 991163,
+   "attempts": 1
+  },
+  "278|Winter Light": {
+   "sid": "1296792",
+   "title": "Winter Light",
+   "year": null,
+   "conf": "mid",
+   "votes": 9718,
+   "attempts": 1
+  },
+  "279|Son of the White Mare": {
+   "sid": "3278608",
+   "title": "Son of the White Mare",
+   "year": null,
+   "conf": "mid",
+   "votes": 440,
+   "attempts": 1
+  },
+  "280|Persepolis": {
+   "sid": "1962116",
+   "title": "Persepolis",
+   "year": null,
+   "conf": "high",
+   "votes": 144514,
+   "attempts": 1
+  },
+  "281|Mysterious Skin": {
+   "sid": "1309210",
+   "title": "Mysterious Skin",
+   "year": null,
+   "conf": "high",
+   "votes": 22548,
+   "attempts": 1
+  },
+  "282|Kagemusha": {
+   "sid": "1303067",
+   "title": "Kagemusha",
+   "year": null,
+   "conf": "high",
+   "votes": 87962,
+   "attempts": 1
+  },
+  "283|The Lion King": {
+   "sid": "1301753",
+   "title": "The Lion King",
+   "year": null,
+   "conf": "high",
+   "votes": 980388,
+   "attempts": 1
+  },
+  "284|2001: A Space Odyssey": {
+   "sid": "1292226",
+   "title": "2001: A Space Odyssey",
+   "year": null,
+   "conf": "high",
+   "votes": 411894,
+   "attempts": 1
+  },
+  "285|Dancer in the Dark": {
+   "sid": "1291562",
+   "title": "Dancer in the Dark",
+   "year": null,
+   "conf": "high",
+   "votes": 88360,
+   "attempts": 1
+  },
+  "286|Ratatouille": {
+   "sid": "1793491",
+   "title": "Ratatouille",
+   "year": null,
+   "conf": "high",
+   "votes": 465031,
+   "attempts": 1
+  },
+  "287|Pulp Fiction": {
+   "sid": "1291832",
+   "title": "Pulp Fiction",
+   "year": null,
+   "conf": "high",
+   "votes": 983434,
+   "attempts": 1
+  },
+  "288|The Deer Hunter": {
+   "sid": "1292403",
+   "title": "The Deer Hunter",
+   "year": null,
+   "conf": "high",
+   "votes": 47288,
+   "attempts": 1
+  },
+  "289|All of a Sudden": {
+   "sid": "37342630",
+   "title": "All of a Sudden",
+   "year": null,
+   "conf": "high",
+   "votes": 11107,
+   "attempts": 1
+  },
+  "290|Casino": {
+   "sid": "27045260",
+   "title": "Casino",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "291|Once Upon a Time in America": {
+   "sid": "1292262",
+   "title": "Once Upon a Time in America",
+   "year": null,
+   "conf": "high",
+   "votes": 483364,
+   "attempts": 1
+  },
+  "292|Little Miss Sunshine": {
+   "sid": "1777612",
+   "title": "Little Miss Sunshine",
+   "year": null,
+   "conf": "high",
+   "votes": 294556,
+   "attempts": 1
+  },
+  "293|Azur & Asmar: The Princes' Quest": {
+   "sid": "30360277",
+   "title": "Azur & Asmar: The Princes' Quest",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "294|Kwaidan": {
+   "sid": "1303083",
+   "title": "Kwaidan",
+   "year": null,
+   "conf": "high",
+   "votes": 31631,
+   "attempts": 1
+  },
+  "295|Kill Bill: Vol. 1": {
+   "sid": "1291580",
+   "title": "Kill Bill: Vol. 1",
+   "year": null,
+   "conf": "high",
+   "votes": 664472,
+   "attempts": 1
+  },
+  "296|The Truman Show": {
+   "sid": "1292064",
+   "title": "The Truman Show",
+   "year": null,
+   "conf": "high",
+   "votes": 2066905,
+   "attempts": 1
+  },
+  "297|The Lovers on the Bridge": {
+   "sid": "1291559",
+   "title": "The Lovers on the Bridge",
+   "year": null,
+   "conf": "high",
+   "votes": 72335,
+   "attempts": 1
+  },
+  "298|They Shoot Horses, Don't They?": {
+   "sid": "1295851",
+   "title": "They Shoot Horses, Don't They?",
+   "year": null,
+   "conf": "mid",
+   "votes": 661,
+   "attempts": 1
+  },
+  "299|Big World": {
+   "sid": "36498717",
+   "title": "Big World",
+   "year": null,
+   "conf": "high",
+   "votes": 303527,
+   "attempts": 1
+  },
+  "300|Solaris": {
+   "sid": "1300977",
+   "title": "Solaris",
+   "year": null,
+   "conf": "high",
+   "votes": 50739,
+   "attempts": 1
+  },
+  "301|Back to the Future": {
+   "sid": "37164867",
+   "title": "Back to the Future",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "302|Sound of Metal": {
+   "sid": "26716348",
+   "title": "Sound of Metal",
+   "year": null,
+   "conf": "high",
+   "votes": 15054,
+   "attempts": 1
+  },
+  "303|In the Name of the Father": {
+   "sid": "36433150",
+   "title": "In the Name of the Father",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "304|Time of the Gypsies": {
+   "sid": "1303525",
+   "title": "Time of the Gypsies",
+   "year": null,
+   "conf": "high",
+   "votes": 30938,
+   "attempts": 1
+  },
+  "305|HAIKYU!! The Dumpster Battle": {
+   "sid": "36060209",
+   "title": "HAIKYU!! The Dumpster Battle",
+   "year": null,
+   "conf": "high",
+   "votes": 69514,
+   "attempts": 1
+  },
+  "306|Embrace of the Serpent": {
+   "sid": "26349397",
+   "title": "Embrace of the Serpent",
+   "year": null,
+   "conf": "mid",
+   "votes": 8106,
+   "attempts": 1
+  },
+  "307|The Young and the Damned": {
+   "sid": "36151692",
+   "title": "The Young and the Damned",
+   "year": null,
+   "conf": "high",
+   "votes": 1214410,
+   "attempts": 1
+  },
+  "308|Le Samouraï": {
+   "sid": "1300966",
+   "title": "Le Samouraï",
+   "year": null,
+   "conf": "high",
+   "votes": 34498,
+   "attempts": 1
+  },
+  "309|Vertigo": {
+   "sid": "1297294",
+   "title": "Vertigo",
+   "year": null,
+   "conf": "high",
+   "votes": 170027,
+   "attempts": 1
+  },
+  "310|An Autumn Afternoon": {
+   "sid": "1294433",
+   "title": "An Autumn Afternoon",
+   "year": null,
+   "conf": "high",
+   "votes": 54302,
+   "attempts": 1
+  },
+  "311|The Shining": {
+   "sid": "1292225",
+   "title": "The Shining",
+   "year": null,
+   "conf": "high",
+   "votes": 653933,
+   "attempts": 1
+  },
+  "312|Unforgiven": {
+   "sid": "1293566",
+   "title": "Unforgiven",
+   "year": null,
+   "conf": "high",
+   "votes": 90473,
+   "attempts": 1
+  },
+  "313|The Children's Hour": {
+   "sid": "4059667",
+   "title": "The Children's Hour",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "314|The Taste of Tea": {
+   "sid": "24882569",
+   "title": "The Taste of Tea",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "315|Happy Together": {
+   "sid": "1292679",
+   "title": "Happy Together",
+   "year": null,
+   "conf": "high",
+   "votes": 722556,
+   "attempts": 1
+  },
+  "316|The Sting": {
+   "sid": "35208015",
+   "title": "The Sting",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "317|Kumbalangi Nights": {
+   "sid": "34971761",
+   "title": "Kumbalangi Nights",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "318|Aftersun": {
+   "sid": "35876302",
+   "title": "Aftersun",
+   "year": null,
+   "conf": "high",
+   "votes": 148125,
+   "attempts": 1
+  },
+  "319|The Wild Robot": {
+   "sid": "36689857",
+   "title": "The Wild Robot",
+   "year": null,
+   "conf": "high",
+   "votes": 127327,
+   "attempts": 1
+  },
+  "320|Drive My Car": {
+   "sid": "35235502",
+   "title": "Drive My Car",
+   "year": null,
+   "conf": "high",
+   "votes": 144894,
+   "attempts": 1
+  },
+  "321|The White Ribbon": {
+   "sid": "2464346",
+   "title": "The White Ribbon",
+   "year": null,
+   "conf": "high",
+   "votes": 42325,
+   "attempts": 1
+  },
+  "322|Linda Linda Linda": {
+   "sid": "1299603",
+   "title": "Linda Linda Linda",
+   "year": null,
+   "conf": "high",
+   "votes": 262820,
+   "attempts": 1
+  },
+  "323|Shame": {
+   "sid": "5360890",
+   "title": "Shame",
+   "year": null,
+   "conf": "high",
+   "votes": 108257,
+   "attempts": 1
+  },
+  "324|Baththa": {
+   "sid": "38903939",
+   "title": "Baththa",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "325|Rosemary's Baby": {
+   "sid": "1293852",
+   "title": "Rosemary's Baby",
+   "year": null,
+   "conf": "high",
+   "votes": 93545,
+   "attempts": 1
+  },
+  "326|Gladiator": {
+   "sid": "1293530",
+   "title": "Gladiator",
+   "year": null,
+   "conf": "high",
+   "votes": 268351,
+   "attempts": 1
+  },
+  "327|Shutter Island": {
+   "sid": "2334904",
+   "title": "Shutter Island",
+   "year": null,
+   "conf": "high",
+   "votes": 1138510,
+   "attempts": 1
+  },
+  "328|Investigation of a Citizen Above Suspicion": {
+   "sid": "1303078",
+   "title": "Investigation of a Citizen Above Suspicion",
+   "year": null,
+   "conf": "mid",
+   "votes": 4508,
+   "attempts": 1
+  },
+  "329|Le Cercle Rouge": {
+   "sid": "38932221",
+   "title": "Le Cercle Rouge",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "330|Comrades, Almost a Love Story": {
+   "sid": "1305164",
+   "title": "Comrades, Almost a Love Story",
+   "year": null,
+   "conf": "high",
+   "votes": 691853,
+   "attempts": 1
+  },
+  "331|Roman Holiday": {
+   "sid": "1293839",
+   "title": "Roman Holiday",
+   "year": null,
+   "conf": "high",
+   "votes": 1064841,
+   "attempts": 1
+  },
+  "332|RRR": {
+   "sid": "30214145",
+   "title": "RRR",
+   "year": null,
+   "conf": "high",
+   "votes": 19574,
+   "attempts": 1
+  },
+  "333|Night Is Short, Walk On Girl": {
+   "sid": "26935251",
+   "title": "Night Is Short, Walk On Girl",
+   "year": null,
+   "conf": "high",
+   "votes": 156813,
+   "attempts": 1
+  },
+  "334|Y Tu Mamá También": {
+   "sid": "1303333",
+   "title": "Y Tu Mamá También",
+   "year": null,
+   "conf": "high",
+   "votes": 27340,
+   "attempts": 1
+  },
+  "335|Raging Bull": {
+   "sid": "1293155",
+   "title": "Raging Bull",
+   "year": null,
+   "conf": "high",
+   "votes": 69199,
+   "attempts": 1
+  },
+  "336|Boogie Nights": {
+   "sid": "1292965",
+   "title": "Boogie Nights",
+   "year": null,
+   "conf": "high",
+   "votes": 32764,
+   "attempts": 1
+  },
+  "337|Gangs of Wasseypur – Part 2": {
+   "sid": "1302977",
+   "title": "Gangs of Wasseypur – Part 2",
+   "year": null,
+   "conf": "high",
+   "votes": 157400,
+   "attempts": 1
+  },
+  "338|The Last Picture Show": {
+   "sid": "1298026",
+   "title": "The Last Picture Show",
+   "year": null,
+   "conf": "mid",
+   "votes": 5347,
+   "attempts": 1
+  },
+  "339|Au Revoir les Enfants": {
+   "sid": "1292586",
+   "title": "Au Revoir les Enfants",
+   "year": null,
+   "conf": "high",
+   "votes": 18213,
+   "attempts": 1
+  },
+  "340|Nirvanna the Band the Show the Movie": {
+   "sid": "37213494",
+   "title": "Nirvanna the Band the Show the Movie",
+   "year": null,
+   "conf": "mid",
+   "votes": 1188,
+   "attempts": 1
+  },
+  "341|Nausicaä of the Valley of the Wind": {
+   "sid": "36474027",
+   "title": "Nausicaä of the Valley of the Wind",
+   "year": null,
+   "conf": "high",
+   "votes": 484869,
+   "attempts": 1
+  },
+  "342|Coraline": {
+   "sid": "1919245",
+   "title": "Coraline",
+   "year": null,
+   "conf": "high",
+   "votes": 237778,
+   "attempts": 1
+  },
+  "343|Amélie": {
+   "sid": "1292215",
+   "title": "Amélie",
+   "year": null,
+   "conf": "high",
+   "votes": 1035330,
+   "attempts": 1
+  },
+  "344|A Face in the Crowd": {
+   "sid": "2997576",
+   "title": "A Face in the Crowd",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "345|Vampire Hunter D: Bloodlust": {
+   "sid": "35335521",
+   "title": "Vampire Hunter D: Bloodlust",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "346|The Straight Story": {
+   "sid": "1298506",
+   "title": "The Straight Story",
+   "year": null,
+   "conf": "high",
+   "votes": 45497,
+   "attempts": 1
+  },
+  "347|Like Father, Like Son": {
+   "sid": "30453179",
+   "title": "Like Father, Like Son",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "348|Joyland": {
+   "sid": "35870056",
+   "title": "Joyland",
+   "year": null,
+   "conf": "high",
+   "votes": 39521,
+   "attempts": 1
+  },
+  "349|Cria!": {
+   "sid": "1303813",
+   "title": "Cria!",
+   "year": null,
+   "conf": "mid",
+   "votes": 9932,
+   "attempts": 1
+  },
+  "350|The Man Who Sleeps": {
+   "sid": "1940739",
+   "title": "The Man Who Sleeps",
+   "year": null,
+   "conf": "mid",
+   "votes": 1181,
+   "attempts": 1
+  },
+  "351|Hard Boiled": {
+   "sid": "5079949",
+   "title": "Hard Boiled",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "352|What Ever Happened to Baby Jane?": {
+   "sid": "1292597",
+   "title": "What Ever Happened to Baby Jane?",
+   "year": null,
+   "conf": "high",
+   "votes": 12095,
+   "attempts": 1
+  },
+  "353|North by Northwest": {
+   "sid": "1295872",
+   "title": "North by Northwest",
+   "year": null,
+   "conf": "high",
+   "votes": 129730,
+   "attempts": 1
+  },
+  "354|Stand by Me": {
+   "sid": "25769362",
+   "title": "Stand by Me",
+   "year": null,
+   "conf": "high",
+   "votes": 299486,
+   "attempts": 1
+  },
+  "355|Hamnet": {
+   "sid": "35618471",
+   "title": "Hamnet",
+   "year": null,
+   "conf": "high",
+   "votes": 62388,
+   "attempts": 1
+  },
+  "356|Little Women": {
+   "sid": "26348103",
+   "title": "Little Women",
+   "year": null,
+   "conf": "high",
+   "votes": 539130,
+   "attempts": 1
+  },
+  "357|Moonlight": {
+   "sid": "26648249",
+   "title": "Moonlight",
+   "year": null,
+   "conf": "high",
+   "votes": 160753,
+   "attempts": 1
+  },
+  "358|Klaus": {
+   "sid": "38531593",
+   "title": "Klaus",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "359|All About My Mother": {
+   "sid": "1291937",
+   "title": "All About My Mother",
+   "year": null,
+   "conf": "high",
+   "votes": 85303,
+   "attempts": 1
+  },
+  "360|Good Morning": {
+   "sid": "1298063",
+   "title": "Good Morning",
+   "year": null,
+   "conf": "high",
+   "votes": 13694,
+   "attempts": 1
+  },
+  "361|Threads": {
+   "sid": "2004405",
+   "title": "Threads",
+   "year": null,
+   "conf": "high",
+   "votes": 111438,
+   "attempts": 1,
+   "note": "Threads (火线) matched by year+director"
+  },
+  "362|My Neighbor Totoro": {
+   "sid": "1291560",
+   "title": "My Neighbor Totoro",
+   "year": null,
+   "conf": "high",
+   "votes": 1434890,
+   "attempts": 1
+  },
+  "363|Full Metal Jacket": {
+   "sid": "1300055",
+   "title": "Full Metal Jacket",
+   "year": null,
+   "conf": "high",
+   "votes": 161412,
+   "attempts": 1
+  },
+  "364|The Turin Horse": {
+   "sid": "3285632",
+   "title": "The Turin Horse",
+   "year": null,
+   "conf": "high",
+   "votes": 40726,
+   "attempts": 1
+  },
+  "365|The Conformist": {
+   "sid": "1300955",
+   "title": "The Conformist",
+   "year": null,
+   "conf": "high",
+   "votes": 16634,
+   "attempts": 1
+  },
+  "366|Grand Illusion": {
+   "sid": "1294808",
+   "title": "Grand Illusion",
+   "year": null,
+   "conf": "high",
+   "votes": 14222,
+   "attempts": 1
+  },
+  "367|The Kid": {
+   "sid": "1293270",
+   "title": "The Kid",
+   "year": null,
+   "conf": "high",
+   "votes": 51909,
+   "attempts": 1
+  },
+  "368|Whisper of the Heart": {
+   "sid": "1297052",
+   "title": "Whisper of the Heart",
+   "year": null,
+   "conf": "high",
+   "votes": 531421,
+   "attempts": 1
+  },
+  "369|Diabolique": {
+   "sid": "26610783",
+   "title": "Diabolique",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "370|Ivan's Childhood": {
+   "sid": "1294421",
+   "title": "Ivan's Childhood",
+   "year": null,
+   "conf": "high",
+   "votes": 57358,
+   "attempts": 1
+  },
+  "371|My Life as a Zucchini": {
+   "sid": "1302476",
+   "title": "My Life as a Zucchini",
+   "year": null,
+   "conf": "high",
+   "votes": 199569,
+   "attempts": 1
+  },
+  "372|Winter Sleep": {
+   "sid": "21770915",
+   "title": "Winter Sleep",
+   "year": null,
+   "conf": "high",
+   "votes": 34141,
+   "attempts": 1
+  },
+  "373|Amores Perros": {
+   "sid": "1292216",
+   "title": "Amores Perros",
+   "year": null,
+   "conf": "high",
+   "votes": 55596,
+   "attempts": 1
+  },
+  "374|All the President's Men": {
+   "sid": "1293715",
+   "title": "All the President's Men",
+   "year": null,
+   "conf": "high",
+   "votes": 12572,
+   "attempts": 1
+  },
+  "375|Forrest Gump": {
+   "sid": "1292720",
+   "title": "Forrest Gump",
+   "year": null,
+   "conf": "high",
+   "votes": 2471738,
+   "attempts": 1
+  },
+  "376|Tokyo Sonata": {
+   "sid": "2032143",
+   "title": "Tokyo Sonata",
+   "year": null,
+   "conf": "high",
+   "votes": 37819,
+   "attempts": 1
+  },
+  "377|PlayTime": {
+   "sid": "35580105",
+   "title": "PlayTime",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "378|Ernest & Celestine": {
+   "sid": "6518638",
+   "title": "Ernest & Celestine",
+   "year": null,
+   "conf": "high",
+   "votes": 66994,
+   "attempts": 1
+  },
+  "379|It Happened One Night": {
+   "sid": "5210251",
+   "title": "It Happened One Night",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "380|The Long Goodbye": {
+   "sid": "35555901",
+   "title": "The Long Goodbye",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "381|3 Idiots": {
+   "sid": "3793023",
+   "title": "3 Idiots",
+   "year": null,
+   "conf": "high",
+   "votes": 2113977,
+   "attempts": 1
+  },
+  "382|Rashomon": {
+   "sid": "3534977",
+   "title": "Rashomon",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "383|Blue Giant": {
+   "sid": "35634583",
+   "title": "Blue Giant",
+   "year": null,
+   "conf": "high",
+   "votes": 10212,
+   "attempts": 1
+  },
+  "384|Mind Game": {
+   "sid": "1477916",
+   "title": "Mind Game",
+   "year": null,
+   "conf": "high",
+   "votes": 52852,
+   "attempts": 1
+  },
+  "385|Citizen Kane": {
+   "sid": "1292288",
+   "title": "Citizen Kane",
+   "year": null,
+   "conf": "high",
+   "votes": 137616,
+   "attempts": 1
+  },
+  "386|All Quiet on the Western Front": {
+   "sid": "3042261",
+   "title": "All Quiet on the Western Front",
+   "year": null,
+   "conf": "high",
+   "votes": 214701,
+   "attempts": 1
+  },
+  "387|Memoir of a Snail": {
+   "sid": "36467821",
+   "title": "Memoir of a Snail",
+   "year": null,
+   "conf": "high",
+   "votes": 33148,
+   "attempts": 1
+  },
+  "388|Lilya 4-ever": {
+   "sid": "1298973",
+   "title": "Lilya 4-ever",
+   "year": null,
+   "conf": "high",
+   "votes": 13967,
+   "attempts": 1
+  },
+  "389|Pixote": {
+   "sid": "1298835",
+   "title": "Pixote",
+   "year": null,
+   "conf": "mid",
+   "votes": 791,
+   "attempts": 1
+  },
+  "390|A Prophet": {
+   "sid": "3077739",
+   "title": "A Prophet",
+   "year": null,
+   "conf": "high",
+   "votes": 19195,
+   "attempts": 1
+  },
+  "391|The Matrix": {
+   "sid": "30391696",
+   "title": "The Matrix",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "392|Dogville": {
+   "sid": "1298759",
+   "title": "Dogville",
+   "year": null,
+   "conf": "high",
+   "votes": 174311,
+   "attempts": 1
+  },
+  "393|Memento": {
+   "sid": "5094113",
+   "title": "Memento",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "394|Cabaret": {
+   "sid": "5076916",
+   "title": "Cabaret",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "395|The Shop Around the Corner": {
+   "sid": "1299166",
+   "title": "The Shop Around the Corner",
+   "year": null,
+   "conf": "high",
+   "votes": 22065,
+   "attempts": 1
+  },
+  "396|Carandiru": {
+   "sid": "1308643",
+   "title": "Carandiru",
+   "year": null,
+   "conf": "mid",
+   "votes": 1035,
+   "attempts": 1
+  },
+  "397|Silenced": {
+   "sid": "5912992",
+   "title": "Silenced",
+   "year": null,
+   "conf": "high",
+   "votes": 1051766,
+   "attempts": 1
+  },
+  "398|Mulan": {
+   "sid": "26357307",
+   "title": "Mulan",
+   "year": null,
+   "conf": "high",
+   "votes": 356685,
+   "attempts": 1
+  },
+  "399|Céline and Julie Go Boating": {
+   "sid": "1418141",
+   "title": "Céline and Julie Go Boating",
+   "year": null,
+   "conf": "mid",
+   "votes": 4622,
+   "attempts": 1
+  },
+  "400|The Grapes of Wrath": {
+   "sid": "5113855",
+   "title": "The Grapes of Wrath",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "401|The Cook, the Thief, His Wife & Her Lover": {
+   "sid": "1304582",
+   "title": "The Cook, the Thief, His Wife & Her Lover",
+   "year": null,
+   "conf": "high",
+   "votes": 0,
+   "attempts": 2,
+   "note": "corrected via list data"
+  },
+  "402|12 Years a Slave": {
+   "sid": "6879185",
+   "title": "12 Years a Slave",
+   "year": null,
+   "conf": "high",
+   "votes": 277501,
+   "attempts": 1
+  },
+  "403|Iron Boy": {
+   "sid": "36614615",
+   "title": "Iron Boy",
+   "year": null,
+   "conf": "mid",
+   "votes": 471,
+   "attempts": 1
+  },
+  "404|Day for Night": {
+   "sid": "38596280",
+   "title": "Day for Night",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "405|In a Lonely Place": {
+   "sid": "1302923",
+   "title": "In a Lonely Place",
+   "year": null,
+   "conf": "mid",
+   "votes": 5384,
+   "attempts": 1
+  },
+  "406|The General": {
+   "sid": "10603492",
+   "title": "The General",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "407|A Dog's Will": {
+   "sid": "1307874",
+   "title": "A Dog's Will",
+   "year": null,
+   "conf": "high",
+   "votes": 1566648,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "408|Cléo from 5 to 7": {
+   "sid": "1294565",
+   "title": "Cléo from 5 to 7",
+   "year": null,
+   "conf": "high",
+   "votes": 42326,
+   "attempts": 1
+  },
+  "409|Cries and Whispers": {
+   "sid": "1296147",
+   "title": "Cries and Whispers",
+   "year": null,
+   "conf": "high",
+   "votes": 46563,
+   "attempts": 1
+  },
+  "410|The Killer": {
+   "sid": "3743114",
+   "title": "The Killer",
+   "year": null,
+   "conf": "high",
+   "votes": 272421,
+   "attempts": 1
+  },
+  "411|Mother": {
+   "sid": "3036460",
+   "title": "Mother",
+   "year": null,
+   "conf": "high",
+   "votes": 129966,
+   "attempts": 1
+  },
+  "412|American History X": {
+   "sid": "1293527",
+   "title": "American History X",
+   "year": null,
+   "conf": "high",
+   "votes": 110223,
+   "attempts": 1
+  },
+  "413|To Wong Foo, Thanks for Everything! Julie Newmar": {
+   "sid": "1298972",
+   "title": "To Wong Foo, Thanks for Everything! Julie Newmar",
+   "year": null,
+   "conf": "mid",
+   "votes": 1372,
+   "attempts": 1
+  },
+  "414|Ali: Fear Eats the Soul": {
+   "sid": "1294092",
+   "title": "Ali: Fear Eats the Soul",
+   "year": null,
+   "conf": "high",
+   "votes": 23135,
+   "attempts": 1
+  },
+  "415|Short Term 12": {
+   "sid": "20470260",
+   "title": "Short Term 12",
+   "year": null,
+   "conf": "mid",
+   "votes": 7541,
+   "attempts": 1
+  },
+  "416|All About Lily Chou-Chou": {
+   "sid": "1292219",
+   "title": "All About Lily Chou-Chou",
+   "year": null,
+   "conf": "high",
+   "votes": 211055,
+   "attempts": 1
+  },
+  "417|Butch Cassidy and the Sundance Kid": {
+   "sid": "1297602",
+   "title": "Butch Cassidy and the Sundance Kid",
+   "year": null,
+   "conf": "high",
+   "votes": 26452,
+   "attempts": 1
+  },
+  "418|Touch of Evil": {
+   "sid": "1294756",
+   "title": "Touch of Evil",
+   "year": null,
+   "conf": "high",
+   "votes": 13207,
+   "attempts": 1
+  },
+  "419|A Bronx Tale": {
+   "sid": "1295070",
+   "title": "A Bronx Tale",
+   "year": null,
+   "conf": "high",
+   "votes": 33519,
+   "attempts": 1
+  },
+  "420|Through the Olive Trees": {
+   "sid": "1303465",
+   "title": "Through the Olive Trees",
+   "year": null,
+   "conf": "high",
+   "votes": 27422,
+   "attempts": 1
+  },
+  "421|Who Killed Captain Alex?": {
+   "sid": "6890402",
+   "title": "Who Killed Captain Alex?",
+   "year": null,
+   "conf": "mid",
+   "votes": 789,
+   "attempts": 1
+  },
+  "422|Black Swan": {
+   "sid": "5229492",
+   "title": "Black Swan",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "423|The Great Escape": {
+   "sid": "1294947",
+   "title": "The Great Escape",
+   "year": null,
+   "conf": "high",
+   "votes": 11566,
+   "attempts": 1
+  },
+  "424|Rome, Open City": {
+   "sid": "1296669",
+   "title": "Rome, Open City",
+   "year": null,
+   "conf": "high",
+   "votes": 21488,
+   "attempts": 1
+  },
+  "425|Güeros": {
+   "sid": "25825574",
+   "title": "Güeros",
+   "year": null,
+   "conf": "mid",
+   "votes": 1307,
+   "attempts": 1
+  },
+  "426|Sunrise: A Song of Two Humans": {
+   "sid": "1295753",
+   "title": "Sunrise: A Song of Two Humans",
+   "year": null,
+   "conf": "high",
+   "votes": 21342,
+   "attempts": 1
+  },
+  "427|Love Streams": {
+   "sid": "1303532",
+   "title": "Love Streams",
+   "year": null,
+   "conf": "mid",
+   "votes": 6464,
+   "attempts": 1
+  },
+  "428|Phantom Thread": {
+   "sid": "26809592",
+   "title": "Phantom Thread",
+   "year": null,
+   "conf": "high",
+   "votes": 111440,
+   "attempts": 1,
+   "note": "corrected via list data"
+  },
+  "429|The Green Ray": {
+   "sid": "30129064",
+   "title": "The Green Ray",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "430|Spring, Summer, Fall, Winter... and Spring": {
+   "sid": "36188885",
+   "title": "Spring, Summer, Fall, Winter... and Spring",
+   "year": null,
+   "conf": "mid",
+   "votes": 3159,
+   "attempts": 1
+  },
+  "431|Mad Max: Fury Road": {
+   "sid": "3592854",
+   "title": "Mad Max: Fury Road",
+   "year": null,
+   "conf": "high",
+   "votes": 633573,
+   "attempts": 1
+  },
+  "432|Brokeback Mountain": {
+   "sid": "1418834",
+   "title": "Brokeback Mountain",
+   "year": null,
+   "conf": "high",
+   "votes": 800651,
+   "attempts": 1
+  },
+  "433|The Fire Within": {
+   "sid": "30426654",
+   "title": "The Fire Within",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "434|Rio Bravo": {
+   "sid": "1298497",
+   "title": "Rio Bravo",
+   "year": null,
+   "conf": "mid",
+   "votes": 6855,
+   "attempts": 1
+  },
+  "435|Cool Hand Luke": {
+   "sid": "1293698",
+   "title": "Cool Hand Luke",
+   "year": null,
+   "conf": "mid",
+   "votes": 8201,
+   "attempts": 1
+  },
+  "436|The Ox-Bow Incident": {
+   "sid": "1300732",
+   "title": "The Ox-Bow Incident",
+   "year": null,
+   "conf": "mid",
+   "votes": 869,
+   "attempts": 1
+  },
+  "437|Pride": {
+   "sid": "1418200",
+   "title": "Pride",
+   "year": null,
+   "conf": "high",
+   "votes": 967807,
+   "attempts": 1
+  },
+  "438|How to Train Your Dragon": {
+   "sid": "2353023",
+   "title": "How to Train Your Dragon",
+   "year": null,
+   "conf": "high",
+   "votes": 887350,
+   "attempts": 1
+  },
+  "439|Pink Floyd: The Wall": {
+   "sid": "1296157",
+   "title": "Pink Floyd: The Wall",
+   "year": null,
+   "conf": "high",
+   "votes": 53509,
+   "attempts": 1
+  },
+  "440|My Father's Shadow": {
+   "sid": "37231952",
+   "title": "My Father's Shadow",
+   "year": null,
+   "conf": "mid",
+   "votes": 1896,
+   "attempts": 1
+  },
+  "441|Star Wars": {
+   "sid": "20326665",
+   "title": "Star Wars",
+   "year": null,
+   "conf": "high",
+   "votes": 231080,
+   "attempts": 1
+  },
+  "442|Dorothy": {
+   "sid": "26443968",
+   "title": "Dorothy",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "443|Society of the Snow": {
+   "sid": "35693512",
+   "title": "Society of the Snow",
+   "year": null,
+   "conf": "high",
+   "votes": 22556,
+   "attempts": 1
+  },
+  "444|Dial M for Murder": {
+   "sid": "5229738",
+   "title": "Dial M for Murder",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "445|La Strada": {
+   "sid": "1292719",
+   "title": "La Strada",
+   "year": null,
+   "conf": "high",
+   "votes": 54880,
+   "attempts": 1
+  },
+  "446|The Intouchables": {
+   "sid": "38399466",
+   "title": "The Intouchables",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "447|After Life": {
+   "sid": "4038180",
+   "title": "After Life",
+   "year": null,
+   "conf": "mid",
+   "votes": 72,
+   "attempts": 1
+  },
+  "448|Mustang": {
+   "sid": "38543091",
+   "title": "Mustang",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "449|The Second Mother": {
+   "sid": "26276385",
+   "title": "The Second Mother",
+   "year": null,
+   "conf": "mid",
+   "votes": 4255,
+   "attempts": 1
+  },
+  "450|Scarface": {
+   "sid": "37505214",
+   "title": "Scarface",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "451|12th Fail": {
+   "sid": "36629878",
+   "title": "12th Fail",
+   "year": null,
+   "conf": "high",
+   "votes": 22558,
+   "attempts": 1
+  },
+  "452|Fallen Angels": {
+   "sid": "1298112",
+   "title": "Fallen Angels",
+   "year": null,
+   "conf": "high",
+   "votes": 234617,
+   "attempts": 1
+  },
+  "453|The Return": {
+   "sid": "1308074",
+   "title": "The Return",
+   "year": null,
+   "conf": "high",
+   "votes": 37113,
+   "attempts": 1
+  },
+  "454|Phantom of the Paradise": {
+   "sid": "1754975",
+   "title": "Phantom of the Paradise",
+   "year": null,
+   "conf": "mid",
+   "votes": 3338,
+   "attempts": 1
+  },
+  "455|I Dream in Another Language": {
+   "sid": "36066424",
+   "title": "I Dream in Another Language",
+   "year": null,
+   "conf": "mid",
+   "votes": 2827,
+   "attempts": 1
+  },
+  "456|Past Lives": {
+   "sid": "35048302",
+   "title": "Past Lives",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "457|Raiders of the Lost Ark": {
+   "sid": "1296717",
+   "title": "Raiders of the Lost Ark",
+   "year": null,
+   "conf": "high",
+   "votes": 117920,
+   "attempts": 1
+  },
+  "458|Pan's Labyrinth": {
+   "sid": "1767042",
+   "title": "Pan's Labyrinth",
+   "year": null,
+   "conf": "high",
+   "votes": 271959,
+   "attempts": 1
+  },
+  "459|Mr. Smith Goes to Washington": {
+   "sid": "1297127",
+   "title": "Mr. Smith Goes to Washington",
+   "year": null,
+   "conf": "high",
+   "votes": 14307,
+   "attempts": 1
+  },
+  "460|Love Letter": {
+   "sid": "1292220",
+   "title": "Love Letter",
+   "year": null,
+   "conf": "high",
+   "votes": 1355215,
+   "attempts": 1
+  },
+  "461|On the Waterfront": {
+   "sid": "6006549",
+   "title": "On the Waterfront",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "462|Nashville": {
+   "sid": "2251171",
+   "title": "Nashville",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "463|The Great Silence": {
+   "sid": "38636069",
+   "title": "The Great Silence",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "464|The Virgin Spring": {
+   "sid": "1293156",
+   "title": "The Virgin Spring",
+   "year": null,
+   "conf": "high",
+   "votes": 57689,
+   "attempts": 1
+  },
+  "465|Harry Potter and the Prisoner of Azkaban": {
+   "sid": "1296996",
+   "title": "Harry Potter and the Prisoner of Azkaban",
+   "year": null,
+   "conf": "high",
+   "votes": 942102,
+   "attempts": 1
+  },
+  "466|Oppenheimer": {
+   "sid": "35593344",
+   "title": "Oppenheimer",
+   "year": null,
+   "conf": "high",
+   "votes": 854835,
+   "attempts": 1
+  },
+  "467|Synecdoche, New York": {
+   "sid": "2028819",
+   "title": "Synecdoche, New York",
+   "year": null,
+   "conf": "high",
+   "votes": 29446,
+   "attempts": 1
+  },
+  "468|Punishment Park": {
+   "sid": "1432777",
+   "title": "Punishment Park",
+   "year": null,
+   "conf": "mid",
+   "votes": 1021,
+   "attempts": 1
+  },
+  "469|Sentimental Value": {
+   "sid": "36413501",
+   "title": "Sentimental Value",
+   "year": null,
+   "conf": "high",
+   "votes": 52329,
+   "attempts": 1
+  },
+  "470|Midnight Cowboy": {
+   "sid": "1297628",
+   "title": "Midnight Cowboy",
+   "year": null,
+   "conf": "high",
+   "votes": 24871,
+   "attempts": 1
+  },
+  "471|Redline": {
+   "sid": "3903715",
+   "title": "Redline",
+   "year": null,
+   "conf": "high",
+   "votes": 14786,
+   "attempts": 1
+  },
+  "472|Monty Python and the Holy Grail": {
+   "sid": "1294917",
+   "title": "Monty Python and the Holy Grail",
+   "year": null,
+   "conf": "high",
+   "votes": 24934,
+   "attempts": 1
+  },
+  "473|There's Still Tomorrow": {
+   "sid": "36445098",
+   "title": "There's Still Tomorrow",
+   "year": null,
+   "conf": "high",
+   "votes": 397490,
+   "attempts": 1
+  },
+  "474|Le Bonheur": {
+   "sid": "25707706",
+   "title": "Le Bonheur",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "475|The Spirit of the Beehive": {
+   "sid": "1401900",
+   "title": "The Spirit of the Beehive",
+   "year": null,
+   "conf": "high",
+   "votes": 19458,
+   "attempts": 1
+  },
+  "476|Kiki's Delivery Service": {
+   "sid": "38518812",
+   "title": "Kiki's Delivery Service",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "477|Pride & Prejudice": {
+   "sid": "1793111",
+   "title": "Pride & Prejudice",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "478|The Hidden Fortress": {
+   "sid": "1303110",
+   "title": "The Hidden Fortress",
+   "year": null,
+   "conf": "high",
+   "votes": 19932,
+   "attempts": 1
+  },
+  "479|Eat Drink Man Woman": {
+   "sid": "1291818",
+   "title": "Eat Drink Man Woman",
+   "year": null,
+   "conf": "high",
+   "votes": 746720,
+   "attempts": 1
+  },
+  "480|Billy Elliot": {
+   "sid": "1301169",
+   "title": "Billy Elliot",
+   "year": null,
+   "conf": "high",
+   "votes": 127725,
+   "attempts": 1
+  },
+  "481|Seconds": {
+   "sid": "35896101",
+   "title": "Seconds",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "482|Wild Horse Nine": {
+   "sid": "35641228",
+   "title": "Wild Horse Nine",
+   "year": null,
+   "conf": "mid",
+   "votes": 2164,
+   "attempts": 1
+  },
+  "483|My Night at Maud's": {
+   "sid": "1296283",
+   "title": "My Night at Maud's",
+   "year": null,
+   "conf": "high",
+   "votes": 20168,
+   "attempts": 1
+  },
+  "484|The Sword of Doom": {
+   "sid": "25864124",
+   "title": "The Sword of Doom",
+   "year": null,
+   "conf": "high",
+   "votes": 72972,
+   "attempts": 1
+  },
+  "485|The Umbrellas of Cherbourg": {
+   "sid": "1301646",
+   "title": "The Umbrellas of Cherbourg",
+   "year": null,
+   "conf": "high",
+   "votes": 18239,
+   "attempts": 1
+  },
+  "486|Arrival": {
+   "sid": "35048357",
+   "title": "Arrival",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "487|Alice in the Cities": {
+   "sid": "1293306",
+   "title": "Alice in the Cities",
+   "year": null,
+   "conf": "high",
+   "votes": 11611,
+   "attempts": 1
+  },
+  "488|Through a Glass Darkly": {
+   "sid": "1302488",
+   "title": "Through a Glass Darkly",
+   "year": null,
+   "conf": "high",
+   "votes": 16960,
+   "attempts": 1
+  },
+  "489|Princes and Princesses": {
+   "sid": "1305791",
+   "title": "Princes and Princesses",
+   "year": null,
+   "conf": "high",
+   "votes": 17962,
+   "attempts": 1
+  },
+  "490|Rope": {
+   "sid": "5197409",
+   "title": "Rope",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "491|The Leopard": {
+   "sid": "1297924",
+   "title": "The Leopard",
+   "year": null,
+   "conf": "high",
+   "votes": 41522,
+   "attempts": 1
+  },
+  "492|The Exterminating Angel": {
+   "sid": "1303556",
+   "title": "The Exterminating Angel",
+   "year": null,
+   "conf": "mid",
+   "votes": 7828,
+   "attempts": 1
+  },
+  "493|The Wolf House": {
+   "sid": "26754734",
+   "title": "The Wolf House",
+   "year": null,
+   "conf": "mid",
+   "votes": 6261,
+   "attempts": 1
+  },
+  "494|Falling in Love Like in Movies": {
+   "sid": "26411409",
+   "title": "Falling in Love Like in Movies",
+   "year": null,
+   "conf": "high",
+   "votes": 122589,
+   "attempts": 1
+  },
+  "495|Sanjuro": {
+   "sid": "1293310",
+   "title": "Sanjuro",
+   "year": null,
+   "conf": "high",
+   "votes": 42268,
+   "attempts": 1
+  },
+  "496|Hiroshima Mon Amour": {
+   "sid": "1302050",
+   "title": "Hiroshima Mon Amour",
+   "year": null,
+   "conf": "high",
+   "votes": 51974,
+   "attempts": 1
+  },
+  "497|Us and Them": {
+   "sid": "37561054",
+   "title": "Us and Them",
+   "year": null,
+   "conf": "mid",
+   "votes": 0,
+   "attempts": 1
+  },
+  "498|Possible Love": {
+   "sid": "36847425",
+   "title": "Possible Love",
+   "year": null,
+   "conf": "high",
+   "votes": 94653,
+   "attempts": 1
+  },
+  "499|Hundreds of Beavers": {
+   "sid": "36465526",
+   "title": "Hundreds of Beavers",
+   "year": null,
+   "conf": "mid",
+   "votes": 1941,
+   "attempts": 1
+  },
+  "500|About Elly": {
+   "sid": "3445575",
+   "title": "About Elly",
+   "year": null,
+   "conf": "high",
+   "votes": 11699,
+   "attempts": 1
+  }
+ },
+ "sight_sound": {
+  "1|Jeanne Dielman, 23 Quai du Commerce, 1080 Bruxelles": {
+   "sid": "1868933",
+   "title": "Jeanne Dielman, 23 Quai du Commerce, 1080 Bruxelles",
+   "year": 1975,
+   "conf": "high",
+   "votes": 21686,
+   "attempts": 1
+  },
+  "2|Vertigo": {
+   "sid": "1297294",
+   "title": "Vertigo",
+   "year": 1958,
+   "conf": "high",
+   "votes": 170027,
+   "attempts": 1
+  },
+  "3|Citizen Kane": {
+   "sid": "1292288",
+   "title": "Citizen Kane",
+   "year": 1941,
+   "conf": "high",
+   "votes": 137616,
+   "attempts": 1
+  },
+  "4|Tokyo Story": {
+   "sid": "1291568",
+   "title": "Tokyo Story",
+   "year": 1953,
+   "conf": "high",
+   "votes": 165717,
+   "attempts": 1
+  },
+  "5|In the Mood for Love": {
+   "sid": "1291557",
+   "title": "In the Mood for Love",
+   "year": 2000,
+   "conf": "high",
+   "votes": 829542,
+   "attempts": 1
+  },
+  "6|2001: A Space Odyssey": {
+   "sid": "1292226",
+   "title": "2001: A Space Odyssey",
+   "year": 1968,
+   "conf": "high",
+   "votes": 411894,
+   "attempts": 1
+  },
+  "7|Beau travail": {
+   "sid": "1306791",
+   "title": "Beau travail",
+   "year": 1998,
+   "conf": "high",
+   "votes": 7318,
+   "attempts": 1
+  },
+  "8|Mulholland Dr.": {
+   "sid": "1292217",
+   "title": "Mulholland Dr.",
+   "year": 2001,
+   "conf": "high",
+   "votes": 522460,
+   "attempts": 1
+  },
+  "9|Man with a Movie Camera": {
+   "sid": "1293199",
+   "title": "Man with a Movie Camera",
+   "year": 1929,
+   "conf": "high",
+   "votes": 22068,
+   "attempts": 1
+  },
+  "10|Singin' in the Rain": {
+   "sid": "1293460",
+   "title": "Singin' in the Rain",
+   "year": 1951,
+   "conf": "high",
+   "votes": 278195,
+   "attempts": 1
+  },
+  "11|Sunrise  A Song of Two Humans": {
+   "sid": "1295753",
+   "title": "Sunrise  A Song of Two Humans",
+   "year": 1927,
+   "conf": "high",
+   "votes": 21342,
+   "attempts": 1
+  },
+  "12|The Godfather": {
+   "sid": "1291841",
+   "title": "The Godfather",
+   "year": 1972,
+   "conf": "high",
+   "votes": 1131500,
+   "attempts": 1
+  },
+  "13|La Règle du jeu": {
+   "sid": "1401261",
+   "title": "La Règle du jeu",
+   "year": 1939,
+   "conf": "high",
+   "votes": 17570,
+   "attempts": 1
+  },
+  "14|Cléo from 5 to 7": {
+   "sid": "1294565",
+   "title": "Cléo from 5 to 7",
+   "year": 1962,
+   "conf": "high",
+   "votes": 42326,
+   "attempts": 1
+  },
+  "15|The Searchers": {
+   "sid": "1292668",
+   "title": "The Searchers",
+   "year": 1956,
+   "conf": "high",
+   "votes": 13374,
+   "attempts": 1
+  },
+  "16|Meshes of the Afternoon": {
+   "sid": "1437390",
+   "title": "Meshes of the Afternoon",
+   "year": 1943,
+   "conf": "high",
+   "votes": 20114,
+   "attempts": 1
+  },
+  "17|Close-up": {
+   "sid": "1303521",
+   "title": "Close-up",
+   "year": 1989,
+   "conf": "high",
+   "votes": 40538,
+   "attempts": 1
+  },
+  "18|Persona": {
+   "sid": "1294438",
+   "title": "Persona",
+   "year": 1966,
+   "conf": "high",
+   "votes": 47310,
+   "attempts": 1
+  },
+  "19|Apocalypse Now": {
+   "sid": "1292260",
+   "title": "Apocalypse Now",
+   "year": 1979,
+   "conf": "high",
+   "votes": 135288,
+   "attempts": 1
+  },
+  "20|Seven Samurai": {
+   "sid": "1295399",
+   "title": "Seven Samurai",
+   "year": 1954,
+   "conf": "high",
+   "votes": 244194,
+   "attempts": 1
+  },
+  "21|Late Spring": {
+   "sid": "1307265",
+   "title": "Late Spring",
+   "year": 1949,
+   "conf": "high",
+   "votes": 31251,
+   "attempts": 1
+  },
+  "21|The Passion of Joan of Arc": {
+   "sid": "1293783",
+   "title": "The Passion of Joan of Arc",
+   "year": 1927,
+   "conf": "high",
+   "votes": 19813,
+   "attempts": 1
+  },
+  "23|Playtime": {
+   "sid": "1303543",
+   "title": "Playtime",
+   "year": 1967,
+   "conf": "high",
+   "votes": 47944,
+   "attempts": 1
+  },
+  "24|Do the Right Thing": {
+   "sid": "1293958",
+   "title": "Do the Right Thing",
+   "year": 1989,
+   "conf": "high",
+   "votes": 19175,
+   "attempts": 1
+  },
+  "25|The Night of the Hunter": {
+   "sid": "1293582",
+   "title": "The Night of the Hunter",
+   "year": 1955,
+   "conf": "high",
+   "votes": 13483,
+   "attempts": 1
+  },
+  "25|Au hasard Balthazar": {
+   "sid": "1401619",
+   "title": "Au hasard Balthazar",
+   "year": 1966,
+   "conf": "high",
+   "votes": 12220,
+   "attempts": 1
+  },
+  "27|Shoah": {
+   "sid": "1303328",
+   "title": "Shoah",
+   "year": 1985,
+   "conf": "high",
+   "votes": 3454,
+   "attempts": 1
+  },
+  "28|Daisies": {
+   "sid": "1296500",
+   "title": "Daisies",
+   "year": 1966,
+   "conf": "high",
+   "votes": 18992,
+   "attempts": 1
+  },
+  "29|Taxi Driver": {
+   "sid": "1292222",
+   "title": "Taxi Driver",
+   "year": 1976,
+   "conf": "high",
+   "votes": 268593,
+   "attempts": 1
+  },
+  "30|Portrait of a Lady on Fire": {
+   "sid": "30257175",
+   "title": "Portrait of a Lady on Fire",
+   "year": 2019,
+   "conf": "high",
+   "votes": 285235,
+   "attempts": 1
+  },
+  "31|8½": {
+   "sid": "1361276",
+   "title": "8½",
+   "year": 1963,
+   "conf": "high",
+   "votes": 78968,
+   "attempts": 1
+  },
+  "31|Psycho": {
+   "sid": "1293181",
+   "title": "Psycho",
+   "year": 1960,
+   "conf": "high",
+   "votes": 369182,
+   "attempts": 1
+  },
+  "31|Mirror": {
+   "sid": "1299248",
+   "title": "Mirror",
+   "year": 1975,
+   "conf": "high",
+   "votes": 60951,
+   "attempts": 1
+  },
+  "34|L'Atalante": {
+   "sid": "1299433",
+   "title": "L'Atalante",
+   "year": 1934,
+   "conf": "high",
+   "votes": 8215,
+   "attempts": 1
+  },
+  "35|Pather Panchali": {
+   "sid": "1306019",
+   "title": "Pather Panchali",
+   "year": 1955,
+   "conf": "high",
+   "votes": 13687,
+   "attempts": 1
+  },
+  "36|M": {
+   "sid": "1293381",
+   "title": "M",
+   "year": 1931,
+   "conf": "high",
+   "votes": 34938,
+   "attempts": 1
+  },
+  "36|City Lights": {
+   "sid": "1293908",
+   "title": "City Lights",
+   "year": 1931,
+   "conf": "high",
+   "votes": 178863,
+   "attempts": 1
+  },
+  "38|Rear Window": {
+   "sid": "1299080",
+   "title": "Rear Window",
+   "year": 1954,
+   "conf": "high",
+   "votes": 242051,
+   "attempts": 1
+  },
+  "38|À bout de souffle": {
+   "sid": "1353745",
+   "title": "À bout de souffle",
+   "year": 1960,
+   "conf": "high",
+   "votes": 88835,
+   "attempts": 1
+  },
+  "38|Some Like It Hot": {
+   "sid": "1292574",
+   "title": "Some Like It Hot",
+   "year": 1959,
+   "conf": "high",
+   "votes": 89237,
+   "attempts": 1
+  },
+  "41|Rashomon": {
+   "sid": "1291879",
+   "title": "Rashomon",
+   "year": 1950,
+   "conf": "high",
+   "votes": 368008,
+   "attempts": 1
+  },
+  "41|Bicycle Thieves": {
+   "sid": "1295873",
+   "title": "Bicycle Thieves",
+   "year": 1948,
+   "conf": "high",
+   "votes": 126504,
+   "attempts": 1
+  },
+  "43|Stalker": {
+   "sid": "1295656",
+   "title": "Stalker",
+   "year": 1979,
+   "conf": "high",
+   "votes": 47344,
+   "attempts": 1
+  },
+  "43|Killer of Sheep": {
+   "sid": "1303494",
+   "title": "Killer of Sheep",
+   "year": 1977,
+   "conf": "high",
+   "votes": 1484,
+   "attempts": 1
+  },
+  "45|Barry Lyndon": {
+   "sid": "1292472",
+   "title": "Barry Lyndon",
+   "year": 1975,
+   "conf": "high",
+   "votes": 61157,
+   "attempts": 1
+  },
+  "45|North by Northwest": {
+   "sid": "1295872",
+   "title": "North by Northwest",
+   "year": 1959,
+   "conf": "high",
+   "votes": 129730,
+   "attempts": 1
+  },
+  "45|The Battle of Algiers": {
+   "sid": "1419005",
+   "title": "The Battle of Algiers",
+   "year": 1966,
+   "conf": "high",
+   "votes": 13258,
+   "attempts": 1
+  },
+  "48|Ordet": {
+   "sid": "1303566",
+   "title": "Ordet",
+   "year": 1955,
+   "conf": "high",
+   "votes": 6404,
+   "attempts": 1
+  },
+  "48|Wanda": {
+   "sid": "1855338",
+   "title": "Wanda",
+   "year": 1970,
+   "conf": "high",
+   "votes": 7034,
+   "attempts": 1
+  },
+  "50|The Piano": {
+   "sid": "1293818",
+   "title": "The Piano",
+   "year": 1992,
+   "conf": "high",
+   "votes": 101900,
+   "attempts": 1
+  },
+  "50|The 400 Blows": {
+   "sid": "1300056",
+   "title": "The 400 Blows",
+   "year": 1959,
+   "conf": "high",
+   "votes": 149284,
+   "attempts": 1
+  },
+  "52|News from Home": {
+   "sid": "1902009",
+   "title": "News from Home",
+   "year": 1976,
+   "conf": "high",
+   "votes": 4154,
+   "attempts": 1
+  },
+  "52|Fear Eats the Soul": {
+   "sid": "1294092",
+   "title": "Fear Eats the Soul",
+   "year": 1974,
+   "conf": "high",
+   "votes": 23134,
+   "attempts": 1
+  },
+  "54|The Apartment": {
+   "sid": "1394218",
+   "title": "The Apartment",
+   "year": 1960,
+   "conf": "high",
+   "votes": 69799,
+   "attempts": 1
+  },
+  "54|Sherlock Jr.": {
+   "sid": "1303408",
+   "title": "Sherlock Jr.",
+   "year": 1924,
+   "conf": "high",
+   "votes": 36018,
+   "attempts": 1
+  },
+  "54|Le Mépris": {
+   "sid": "1303555",
+   "title": "Le Mépris",
+   "year": 1963,
+   "conf": "high",
+   "votes": 16058,
+   "attempts": 1
+  },
+  "54|Battleship Potemkin": {
+   "sid": "1293492",
+   "title": "Battleship Potemkin",
+   "year": 1925,
+   "conf": "high",
+   "votes": 36246,
+   "attempts": 1
+  },
+  "54|Blade Runner": {
+   "sid": "1291839",
+   "title": "Blade Runner",
+   "year": 1982,
+   "conf": "high",
+   "votes": 319566,
+   "attempts": 1
+  },
+  "59|Sans soleil": {
+   "sid": "1401901",
+   "title": "Sans soleil",
+   "year": 1982,
+   "conf": "high",
+   "votes": 6138,
+   "attempts": 1
+  },
+  "60|Daughters of the Dust": {
+   "sid": "1890283",
+   "title": "Daughters of the Dust",
+   "year": 1991,
+   "conf": "high",
+   "votes": 810,
+   "attempts": 1
+  },
+  "60|La dolce vita": {
+   "sid": "1293271",
+   "title": "La dolce vita",
+   "year": 1960,
+   "conf": "high",
+   "votes": 41367,
+   "attempts": 1
+  },
+  "63|The Third Man": {
+   "sid": "1295451",
+   "title": "The Third Man",
+   "year": 1949,
+   "conf": "high",
+   "votes": 28754,
+   "attempts": 1
+  },
+  "63|GoodFellas": {
+   "sid": "1292268",
+   "title": "GoodFellas",
+   "year": 1990,
+   "conf": "high",
+   "votes": 146431,
+   "attempts": 1
+  },
+  "63|Casablanca": {
+   "sid": "1296753",
+   "title": "Casablanca",
+   "year": 1942,
+   "conf": "high",
+   "votes": 247981,
+   "attempts": 1
+  },
+  "66|Touki Bouki": {
+   "sid": "1424576",
+   "title": "Touki Bouki",
+   "year": 1973,
+   "conf": "high",
+   "votes": 1596,
+   "attempts": 1
+  },
+  "67|The Red Shoes": {
+   "sid": "1299204",
+   "title": "The Red Shoes",
+   "year": 1948,
+   "conf": "high",
+   "votes": 14267,
+   "attempts": 1
+  },
+  "67|Metropolis": {
+   "sid": "1298107",
+   "title": "Metropolis",
+   "year": 1927,
+   "conf": "high",
+   "votes": 63678,
+   "attempts": 1
+  },
+  "67|Andrei Rublev": {
+   "sid": "1298248",
+   "title": "Andrei Rublev",
+   "year": 1966,
+   "conf": "high",
+   "votes": 24791,
+   "attempts": 1
+  },
+  "67|La Jetée": {
+   "sid": "1306626",
+   "title": "La Jetée",
+   "year": 1962,
+   "conf": "high",
+   "votes": 35412,
+   "attempts": 1
+  },
+  "67|The Gleaners and I": {
+   "sid": "1301279",
+   "title": "The Gleaners and I",
+   "year": 2000,
+   "conf": "high",
+   "votes": 15873,
+   "attempts": 1
+  },
+  "72|L'avventura": {
+   "sid": "1389923",
+   "title": "L'avventura",
+   "year": 1960,
+   "conf": "high",
+   "votes": 21738,
+   "attempts": 1
+  },
+  "75|Spirited Away": {
+   "sid": "1291561",
+   "title": "Spirited Away",
+   "year": 2001,
+   "conf": "high",
+   "votes": 2585131,
+   "attempts": 1
+  },
+  "75|Sansho the Bailiff": {
+   "sid": "1303573",
+   "title": "Sansho the Bailiff",
+   "year": 1954,
+   "conf": "high",
+   "votes": 7880,
+   "attempts": 1
+  },
+  "75|Imitation of Life": {
+   "sid": "1294625",
+   "title": "Imitation of Life",
+   "year": 1959,
+   "conf": "high",
+   "votes": 2617,
+   "attempts": 1
+  },
+  "78|Histoire(s) du Cinéma": {
+   "sid": "1439723",
+   "title": "Histoire(s) du Cinéma",
+   "year": 1988,
+   "conf": "high",
+   "votes": 1987,
+   "attempts": 1
+  },
+  "78|A Matter of Life and Death": {
+   "sid": "1299411",
+   "title": "A Matter of Life and Death",
+   "year": 1946,
+   "conf": "high",
+   "votes": 2099,
+   "attempts": 1
+  },
+  "78|Modern Times": {
+   "sid": "1294371",
+   "title": "Modern Times",
+   "year": 1936,
+   "conf": "high",
+   "votes": 355896,
+   "attempts": 1
+  },
+  "78|Sunset Blvd.": {
+   "sid": "1298733",
+   "title": "Sunset Blvd.",
+   "year": 1950,
+   "conf": "high",
+   "votes": 88193,
+   "attempts": 1
+  },
+  "78|Céline and Julie Go Boating": {
+   "sid": "1418141",
+   "title": "Céline and Julie Go Boating",
+   "year": 1974,
+   "conf": "high",
+   "votes": 4622,
+   "attempts": 1
+  },
+  "78|A Brighter Summer Day": {
+   "sid": "1292329",
+   "title": "A Brighter Summer Day",
+   "year": 1991,
+   "conf": "high",
+   "votes": 385397,
+   "attempts": 1
+  },
+  "78|Sátántangó": {
+   "sid": "1422088",
+   "title": "Sátántangó",
+   "year": 1994,
+   "conf": "high",
+   "votes": 16877,
+   "attempts": 1
+  },
+  "85|Blue Velvet": {
+   "sid": "27058856",
+   "title": "Blue Velvet",
+   "year": 1986,
+   "conf": "low",
+   "votes": 147,
+   "attempts": 1
+  },
+  "85|The Spirit of the Beehive": {
+   "sid": "1401900",
+   "title": "The Spirit of the Beehive",
+   "year": 1973,
+   "conf": "high",
+   "votes": 19458,
+   "attempts": 1
+  },
+  "85|Pierrot le fou": {
+   "sid": "1292533",
+   "title": "Pierrot le fou",
+   "year": 1965,
+   "conf": "high",
+   "votes": 56820,
+   "attempts": 1
+  },
+  "88|The Shining": {
+   "sid": "1292225",
+   "title": "The Shining",
+   "year": 1980,
+   "conf": "high",
+   "votes": 653933,
+   "attempts": 1
+  },
+  "88|CHUNGKING EXPRESS": {
+   "sid": "1291999",
+   "title": "CHUNGKING EXPRESS",
+   "year": 1994,
+   "conf": "high",
+   "votes": 942701,
+   "attempts": 1
+  },
+  "90|Parasite": {
+   "sid": "27010768",
+   "title": "Parasite",
+   "year": 2019,
+   "conf": "high",
+   "votes": 1580657,
+   "attempts": 1
+  },
+  "90|Yi Yi": {
+   "sid": "1292434",
+   "title": "Yi Yi",
+   "year": 1999,
+   "conf": "high",
+   "votes": 536605,
+   "attempts": 1
+  },
+  "90|Ugetsu Monogatari": {
+   "sid": "1303577",
+   "title": "Ugetsu Monogatari",
+   "year": 1953,
+   "conf": "high",
+   "votes": 34699,
+   "attempts": 1
+  },
+  "90|The Leopard": {
+   "sid": "1293146",
+   "title": "The Leopard",
+   "year": 1962,
+   "conf": "high",
+   "votes": 20828,
+   "attempts": 1
+  },
+  "90|Madame de...": {
+   "sid": "1301122",
+   "title": "Madame de...",
+   "year": 1953,
+   "conf": "high",
+   "votes": 6375,
+   "attempts": 1
+  },
+  "95|Once upon a Time in the West": {
+   "sid": "1293394",
+   "title": "Once upon a Time in the West",
+   "year": 1968,
+   "conf": "high",
+   "votes": 68162,
+   "attempts": 1
+  },
+  "95|A Man Escaped": {
+   "sid": "1303562",
+   "title": "A Man Escaped",
+   "year": 1956,
+   "conf": "high",
+   "votes": 24896,
+   "attempts": 1
+  },
+  "95|The General": {
+   "sid": "1292778",
+   "title": "The General",
+   "year": 1926,
+   "conf": "high",
+   "votes": 38668,
+   "attempts": 1
+  },
+  "95|Black Girl": {
+   "sid": "2060678",
+   "title": "Black Girl",
+   "year": 1965,
+   "conf": "high",
+   "votes": 2124,
+   "attempts": 1
+  },
+  "95|Tropical Malady": {
+   "sid": "1414808",
+   "title": "Tropical Malady",
+   "year": 2004,
+   "conf": "high",
+   "votes": 13765,
+   "attempts": 1
+  },
+  "95|Get Out": {
+   "sid": "26688480",
+   "title": "Get Out",
+   "year": 2017,
+   "conf": "high",
+   "votes": 457633,
+   "attempts": 1
+  },
+  "60|Moonlight": {
+   "sid": "26648249",
+   "title": "Moonlight",
+   "year": 2016,
+   "conf": "high",
+   "votes": 160753,
+   "attempts": 1
+  },
+  "72|Journey to Italy": {
+   "sid": "1303576",
+   "title": "Journey to Italy",
+   "year": 1954,
+   "conf": "high",
+   "votes": 5154,
+   "attempts": 1
+  },
+  "72|My Neighbour Totoro": {
+   "sid": "1291560",
+   "title": "My Neighbour Totoro",
+   "year": 1988,
+   "conf": "high",
+   "votes": 1434889,
+   "attempts": 1
+  }
+ }
+}

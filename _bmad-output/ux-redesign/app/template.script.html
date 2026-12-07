@@ -1,0 +1,1164 @@
+<script>
+/* ============================================================
+   Cinefold 影卷 — 页面逻辑（设计契约见 docs/DESIGN.md）
+   ============================================================ */
+const DATA = __DATA__;
+const ALL_MOVIES = DATA.movies;
+const CATALOGS = DATA.catalogs;
+const POSTER = 'posters/';
+const HIDDEN = new Set(DATA.hiddenSids || []);
+const ROMAN = ['壹','贰','叁','肆','伍','陆'];
+const GROUP_ORDER = ['正典','奖项','观众'];
+const DIM_LABEL = {genre:'类型', decade:'年代', year:'年份', country:'国家', director:'导演'};
+const TAIL_DESC = '浏览无须登录；看过的影片标记「看过」，记录只属于你、跨设备同步。';
+
+const $ = s => document.querySelector(s);
+const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app = $('#app');
+const explorer = $('#explorer');
+const modalEl = $('#modal');
+const authEl = $('#auth');
+const importEl = $('#import');
+const toastEl = $('#toast');
+const NOTES_TSPDT_HTML = $('#notes') ? $('#notes').innerHTML : '';
+
+let activeCat = CATALOGS[0];
+let MOVIES = [];
+let CAT_RANKS = null;
+let ORDER = {genre:[],country:[],director:[],decade:[],year:[]};
+const OVERALL = {};
+let timeView = 'decade';
+
+const state = {genre:null,decade:null,year:null,country:null,director:null,q:'',sort:'rank',status:'unwatched'};
+
+let me = null;
+let marks = new Set();
+let markTimes = new Map();
+let pendingSid = null;
+
+const decadeOf = y => y ? Math.floor(y/10)*10 : null;
+function dimValues(m, key){
+  if (key === 'genre') return m.genres || [];
+  if (key === 'country') return m.countries || [];
+  if (key === 'director') return m.director ? m.director.split('/').map(s => s.trim()).filter(Boolean) : [];
+  if (key === 'decade') return decadeOf(m.year) ? [decadeOf(m.year)] : [];
+  if (key === 'year') return m.year ? [m.year] : [];
+  return [];
+}
+function rankOf(m){ const r = CAT_RANKS ? CAT_RANKS.get(String(m.sid)) : m.rank; return r || 0; }
+function no4(r){ return r ? 'No.' + String(r).padStart(4, '0') : '未编号'; }
+function sidHash(s){ let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function fmtYmd(ts){ const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function fmtMonth(ts){ const d = new Date(ts); return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月'; }
+
+/* ---------- 卷宗切换 ---------- */
+function catalogMovies(cat){
+  const set = new Set((cat.sids || []).map(String));
+  return set.size ? ALL_MOVIES.filter(m => set.has(String(m.sid))) : ALL_MOVIES;
+}
+function setCatalog(slug, push){
+  const hit = CATALOGS.find(c => c.slug === slug) || CATALOGS[0];
+  activeCat = hit;
+  MOVIES = catalogMovies(hit);
+  CAT_RANKS = hit.ranks ? new Map(Object.entries(hit.ranks).map(([k,v]) => [String(k), v])) : null;
+  const byCount = key => {
+    const c = new Map();
+    for (const m of MOVIES) for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v) || 0) + 1);
+    return [...c.entries()]
+      .sort((a,b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'zh-Hans-CN'))
+      .map(x => x[0]);
+  };
+  ORDER = {
+    genre: byCount('genre'), country: byCount('country'), director: byCount('director'),
+    decade: byCount('decade').sort((a,b) => a-b), year: byCount('year').sort((a,b) => a-b),
+  };
+  for (const k of ['genre','decade','year','country','director']) OVERALL[k] = new Map();
+  for (const k of ['genre','decade','year','country','director']){
+    const c = OVERALL[k];
+    for (const m of MOVIES) for (const v of new Set(dimValues(m, k))) c.set(v, (c.get(v)||0)+1);
+  }
+  for (const k of ['genre','decade','year','country','director']) state[k] = null;
+  state.q = ''; $('#q').value = '';
+  document.title = '影卷 · ' + hit.title;
+  applyCatalogChrome();
+  renderTabs();
+  update();
+  if (push){
+    const u = new URL(location.href);
+    u.searchParams.set('catalog', hit.slug);
+    history.replaceState(null, '', u.toString());
+  }
+}
+function renderTabs(){
+  const el = $('#volTabs');
+  const groups = GROUP_ORDER.filter(g => CATALOGS.some(c => (c.group || '其他') === g));
+  el.innerHTML = groups.map(g => {
+    const cats = CATALOGS.filter(c => (c.group || '其他') === g);
+    return '<div class="vol-group"><span class="vol-group-label">' + E(g) + '</span>' +
+      cats.map(c => {
+        const on = c.slug === activeCat.slug;
+        return '<button type="button" class="vol-tab' + (on ? ' on' : '') + '" data-cat="' + E(c.slug) +
+          '" aria-pressed="' + on + '">' + E(c.title) +
+          '<span class="n">' + (c.count || catalogMovies(c).length) + '</span></button>';
+      }).join('') + '</div>';
+  }).join('');
+}
+
+/* ---------- 卷面 ---------- */
+function statBlock(){
+  const rated = MOVIES.filter(m => m.rating);
+  const avg = rated.length ? (rated.reduce((s,m)=>s+m.rating,0)/rated.length).toFixed(2) : '—';
+  const ys = MOVIES.map(m => m.year).filter(Boolean);
+  const span = ys.length ? Math.min(...ys) + '–' + Math.max(...ys) : '—';
+  const dirs = new Set(), cs = new Set(), gs = new Set();
+  for (const m of MOVIES){
+    for (const d of (m.director || '').split(/\s*\/\s*/)) if (d) dirs.add(d);
+    for (const c of m.countries || []) cs.add(c);
+    for (const g of m.genres || []) gs.add(g);
+  }
+  return [
+    [MOVIES.length.toLocaleString('en-US'), '部入藏'],
+    [avg, '平均豆瓣分'],
+    [span, '年份跨度'],
+    [dirs.size, '位导演'],
+    [cs.size, '国家地区'],
+    [gs.size, '个类型'],
+  ].map(([a,b]) => '<div class="stat"><div class="stat-l">' + b + '</div><div class="stat-n">' + a + '</div></div>').join('');
+}
+function applyCatalogChrome(){
+  const cat = activeCat;
+  const i = CATALOGS.indexOf(cat);
+  $('#heroKicker').textContent = '卷' + (ROMAN[i] || '·') + ' · ' + (cat.group || '') + '档案 — ' + String(cat.title).toUpperCase();
+  $('#heroKickerSub').textContent = cat.subtitle || '';
+  $('#heroTitle').innerHTML = E(cat.hero || cat.title) + '<em><b>' + MOVIES.length.toLocaleString('en-US') + '</b> 部</em>';
+  $('#heroSeal').textContent = cat.group || '';
+  $('#heroDesc').innerHTML = E(cat.desc || '') + ' <span class="dim">' + TAIL_DESC + '</span>';
+  $('#stats').innerHTML = statBlock();
+  renderNotes();
+}
+function renderNotes(){
+  const el = $('#notes');
+  if (activeCat.slug === 'tspdt-1000' && NOTES_TSPDT_HTML){
+    el.innerHTML = NOTES_TSPDT_HTML;
+    return;
+  }
+  const decCount = new Map();
+  for (const m of MOVIES){ const d = decadeOf(m.year); if (d) decCount.set(d, (decCount.get(d)||0)+1); }
+  const topDec = [...decCount.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const byDir = new Map();
+  for (const m of MOVIES) for (const d of dimValues(m,'director')) byDir.set(d,(byDir.get(d)||0)+1);
+  const topDir = [...byDir.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const ys = MOVIES.map(m=>m.year).filter(Boolean);
+  const best = MOVIES.filter(m=>m.rating).sort((a,b)=>b.rating-a.rating)[0];
+  const rated = MOVIES.filter(m=>m.rating);
+  const avg = rated.length ? (rated.reduce((s,m)=>s+m.rating,0)/rated.length).toFixed(2) : '—';
+  const items = [
+    ['一','年代剖面', topDec && ys.length ? '<b>' + topDec[0] + 's 最多，' + topDec[1] + ' 部</b>；全卷覆盖 ' + Math.min(...ys) + '–' + Math.max(...ys) + ' 年。' : '年代数据暂缺。'],
+    ['二','导演版图', topDir ? '共 ' + byDir.size + ' 位导演；<b>' + E(topDir[0]) + ' 以 ' + topDir[1] + ' 部居首</b>。' : '导演数据暂缺。'],
+    ['三','评分坐标', best ? '《' + E(best.title.split(/\s+[A-Za-z]/)[0]) + '》<b>' + best.rating.toFixed(1) + ' 分</b>居首；全卷平均 ' + avg + ' 分。' : '评分数据暂缺。'],
+  ];
+  el.innerHTML = items.map(([n,t,b]) =>
+    '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
+    '<div class="note-b">' + b + '</div></div>').join('');
+}
+
+/* ---------- 检索 ---------- */
+const normText = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+const SEARCH_FIELDS = new WeakMap();
+function searchFields(m){
+  let f = SEARCH_FIELDS.get(m);
+  if (!f){
+    f = {
+      title: normText(m.title), director: normText(m.director), cast: normText(m.cast),
+      genres: normText((m.genres||[]).join(' ')), countries: normText((m.countries||[]).join(' ')),
+      year: m.year ? String(m.year) : '',
+    };
+    SEARCH_FIELDS.set(m, f);
+  }
+  return f;
+}
+function subsequenceWindow(needle, hay){
+  let i = 0, end = -1;
+  for (let j = 0; j < hay.length; j++){
+    if (hay[j] === needle[i] && ++i === needle.length){ end = j + 1; break; }
+  }
+  if (end < 0) return Infinity;
+  let k = needle.length - 1, start = 0;
+  for (let j = end - 1; j >= 0; j--){
+    if (hay[j] === needle[k] && --k < 0){ start = j; break; }
+  }
+  return end - start;
+}
+const FIELD_WEIGHTS = [['title',8],['director',6],['cast',4],['genres',3],['countries',2],['year',2]];
+function tokenScore(fields, token){
+  const ascii = /^[a-z0-9]+$/.test(token);
+  const allowFuzzy = ascii ? token.length >= 3 : token.length >= 4;
+  for (const [key, w] of FIELD_WEIGHTS){
+    const text = fields[key];
+    if (!text) continue;
+    if (text.includes(token)) return w;
+    if (allowFuzzy && subsequenceWindow(token, text) <= token.length + 1) return w * 0.4;
+  }
+  return 0;
+}
+let __qRaw = null, __qTokens = [];
+function queryTokens(){
+  const raw = state.q.trim();
+  if (raw === __qRaw) return __qTokens;
+  __qRaw = raw;
+  __qTokens = raw ? raw.split(/\s+/).map(normText).filter(Boolean) : [];
+  return __qTokens;
+}
+function matchScore(m, tokens){
+  if (!tokens.length) return 0;
+  const fields = searchFields(m);
+  let total = 0;
+  for (const t of tokens){
+    const s = tokenScore(fields, t);
+    if (!s) return 0;
+    total += s;
+  }
+  return total;
+}
+function dimMatch(m, key){
+  const v = state[key];
+  if (v === null || v === '') return true;
+  return dimValues(m, key).some(x => x === v);
+}
+function pass(m, skip){
+  for (const k of ['genre','decade','year','country','director']){
+    if (k === skip) continue;
+    if (!dimMatch(m, k)) return false;
+  }
+  if (skip !== 'q' && queryTokens().length && !matchScore(m, queryTokens())) return false;
+  return true;
+}
+function statusMatch(m){
+  if (state.status === 'watched') return marks.has(String(m.sid));
+  if (state.status === 'unwatched') return !marks.has(String(m.sid));
+  return true;
+}
+function countsFor(key){
+  const c = new Map();
+  for (const m of MOVIES){
+    if (!statusMatch(m)) continue;
+    if (!pass(m, key)) continue;
+    for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v)||0)+1);
+  }
+  return c;
+}
+
+/* ---------- 图表 ---------- */
+function barRow(key, k, v, max){
+  const w = v ? Math.max(2, v/max*100) : 0;
+  const active = state[key] === k;
+  return '<button type="button" class="bar-row' + (active?' active':'') + (v?'':' zero') +
+    '" data-key="' + E(k) + '" aria-pressed="' + active + '">' +
+    '<span class="lbl">' + E(k) + '</span>' +
+    '<span class="track"><span class="fill" style="width:' + w + '%"></span></span>' +
+    '<span class="num">' + v + '</span></button>';
+}
+function renderBars(key, topN, cols){
+  const el = $('#bars-' + key);
+  if (!el) return;
+  const c = countsFor(key);
+  const all = ORDER[key].filter(k => OVERALL[key] && OVERALL[key].get(k));
+  let keys = topN ? all.slice(0, topN) : all;
+  if (state[key] !== null && !keys.includes(state[key])) keys = [state[key], ...keys];
+  let max = 1;
+  for (const k of keys) max = Math.max(max, c.get(k) || 0);
+  const rows = keys.map(k => barRow(key, k, c.get(k) || 0, max));
+  if (cols === 2){
+    const half = Math.ceil(rows.length/2);
+    el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
+  } else {
+    el.innerHTML = rows.join('');
+  }
+}
+function renderTimeChart(){
+  const el = $('#bars-decade');
+  el.dataset.dim = timeView;
+  el.classList.toggle('years', timeView === 'year');
+  const c = countsFor(timeView);
+  const keys = ORDER[timeView];
+  let max = 1;
+  for (const k of keys) max = Math.max(max, c.get(k)||0);
+  const H = Math.max(60, (el.clientHeight || 232) - 42);
+  el.innerHTML = keys.map(k => {
+    const v = c.get(k)||0;
+    const h = v ? Math.max(timeView==='year'?2:4, Math.round(v/max*H)) : 2;
+    const active = state[timeView] === k;
+    const label = timeView === 'year' ? (k % 20 === 0 ? k : '') : (k % 20 === 0 ? k + 's' : '');
+    return '<button type="button" class="dec-col' + (active?' active':'') + '" data-key="' + k +
+      '" aria-pressed="' + active + '" title="' + k + (timeView==='year'?' 年':'s') + ' · ' + v + ' 部"' +
+      ' style="opacity:' + (v?1:.4) + '">' +
+      '<span class="v">' + (timeView==='decade'&&v ? v : '') + '</span>' +
+      '<span class="col" style="height:' + h + 'px"></span>' +
+      '<span class="x">' + label + '</span></button>';
+  }).join('');
+}
+
+/* ---------- 列表 ---------- */
+function filtered(){
+  const tokens = queryTokens();
+  const arr = MOVIES.filter(m => pass(m, 'q') && statusMatch(m));
+  const cmp = {
+    'rank': (a,b) => (rankOf(a)||1e9)-(rankOf(b)||1e9),
+    'year-desc': (a,b) => (b.year||0)-(a.year||0) || (rankOf(a)||1e9)-(rankOf(b)||1e9),
+    'year-asc': (a,b) => (a.year||0)-(b.year||0) || (rankOf(a)||1e9)-(rankOf(b)||1e9),
+    'rating': (a,b) => (b.rating||0)-(a.rating||0) || (b.votes||0)-(a.votes||0),
+    'title': (a,b) => a.title.localeCompare(b.title, 'zh-Hans-CN'),
+  }[state.sort];
+  if (tokens.length){
+    return arr.map(m => [m, matchScore(m, tokens)]).filter(x => x[1] > 0)
+      .sort((a,b) => b[1]-a[1] || cmp(a[0],b[0])).map(x => x[0]);
+  }
+  return arr.sort(cmp);
+}
+function cardHTML(m, opts){
+  opts = opts || {};
+  const firstDir = m.director ? m.director.split(/\s*\/\s*/)[0] : '';
+  const moreDir = m.director && m.director.includes(' / ') ? ' 等' : '';
+  const meta = [firstDir + moreDir, (m.countries||[])[0]].filter(Boolean).join(' · ');
+  const tags = (m.genres||[]).slice(0,2).map(g => '<span class="tag">' + E(g) + '</span>').join('');
+  const rate = m.rating ? '<span class="rate"><span class="star">★</span>' + m.rating.toFixed(1) + '</span>' : '';
+  const r = opts.globalRank ? (m.rank || 0) : rankOf(m);
+  const isW = marks.has(String(m.sid));
+  const stampHTML = isW ? '<span class="stamp">已看</span>' : '';
+  const tgl = '<button type="button" class="watch-tgl" data-watch="' + E(m.sid) + '" aria-pressed="' + isW +
+    '" title="' + (isW ? '撤销「看过」标记' : '标记《' + E(m.title) + '》看过') + '">' + (isW ? '已看' : '看过') + '</button>';
+  return '<article class="card' + (isW?' watched':'') + '" data-sid="' + E(m.sid) + '" tabindex="0" role="button" aria-label="' + E(m.title) + '">' +
+    '<div class="card-no"><span class="no">' + no4(r) + '</span><span class="ldr"></span><span class="yr">' + (m.year || '——') + '</span></div>' +
+    '<div class="mount">' +
+      '<img loading="lazy" src="' + POSTER + E(m.sid) + '.webp" alt="' + E(m.title) + ' 海报"' +
+        ' onerror="this.closest(\'.mount\').classList.add(\'noimg\');this.remove()">' +
+      '<span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>' +
+      stampHTML + tgl +
+    '</div>' +
+    '<div class="card-body">' +
+      '<h3 class="card-title">' + E(m.title) + '</h3>' +
+      '<div class="card-meta">' + E(meta) + '</div>' +
+      '<div class="card-foot">' + tags + rate + '</div>' +
+    '</div></article>';
+}
+
+/* ---------- 下拉 / 筛选片 ---------- */
+function fillSelects(){
+  const yearC = countsFor('year'), dirC = countsFor('director'), countryC = countsFor('country');
+  $('#sel-year').innerHTML = '<option value="">全部年份</option>' +
+    ORDER.year.map(y => '<option value="' + y + '">' + y + '（' + (yearC.get(y)||0) + '）</option>').join('');
+  $('#sel-director').innerHTML = '<option value="">全部导演</option>' +
+    ORDER.director.map(d => '<option value="' + E(d) + '">' + E(d) + '（' + (dirC.get(d)||0) + '）</option>').join('');
+  $('#sel-country').innerHTML = '<option value="">全部国家 / 地区</option>' +
+    ORDER.country.map(c => '<option value="' + E(c) + '">' + E(c) + '（' + (countryC.get(c)||0) + '）</option>').join('');
+}
+function syncSelects(){
+  $('#sel-year').value = state.year === null ? '' : String(state.year);
+  $('#sel-director').value = state.director === null ? '' : state.director;
+  $('#sel-country').value = state.country === null ? '' : state.country;
+  $('#sel-sort').value = state.sort;
+}
+function renderChips(){
+  const parts = [];
+  for (const k of ['genre','decade','year','country','director']){
+    if (state[k] !== null) parts.push('<button type="button" class="chip" data-dim="' + k + '">' +
+      DIM_LABEL[k] + '：' + E(state[k]) + (k==='decade'?'s':'') + ' <span class="x">×</span></button>');
+  }
+  if (state.q.trim()) parts.push('<button type="button" class="chip" data-dim="q">检索：' + E(state.q.trim()) + ' <span class="x">×</span></button>');
+  $('#chips').innerHTML = parts.join('');
+}
+function toggleDim(dim, value){
+  if (dim === 'q'){ state.q = ''; $('#q').value = ''; }
+  else {
+    if (dim === 'year') state.decade = null;
+    if (dim === 'decade') state.year = null;
+    state[dim] = (state[dim] === value) ? null : value;
+  }
+  update();
+}
+function resetAll(){
+  for (const k of ['genre','decade','year','country','director']) state[k] = null;
+  state.q = ''; $('#q').value = ''; state.sort = 'rank'; $('#sel-sort').value = 'rank';
+  update();
+}
+function setStatus(s){
+  state.status = s;
+  [...document.querySelectorAll('#status-seg button')].forEach(x => x.classList.toggle('on', x.dataset.status === s));
+  update();
+}
+
+/* ---------- 档案详情 ---------- */
+let currentModalSid = null;
+function openModal(m){
+  currentModalSid = String(m.sid);
+  const isW = marks.has(currentModalSid);
+  const rank = rankOf(m);
+  const g = (m.genres||[]).map(E).join(' · ');
+  const body =
+    '<div class="rec-no"><span>Cinefold Archive · 馆藏记录 <b>' + no4(rank) + '</b></span><span>' + E(activeCat.title) + '</span></div>' +
+    '<div class="detail-grid">' +
+      '<div class="detail-mount">' +
+        '<img src="' + POSTER + E(m.sid) + '.webp" alt="' + E(m.title) + ' 海报" onerror="this.style.opacity=\'0\'">' +
+        (isW ? '<span class="stamp">已看</span>' : '') +
+      '</div>' +
+      '<div class="detail-info">' +
+        '<div class="detail-kicker">' + E(activeCat.title) + (rank ? ' · 卷内第 ' + rank + ' 位' : '') + '</div>' +
+        '<h2 class="detail-title">' + E(m.title) + '</h2>' +
+        '<div class="detail-sub">' + [m.year, (m.countries||[]).join(' / ')].filter(Boolean).join(' · ') +
+          (m.votes ? ' · ' + m.votes.toLocaleString('en-US') + ' 人评价' : '') + '</div>' +
+        (m.rating ? '<div class="detail-rate"><b>★ ' + m.rating.toFixed(1) + '</b><span>豆瓣评分</span></div>' : '') +
+        '<div class="fields">' +
+          '<div class="field-row"><span class="k">导演</span><span class="ldr"></span><span class="v">' + (E(m.director) || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">主演</span><span class="ldr"></span><span class="v">' + (E(m.cast) || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">类型</span><span class="ldr"></span><span class="v">' + (g || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">国家</span><span class="ldr"></span><span class="v">' + (E((m.countries||[]).join(' / ')) || '—') + '</span></div>' +
+        '</div>' +
+        '<div class="detail-actions">' +
+          '<button type="button" class="stamp-btn' + (isW?' on':'') + '" data-watch="' + E(m.sid) + '">' +
+            (isW ? '已看 · 点击撤销' : (me ? '标记看过' : '登录后标记')) + '</button>' +
+          '<a class="btn btn-line" href="' + E(m.url) + '" target="_blank" rel="noopener">豆瓣档案 ↗</a>' +
+        '</div>' +
+        '<p class="detail-note">观看记录保存在你的阅览证下，跨设备同步。</p>' +
+      '</div>' +
+    '</div>';
+  $('#modal-body').innerHTML = body;
+  modalEl.classList.add('open');
+  modalEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modalEl.classList.remove('open');
+  modalEl.setAttribute('aria-hidden', 'true');
+  if (!authEl.classList.contains('open') && !importEl.classList.contains('open')) document.body.style.overflow = '';
+}
+
+/* ---------- 总渲染 ---------- */
+function update(){
+  const list = filtered();
+  const watchedInCat = MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0);
+  $('#n-unwatched').textContent = MOVIES.length - watchedInCat;
+  $('#n-watched').textContent = watchedInCat;
+  $('#count').innerHTML = '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> / 全卷 ' + MOVIES.length.toLocaleString('en-US') + ' 部';
+  $('#grid').innerHTML = list.map(m => cardHTML(m)).join('');
+  const emptyEl = $('#empty');
+  const emptyText = $('#empty-text');
+  emptyEl.hidden = list.length !== 0;
+  if (state.status === 'watched' && !me) emptyText.textContent = '登录后可以记录属于你自己的观看进度。';
+  else if (state.status === 'watched' && watchedInCat === 0) emptyText.textContent = '还没有标记看过的影片。在卡片右下角点「看过」，或用账号旁的「调档」从豆瓣一键导入。';
+  else if (list.length === 0 && state.q.trim() && state.status !== 'all'){
+    const tokens = queryTokens();
+    const alt = MOVIES.filter(m => pass(m, 'q') && matchScore(m, tokens) > 0).length;
+    emptyText.textContent = alt
+      ? '没有符合条件的影片；不限「已看 / 未看」时有 ' + alt + ' 部匹配，切换到「全部」查看。'
+      : '当前检索条件下没有影片。试试放宽筛选，或重置检索。';
+  } else emptyText.textContent = '当前检索条件下没有影片。试试放宽筛选，或重置检索。';
+  renderBars('genre', null, 2);
+  renderBars('director', 15, 2);
+  renderBars('country', 10, 1);
+  renderTimeChart();
+  renderChips();
+  fillSelects();
+  syncSelects();
+  renderAccount();
+}
+
+/* ---------- 账户 / 标记时间 ---------- */
+const AUTH_ITER = 310000;
+const enc = s => new TextEncoder().encode(s);
+async function api(path, body){
+  const opts = body === undefined ? {} : {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  };
+  const res = await fetch(path, opts);
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  return { status: res.status, data: data || {} };
+}
+async function deriveVerifier(username, password){
+  const salt = 'tspdt-v1:' + username.trim().toLowerCase();
+  const key = await crypto.subtle.importKey('raw', enc(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc(salt), iterations: AUTH_ITER, hash: 'SHA-256' }, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+function marksKey(name){ return 'tspdt-marks:' + name; }
+function cacheMarks(){
+  if (!me) return;
+  try {
+    localStorage.setItem(marksKey(me.username), JSON.stringify({
+      sids: [...marks],
+      times: Object.fromEntries(markTimes),
+    }));
+  } catch (e) {}
+}
+function loadMarks(name){
+  try {
+    const raw = JSON.parse(localStorage.getItem(marksKey(name)) || 'null');
+    if (Array.isArray(raw)) return { sids: raw.map(String), times: new Map() };
+    if (raw && Array.isArray(raw.sids)){
+      const times = new Map();
+      for (const [k, v] of Object.entries(raw.times || {})) if (Number(v)) times.set(String(k), Number(v));
+      return { sids: raw.sids.map(String), times };
+    }
+  } catch (e) {}
+  return { sids: [], times: new Map() };
+}
+function applyServerMarks(data){
+  me = { username: data.user.username };
+  marks = new Set((data.marks || []).map(String));
+  markTimes = new Map();
+  for (const pair of (data.markTimes || [])){
+    if (Array.isArray(pair) && pair[0] != null && Number(pair[1])) markTimes.set(String(pair[0]), Number(pair[1]));
+  }
+  cacheMarks();
+}
+function renderAccount(){
+  const el = $('#account');
+  if (me){
+    const watchedAll = ALL_MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid))?1:0), 0);
+    const pct = ALL_MOVIES.length ? Math.round(watchedAll/ALL_MOVIES.length*100) : 0;
+    el.innerHTML = '<div class="acct-card">' +
+      '<div class="acct-meta"><span class="acct-name" data-profile title="打开个人空间">' + E(me.username) + '</span>' +
+        '<span class="acct-prog">阅览证 · 已看 <b>' + watchedAll + '</b> / ' + ALL_MOVIES.length + '（' + pct + '%）</span>' +
+        '<span class="acct-rule"><i style="width:' + Math.max(2,pct) + '%"></i></span></div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-line" id="btn-import" style="padding:7px 11px">调档</button>' +
+      '<button type="button" class="btn btn-text" id="btn-logout">退出</button>';
+    $('#btn-logout').addEventListener('click', logout);
+    $('#btn-import').addEventListener('click', openImport);
+  } else {
+    el.innerHTML = '<button type="button" class="btn btn-seal" id="btn-auth">登录 / 注册</button>';
+    $('#btn-auth').addEventListener('click', () => openAuth('login'));
+  }
+}
+function offline(){
+  if (!navigator.onLine){ toast('离线状态，连网后再标记'); return true; }
+  return false;
+}
+
+/* ---------- 纸笺 ---------- */
+let toastTimer = null, toastUndo = null;
+function toast(text, onUndo){
+  toastUndo = onUndo || null;
+  $('#toast-text').textContent = text;
+  $('#toast-undo').style.display = onUndo ? '' : 'none';
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
+}
+function hideToast(){ toastEl.classList.remove('show'); clearTimeout(toastTimer); toastUndo = null; }
+$('#toast-undo').addEventListener('click', () => {
+  const fn = toastUndo; hideToast(); if (fn) fn();
+});
+
+/* ---------- 标记看过 ---------- */
+async function toggleWatched(sid){
+  sid = String(sid);
+  const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+  if (!m) return;
+  if (!me){ pendingSid = sid; openAuth('login'); return; }
+  if (offline()) return;
+  const was = marks.has(sid);
+  if (was){ marks.delete(sid); markTimes.delete(sid); }
+  else { marks.add(sid); markTimes.set(sid, Date.now()); }
+  cacheMarks();
+  update();
+  if (profileOn) renderProfile();
+  if (!was){
+    const st = document.querySelector('.card[data-sid="' + sid + '"] .stamp');
+    if (st) st.classList.add('fresh');
+  }
+  if (modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
+  const short = m.title.split(/\s+[A-Za-z]/)[0] || m.title;
+  toast(was ? '已取消《' + short + '》的「看过」标记' : '《' + short + '》已标记看过', () => toggleWatched(sid));
+  const { status } = await api('/api/marks', { sid, watched: !was });
+  if (status === 200) return;
+  if (status === 401){ sessionExpired(); return; }
+  if (!was){ marks.delete(sid); markTimes.delete(sid); }
+  else marks.add(sid);
+  cacheMarks();
+  update();
+  if (profileOn) renderProfile();
+  toast('保存失败，请稍后重试');
+}
+
+/* ---------- 阅览证 ---------- */
+let authMode = 'login';
+function setAuthMode(mode){
+  authMode = mode;
+  $('#auth-title').textContent = mode === 'register' ? '新办阅览证' : '阅览证';
+  $('#auth-submit').textContent = mode === 'register' ? '办证并登录' : '登录';
+  $('#auth-form').classList.toggle('register', mode === 'register');
+  const pw = $('#auth-form [name=password]');
+  pw.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+  [...document.querySelectorAll('#auth-tabs button')].forEach(b => b.classList.toggle('on', b.dataset.authTab === mode));
+  $('#auth-err').textContent = '';
+}
+function openAuth(mode){
+  setAuthMode(mode || 'login');
+  authEl.classList.add('open');
+  authEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { const el = $('#auth-form [name=username]'); if (el) el.focus(); }, 60);
+}
+function closeAuth(){
+  authEl.classList.remove('open');
+  authEl.setAttribute('aria-hidden', 'true');
+  if (!modalEl.classList.contains('open') && !importEl.classList.contains('open')) document.body.style.overflow = '';
+}
+async function submitAuth(e){
+  e.preventDefault();
+  const form = e.target;
+  const username = form.username.value.trim();
+  const password = form.password.value;
+  const err = $('#auth-err');
+  if (authMode === 'register' && password !== form.confirm.value){ err.textContent = '两次输入的密码不一致'; return; }
+  if (password.length < 8){ err.textContent = '密码至少 8 位'; return; }
+  err.textContent = '';
+  const btn = $('#auth-submit');
+  btn.disabled = true;
+  btn.textContent = '正在核对…';
+  try {
+    const verifier = await deriveVerifier(username, password);
+    const { status, data } = await api(authMode === 'login' ? '/api/login' : '/api/register',
+      { username, verifier, iterations: AUTH_ITER });
+    if (status === 200 && data.user){
+      applyServerMarks(data);
+      localStorage.setItem('tspdt-last-user', me.username);
+      closeAuth();
+      renderAccount();
+      update();
+      toast(authMode === 'login' ? '已登录：' + me.username : '阅览证已办妥：' + me.username);
+      if (pendingSid){ const sid = pendingSid; pendingSid = null; setTimeout(() => toggleWatched(sid), 150); }
+    } else {
+      err.textContent = (data && data.error) || '操作失败，请重试';
+    }
+  } catch (e) {
+    err.textContent = '网络错误，请检查连接后重试';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === 'register' ? '办证并登录' : '登录';
+  }
+}
+function sessionExpired(){
+  me = null; marks = new Set(); markTimes = new Map();
+  localStorage.removeItem('tspdt-last-user');
+  renderAccount();
+  update();
+  closeImport();
+  if (profileOn) closeProfile();
+  openAuth('login');
+  toast('登录已过期，请重新登录');
+}
+async function logout(){
+  try { await api('/api/logout', {}); } catch (e) {}
+  me = null; marks = new Set(); markTimes = new Map();
+  localStorage.removeItem('tspdt-last-user');
+  if (profileOn) closeProfile();
+  renderAccount();
+  update();
+  toast('已退出登录');
+}
+async function initAuth(){
+  const last = localStorage.getItem('tspdt-last-user');
+  if (last){
+    me = { username: last };
+    const cached = loadMarks(last);
+    marks = new Set(cached.sids);
+    markTimes = cached.times;
+    renderAccount();
+    update();
+  }
+  try {
+    const { status, data } = await api('/api/me');
+    if (status === 200 && data.user){
+      applyServerMarks(data);
+      localStorage.setItem('tspdt-last-user', me.username);
+    } else {
+      me = null; marks = new Set(); markTimes = new Map();
+      localStorage.removeItem('tspdt-last-user');
+    }
+  } catch (e) {
+    if (!last){ me = null; marks = new Set(); markTimes = new Map(); }
+  }
+  renderAccount();
+  update();
+  if (profileOn) renderProfile();
+}
+
+/* ---------- 调档（豆瓣导入） ---------- */
+let importAbort = false;
+let importMatched = new Set();
+let importTimes = new Map();
+let importScanned = 0;
+let importTotal = null;
+let importNewSids = [];
+function parseUidInput(value){
+  const s = String(value || '').trim();
+  if (!s) return '';
+  const m = s.match(/people\/([A-Za-z0-9._-]{1,40})/) || s.match(/^([A-Za-z0-9._-]{1,40})$/);
+  return m ? m[1] : '';
+}
+function showImportStep(step){
+  $('#import-step-uid').hidden = step !== 'uid';
+  $('#import-step-progress').hidden = step !== 'progress';
+  $('#import-step-result').hidden = step !== 'result';
+}
+function renderImportProgress(){
+  const pct = importTotal ? Math.min(99, Math.round(importScanned * 100 / importTotal)) : (importScanned ? 40 : 0);
+  $('#import-bar').style.width = pct + '%';
+  $('#import-status').textContent = '已查阅 ' + importScanned + (importTotal ? ' / ' + importTotal : '') +
+    ' 部，馆藏匹配 ' + importMatched.size + ' 部';
+}
+function openImport(){
+  importAbort = true;
+  importEl.classList.add('open');
+  importEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('#import-uid').value = localStorage.getItem('tspdt-douban-uid') || '';
+  $('#import-err').textContent = '';
+  showImportStep('uid');
+  setTimeout(() => { const el = $('#import-uid'); if (el) el.focus(); }, 60);
+}
+function closeImport(){
+  importAbort = true;
+  importEl.classList.remove('open');
+  importEl.setAttribute('aria-hidden', 'true');
+  if (!modalEl.classList.contains('open') && !authEl.classList.contains('open')) document.body.style.overflow = '';
+}
+async function scanDouban(){
+  const uid = parseUidInput($('#import-uid').value);
+  if (!uid){ $('#import-err').textContent = '请输入豆瓣 ID 或主页链接'; return; }
+  importAbort = false;
+  importMatched = new Set();
+  importTimes = new Map();
+  importScanned = 0;
+  importTotal = null;
+  $('#import-err').textContent = '';
+  showImportStep('progress');
+  renderImportProgress();
+  const CONC = 4;
+  let start = 0;
+  try {
+    while (!importAbort){
+      const starts = [];
+      for (let i = 0; i < CONC; i++) starts.push(start + i * 15);
+      const results = await Promise.all(starts.map(s =>
+        api('/api/import/douban?uid=' + encodeURIComponent(uid) + '&start=' + s)));
+      let done = false;
+      for (const r of results){
+        if (importAbort) return;
+        if (r.status === 401){ sessionExpired(); return; }
+        if (r.status !== 200) throw new Error((r.data && r.data.error) || '读取失败，请稍后重试');
+        for (const it of (r.data.items || [])){
+          const sid = String(it.sid);
+          importMatched.add(sid);
+          if (it.at != null) importTimes.set(sid, Number(it.at));
+        }
+        for (const s of (r.data.matched || [])) importMatched.add(String(s));
+        importScanned += Number(r.data.scanned || 0);
+        if (r.data.total && !importTotal) importTotal = Number(r.data.total);
+        if (r.data.done) done = true;
+      }
+      start += CONC * 15;
+      renderImportProgress();
+      if (done || start > 4500) break;
+    }
+    if (importAbort) return;
+    localStorage.setItem('tspdt-douban-uid', uid);
+    renderImportResult();
+  } catch (e){
+    if (importAbort) return;
+    showImportStep('uid');
+    $('#import-err').textContent = (e && e.message) || '读取失败，请稍后重试';
+  }
+}
+function checkedHiddenSids(){
+  return [...document.querySelectorAll('#import-hidden-list input:checked:not(:disabled)')].map(i => i.value);
+}
+function refreshImportConfirm(){
+  const total = importNewSids.length + checkedHiddenSids().length;
+  const btn = $('#import-confirm');
+  btn.disabled = total === 0;
+  btn.textContent = total ? '标记 ' + total + ' 部' : '无需标记';
+}
+function renderImportResult(){
+  importNewSids = [...importMatched].filter(s => !marks.has(s));
+  const newSet = new Set(importNewSids);
+  const fresh = ALL_MOVIES.filter(m => newSet.has(String(m.sid))).sort((a,b) => (rankOf(a)||1e9)-(rankOf(b)||1e9));
+  const hidden = ALL_MOVIES.filter(m => HIDDEN.has(String(m.sid))).sort((a,b) => (rankOf(a)||1e9)-(rankOf(b)||1e9));
+  const pendingHidden = hidden.filter(m => !marks.has(String(m.sid)) && !importMatched.has(String(m.sid))).length;
+  const dated = importNewSids.filter(s => importTimes.get(s)).length;
+  $('#import-result-text').textContent = '豆瓣看过 ' + importScanned + ' 部，馆藏匹配 ' + importMatched.size + ' 部' +
+    (importNewSids.length ? '，其中 ' + importNewSids.length + ' 部尚未标记' + (dated ? '（' + dated + ' 部带豆瓣「看过」日期）' : '') + '。' : '，全部已经标记过。') +
+    (pendingHidden ? '另有 ' + pendingHidden + ' 部被豆瓣匿名隐藏，待你手动确认（日期记为导入当天）。' : '');
+  const shown = fresh.slice(0, 12);
+  $('#import-list').innerHTML = shown.map(m => {
+    const at = importTimes.get(String(m.sid));
+    return '<li><span class="rank">' + no4(rankOf(m)) + '</span><span>' + E(m.title) + '</span>' +
+      '<span class="imp-date">' + (at ? fmtYmd(at) : '—') + '</span></li>';
+  }).join('') +
+    (fresh.length > shown.length ? '<li class="more">等 ' + fresh.length + ' 部</li>' : '');
+  $('#import-list').hidden = fresh.length === 0;
+  const hiddenBox = $('#import-hidden');
+  if (hidden.length){
+    hiddenBox.hidden = false;
+    $('#import-hidden-h').textContent = '豆瓣对未登录访问隐藏了以下 ' + hidden.length +
+      ' 部影片（多为限制级或仅自己可见），无法自动判断。请勾选你实际看过的：';
+    $('#import-hidden-list').innerHTML = hidden.map(m => {
+      const done = marks.has(String(m.sid)) || importMatched.has(String(m.sid));
+      return '<label class="imp-hidden-item' + (done?' done':'') + '">' +
+        '<input type="checkbox" value="' + E(m.sid) + '"' + (done?' checked disabled':'') + '>' +
+        '<span class="rank">' + no4(rankOf(m)) + '</span><span>' + E(m.title) + '</span></label>';
+    }).join('');
+  } else {
+    hiddenBox.hidden = true;
+    $('#import-hidden-list').innerHTML = '';
+  }
+  $('#import-result-err').textContent = '';
+  refreshImportConfirm();
+  showImportStep('result');
+}
+async function confirmImport(){
+  const newSids = importNewSids.slice();
+  const items = newSids.map(sid => ({ sid, at: importTimes.get(sid) || null }))
+    .concat(checkedHiddenSids().map(sid => ({ sid, at: null })));
+  if (!items.length) return;
+  const btn = $('#import-confirm');
+  btn.disabled = true;
+  btn.textContent = '正在导入…';
+  try {
+    const { status, data } = await api('/api/marks/import', { items, sids: items.map(x => x.sid) });
+    if (status === 200){
+      for (const it of items){
+        marks.add(String(it.sid));
+        markTimes.set(String(it.sid), it.at || Date.now());
+      }
+      cacheMarks();
+      update();
+      if (profileOn) renderProfile();
+      closeImport();
+      toast('已导入并标记 ' + items.length + ' 部');
+      return;
+    }
+    if (status === 401){ sessionExpired(); return; }
+    $('#import-result-err').textContent = (data && data.error) || '导入失败，请稍后重试';
+  } catch (e){
+    $('#import-result-err').textContent = '网络错误，请稍后重试';
+  }
+  btn.disabled = false;
+  refreshImportConfirm();
+}
+
+/* ---------- 个人空间 ---------- */
+let profileOn = false;
+const MILESTONES = [['第一部',1],['破百',100],['五百',500],['千卷',1000]];
+function watchedMovies(){
+  return ALL_MOVIES.filter(m => marks.has(String(m.sid)))
+    .map(m => ({ m, at: Number(markTimes.get(String(m.sid))) || 0 }))
+    .sort((a,b) => b.at - a.at || (a.m.rank||1e9) - (b.m.rank||1e9));
+}
+function renderProfDecade(entries){
+  const el = $('#prof-decade');
+  const c = new Map();
+  for (const {m} of entries){ const d = decadeOf(m.year); if (d) c.set(d, (c.get(d)||0)+1); }
+  const keys = [...c.keys()].sort((a,b) => a-b);
+  if (!keys.length){ el.innerHTML = '<div class="prof-empty">还没有足够的观影记录。</div>'; return; }
+  const max = Math.max(...c.values());
+  const H = Math.max(50, (el.clientHeight || 232) - 42);
+  el.innerHTML = keys.map(k => {
+    const v = c.get(k) || 0;
+    const h = Math.max(2, Math.round(v/max*H));
+    const label = k % 20 === 0 ? k + 's' : '';
+    return '<div class="dec-col" title="' + k + 's · ' + v + ' 部">' +
+      '<span class="v">' + v + '</span>' +
+      '<span class="col" style="height:' + h + 'px;background:var(--seal);opacity:.8"></span>' +
+      '<span class="x">' + label + '</span></div>';
+  }).join('');
+}
+function renderProfBars(sel, key, entries, topN, twoCols){
+  const el = $(sel);
+  const c = new Map();
+  for (const {m} of entries) for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v)||0)+1);
+  const keys = [...c.entries()].sort((a,b) => b[1]-a[1] || String(a[0]).localeCompare(String(b[0]),'zh-Hans-CN')).slice(0, topN);
+  if (!keys.length){ el.innerHTML = '<div class="prof-empty">还没有足够的观影记录。</div>'; return; }
+  const max = keys[0][1];
+  const rows = keys.map(([k,v]) =>
+    '<div class="bar-row plain"><span class="lbl">' + E(k) + '</span>' +
+    '<span class="track"><span class="fill" style="width:' + Math.max(2, v/max*100) + '%"></span></span>' +
+    '<span class="num">' + v + '</span></div>');
+  if (twoCols){
+    const half = Math.ceil(rows.length/2);
+    el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
+  } else el.innerHTML = rows.join('');
+}
+function renderProfile(){
+  if (!me) return;
+  const entries = watchedMovies();
+  const total = ALL_MOVIES.length, w = entries.length;
+  const pct = total ? w/total*100 : 0;
+  $('#profSeal').textContent = me.username.slice(0,1);
+  $('#profName').textContent = me.username;
+  $('#profCert').textContent = '阅览证 NO.CF-' + (1000 + sidHash(me.username) % 9000) + ' · 观看记录跨设备同步';
+  $('#profMilestones').innerHTML = MILESTONES.map(([name, need]) => {
+    const on = w >= need;
+    return '<div class="mile ' + (on ? 'on' : 'off') + '"><span class="mile-stamp">' + name + '</span>' +
+      '<span class="mile-cap">' + (on ? need + ' 部' : '还差 ' + Math.max(0, need - w)) + '</span></div>';
+  }).join('');
+  $('#profWatched').textContent = w.toLocaleString('en-US');
+  $('#profAll').textContent = total.toLocaleString('en-US');
+  $('#profBar').style.width = Math.max(1.5, pct) + '%';
+  $('#profCap').textContent = '已看 ' + pct.toFixed(1) + '% · 未看 ' + (total - w).toLocaleString('en-US') + ' 部';
+  $('#profCats').innerHTML = CATALOGS.map((c,i) => {
+    const sids = (c.sids || []).map(String);
+    const done = sids.reduce((a,s) => a + (marks.has(s) ? 1 : 0), 0);
+    const pr = sids.length ? Math.max(1.5, done/sids.length*100) : 0;
+    return '<button type="button" class="pcat" data-prof-cat="' + E(c.slug) + '">' +
+      '<span class="k">卷' + (ROMAN[i] || '') + '</span>' +
+      '<span class="n">' + E(c.title) + '</span>' +
+      '<span class="t"><i style="width:' + pr.toFixed(2) + '%"></i></span>' +
+      '<span class="c">' + done + ' / ' + sids.length + '</span></button>';
+  }).join('');
+  renderProfDecade(entries);
+  renderProfBars('#prof-country', 'country', entries, 8);
+  renderProfBars('#prof-director', 'director', entries, 12, true);
+  /* 观影日志：真实 watched_at 倒序，按月分组 */
+  const LOG_N = 30;
+  const shown = entries.slice(0, LOG_N);
+  $('#profRecentNote').textContent = entries.length
+    ? (entries.length > shown.length ? '最近 ' + shown.length + ' 条 · 共 ' + w + ' 条记录' : '共 ' + w + ' 条记录')
+    : '共 0 条记录';
+  if (!shown.length){
+    $('#profLog').innerHTML = '<div class="prof-empty">还没有观影记录。去馆藏里，把看过的影片标记下来，这里会按时间排列。</div>';
+  } else {
+    const groups = [];
+    for (const it of shown){
+      const key = it.at ? fmtMonth(it.at) : '时间未记录';
+      let g = groups.find(x => x.key === key);
+      if (!g){ g = {key, items: []}; groups.push(g); }
+      g.items.push(it);
+    }
+    $('#profLog').innerHTML = groups.map(g =>
+      '<div class="tgroup">' +
+        '<div class="tg-head"><span class="tg-m">' + g.key + '</span><span class="tg-c">' + g.items.length + ' 条</span></div>' +
+        g.items.map(it => {
+          const m = it.m;
+          const dir = m.director ? m.director.split(/\s*\/\s*/)[0] : '';
+          const meta = [dir, (m.countries||[])[0]].filter(Boolean).join(' · ');
+          const day = it.at ? String(new Date(it.at).getDate()).padStart(2,'0') + ' 日' : '—';
+          return '<button type="button" class="tentry" data-prof-sid="' + E(m.sid) + '">' +
+            '<span class="te-rail"><i class="te-dot"></i></span>' +
+            '<span class="te-date">' + day + '</span>' +
+            '<span class="te-main"><span class="te-title">' + E(m.title) + '</span>' +
+              '<span class="te-meta">' + E(meta) + '</span></span>' +
+            '<span class="te-side">' + ((m.rank || 0) ? no4(m.rank) : (m.year || '')) + '</span></button>';
+        }).join('') +
+      '</div>').join('');
+  }
+  /* 阅览注记 */
+  const items = [];
+  const decCount = new Map();
+  for (const {m} of entries){ const d = decadeOf(m.year); if (d) decCount.set(d, (decCount.get(d)||0)+1); }
+  const topDec = [...decCount.entries()].sort((a,b) => b[1]-a[1])[0];
+  if (topDec) items.push(['一','年代驻地','观影集中在 <b>' + topDec[0] + 's</b>：' + topDec[1] + ' 部，占已看 ' + Math.round(topDec[1]/Math.max(1,w)*100) + '%。']);
+  const byDir = new Map();
+  for (const {m} of entries) for (const d of dimValues(m, 'director')) byDir.set(d, (byDir.get(d)||0)+1);
+  const topDir = [...byDir.entries()].sort((a,b) => b[1]-a[1])[0];
+  if (topDir) items.push(['二','作者偏好','<b>' + E(topDir[0]) + '</b> 以 ' + topDir[1] + ' 部居首。']);
+  const byCountry = new Map();
+  for (const {m} of entries) for (const c of (m.countries || [])) byCountry.set(c, (byCountry.get(c)||0)+1);
+  const topC = [...byCountry.entries()].sort((a,b) => b[1]-a[1]).slice(0,3);
+  if (topC.length) items.push(['三','国别足迹', topC.map(([k,v]) => E(k) + ' ' + v).join(' · ') + '，共 ' + byCountry.size + ' 个国家/地区。']);
+  if (!items.length) items.push(['一','档案空白','开始标记看过的影片，这里会写下你的观影侧写。']);
+  $('#profNotes').innerHTML = items.map(([n,t,b]) =>
+    '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
+    '<div class="note-b">' + b + '</div></div>').join('');
+  /* 已看片目 */
+  const cards = shown.slice(0, 12);
+  $('#profGrid').innerHTML = cards.length
+    ? cards.map(({m}) => cardHTML(m, {globalRank: true})).join('')
+    : '<div class="prof-empty">片目还是空的。去馆藏里标记看过的影片。</div>';
+}
+function openProfile(){
+  if (!me){ openAuth('login'); return; }
+  profileOn = true;
+  document.body.classList.add('profile-on');
+  $('#homeView').hidden = true;
+  $('#profileView').hidden = false;
+  renderProfile();
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+function closeProfile(){
+  profileOn = false;
+  document.body.classList.remove('profile-on');
+  $('#homeView').hidden = false;
+  $('#profileView').hidden = true;
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+/* ---------- 馆藏构成收起 ---------- */
+function syncCollapse(){
+  const narrow = app.clientWidth < 760;
+  explorer.classList.toggle('collapsed', narrow);
+  $('#explorerToggle').textContent = narrow ? '展开' : '收起';
+  $('#explorerToggle').setAttribute('aria-expanded', String(!narrow));
+}
+$('#explorerToggle').addEventListener('click', () => {
+  const collapsed = explorer.classList.toggle('collapsed');
+  $('#explorerToggle').textContent = collapsed ? '展开' : '收起';
+  $('#explorerToggle').setAttribute('aria-expanded', String(!collapsed));
+  if (!collapsed) renderTimeChart();
+});
+
+/* ---------- 事件 ---------- */
+$('#volTabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  setCatalog(b.dataset.cat, true);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+$('#time-seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (!b) return;
+  timeView = b.dataset.view;
+  [...document.querySelectorAll('#time-seg button')].forEach(x => x.classList.toggle('on', x === b));
+  update();
+});
+$('#explorerBody').addEventListener('click', e => {
+  const btn = e.target.closest('[data-key]');
+  if (!btn) return;
+  const box = btn.closest('[data-dim]');
+  if (!box) return;
+  const dim = box.dataset.dim;
+  const key = btn.dataset.key;
+  toggleDim(dim, (dim === 'decade' || dim === 'year') ? Number(key) : key);
+});
+$('#chips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  const dim = chip.dataset.dim;
+  if (dim === 'q'){ state.q = ''; $('#q').value = ''; }
+  else state[dim] = null;
+  update();
+});
+$('#grid').addEventListener('click', e => {
+  const wb = e.target.closest('[data-watch]');
+  if (wb){ e.preventDefault(); e.stopPropagation(); toggleWatched(wb.dataset.watch); return; }
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m);
+});
+$('#grid').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.card');
+  if (!card) return;
+  e.preventDefault();
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m);
+});
+modalEl.addEventListener('click', e => {
+  const wb = e.target.closest('[data-watch]');
+  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
+  if (e.target.closest('[data-close]')) closeModal();
+});
+$('#status-seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-status]');
+  if (b) setStatus(b.dataset.status);
+});
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value;
+  clearTimeout(window.__qT);
+  window.__qT = setTimeout(update, 120);
+});
+$('#sel-year').addEventListener('change', e => { state.year = e.target.value ? Number(e.target.value) : null; update(); });
+$('#sel-director').addEventListener('change', e => { state.director = e.target.value || null; update(); });
+$('#sel-country').addEventListener('change', e => { state.country = e.target.value || null; update(); });
+$('#sel-sort').addEventListener('change', e => { state.sort = e.target.value; update(); });
+$('#reset').addEventListener('click', resetAll);
+$('#empty-reset').addEventListener('click', resetAll);
+
+$('#auth-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-auth-tab]');
+  if (b) setAuthMode(b.dataset.authTab);
+});
+authEl.addEventListener('click', e => { if (e.target.closest('[data-auth-close]')) closeAuth(); });
+$('#auth-form').addEventListener('submit', submitAuth);
+
+$('#import-scan').addEventListener('click', scanDouban);
+$('#import-hidden-list').addEventListener('change', refreshImportConfirm);
+$('#import-cancel').addEventListener('click', closeImport);
+$('#import-confirm').addEventListener('click', confirmImport);
+importEl.addEventListener('click', e => { if (e.target.closest('[data-import-close]')) closeImport(); });
+$('#import-uid').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); scanDouban(); } });
+
+$('#account').addEventListener('click', e => { if (e.target.closest('[data-profile]')) openProfile(); });
+
+$('#profBack').addEventListener('click', closeProfile);
+$('#profAllBtn').addEventListener('click', () => {
+  closeProfile();
+  setStatus('watched');
+  setTimeout(() => document.querySelector('.toolbar').scrollIntoView({block: 'start'}), 60);
+});
+$('#profCats').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-cat]');
+  if (!b) return;
+  setCatalog(b.dataset.profCat, true);
+  closeProfile();
+  setStatus('watched');
+  setTimeout(() => document.querySelector('.toolbar').scrollIntoView({block: 'start'}), 60);
+});
+$('#profLog').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-sid]');
+  if (!b) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
+  if (m) openModal(m);
+});
+$('#profGrid').addEventListener('click', e => {
+  const wb = e.target.closest('[data-watch]');
+  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ closeAuth(); closeModal(); closeImport(); }
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
+    e.preventDefault(); $('#q').focus();
+  }
+});
+
+let rzT = null;
+window.addEventListener('resize', () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    syncCollapse();
+    renderTimeChart();
+    if (profileOn) renderProfile();
+  }, 150);
+});
+
+/* ---------- 启动 ---------- */
+(function boot(){
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('catalog');
+  setCatalog(slug || CATALOGS[0].slug, false);
+  syncCollapse();
+  renderAccount();
+  initAuth();
+})();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (location.protocol === 'https:' || local) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  });
+}
+</script>
+</body>
+</html>

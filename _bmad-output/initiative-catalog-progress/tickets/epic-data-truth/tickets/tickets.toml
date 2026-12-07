@@ -1,0 +1,37 @@
+# Story breakdown for epic-data-truth; table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Import and records stay within catalogs"
+description = "把豆瓣导入的匹配范围从 movies 全表改为片单并集；清理片单外的 147 部电影与 11 条不可见记录，之后新增记录只落在片单内。"
+verify = "线上查询 marks 片单外 = 0；导入匹配集合等于片单并集；六片单计数与页面一致；清理脚本可重复执行且幂等。"
+covers = ["R1"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Stats and counts from one source"
+description = "片单计数与卷面统计只保留运行时单源；去掉硬编码 Top 名词、英文片名截断与构建期/运行时两套统计。"
+verify = "六片单计数三处一致；Top 名词随数据变化；英文片名完整；连续两次构建字节一致；390px 无溢出。"
+covers = ["R2"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Docs match shipped code"
+description = "更新 PRD 与 AGENTS 的事实段落：6 片单 / 1353 部、SW v18、Cinefold 品牌与域名、FR 状态与修订记录；不新增功能叙事。"
+verify = "PRD 头部写 6 片单 / 1353 部；FR-LIB-08 / FR-CAT-02 标已实现；§11.2 写 v18；旧域名只作为跳转来源出现；构建产物不变。"
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+refine = true

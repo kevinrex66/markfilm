@@ -1,17 +1,30 @@
 {
-  "name": "TSPDT 待看片库",
-  "short_name": "待看片库",
-  "description": "TSPDT 1000 中尚未观看的电影，可筛选、搜索并标记已看。",
+  "name": "Cinefold · 影卷",
+  "short_name": "影卷",
+  "description": "Cinefold 影卷：正典片单与观影进度，可筛选、搜索并标记看过，带观影日志。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0c10",
-  "theme_color": "#0b0c10",
+  "background_color": "#f5f5f1",
+  "theme_color": "#f5f5f1",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

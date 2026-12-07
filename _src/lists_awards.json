@@ -1,0 +1,1970 @@
+{
+ "cannes": [
+  {
+   "edition": 3,
+   "year": 1949,
+   "sid": "1295451",
+   "title": "第三人 The Third Man",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 4,
+   "year": 1951,
+   "sid": "1303578",
+   "title": "米兰的奇迹 Miracolo a Milano",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 4,
+   "year": 1951,
+   "sid": "1471839",
+   "title": "朱丽小姐 Fröken Julie",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 5,
+   "year": 1952,
+   "sid": "1296289",
+   "title": "奥赛罗 Othello",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 5,
+   "year": 1952,
+   "sid": "1303000",
+   "title": "两分钱的希望 Due soldi di speranza",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 6,
+   "year": 1953,
+   "sid": "1299932",
+   "title": "恐惧的代价 Le Salaire de la peur",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 7,
+   "year": 1954,
+   "sid": "1295914",
+   "title": "地狱门 地獄門",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 8,
+   "year": 1955,
+   "sid": "1293584",
+   "title": "君子好逑 Marty",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 9,
+   "year": 1956,
+   "sid": "1302671",
+   "title": "沉默的世界 Le monde du silence",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 10,
+   "year": 1957,
+   "sid": "1292747",
+   "title": "四海一家 Friendly Persuasion",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 11,
+   "year": 1958,
+   "sid": "1302077",
+   "title": "雁南飞 Летят журавли",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 12,
+   "year": 1959,
+   "sid": "1295967",
+   "title": "黑人奥菲尔 Orfeu Negro",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 13,
+   "year": 1960,
+   "sid": "1293271",
+   "title": "甜蜜的生活 La dolce vita",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 14,
+   "year": 1961,
+   "sid": "1303557",
+   "title": "维莉蒂安娜 Viridiana",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 14,
+   "year": 1961,
+   "sid": "1418427",
+   "title": "长别离 Une aussi longue absence",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 15,
+   "year": 1962,
+   "sid": "1471821",
+   "title": "诺言 O Pagador de Promessas",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 16,
+   "year": 1963,
+   "sid": "1293146",
+   "title": "豹 Il gattopardo",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 17,
+   "year": 1964,
+   "sid": "1301646",
+   "title": "瑟堡的雨伞 Les parapluies de Cherbourg",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 18,
+   "year": 1965,
+   "sid": "1295109",
+   "title": "诀窍 The Knack… and How to Get It",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 19,
+   "year": 1966,
+   "sid": "1297606",
+   "title": "一个男人和一个女人 Un homme et une femme",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 19,
+   "year": 1966,
+   "sid": "2244169",
+   "title": "绅士现形记 Signore &amp; signori",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 20,
+   "year": 1967,
+   "sid": "1310176",
+   "title": "放大 Blow-Up",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 22,
+   "year": 1969,
+   "sid": "1307973",
+   "title": "如果 If....",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 23,
+   "year": 1970,
+   "sid": "1292766",
+   "title": "陆军野战医院 MASH",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 24,
+   "year": 1971,
+   "sid": "1303360",
+   "title": "幽情密使 The Go-Between",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 25,
+   "year": 1972,
+   "sid": "1303386",
+   "title": "工人阶级上天堂 La classe operaia va in paradiso",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 25,
+   "year": 1972,
+   "sid": "1305750",
+   "title": "马蒂事件 Il caso Mattei",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 26,
+   "year": 1973,
+   "sid": "1295051",
+   "title": "爱心补情天 The Hireling",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 26,
+   "year": 1973,
+   "sid": "1303512",
+   "title": "稻草人 Scarecrow",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 27,
+   "year": 1974,
+   "sid": "1296908",
+   "title": "窃听大阴谋 The Conversation",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 28,
+   "year": 1975,
+   "sid": "1471796",
+   "title": "烽火岁月志 Chronique des années de braise",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 29,
+   "year": 1976,
+   "sid": "1292222",
+   "title": "出租车司机 Taxi Driver",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 30,
+   "year": 1977,
+   "sid": "1305857",
+   "title": "我父我主 Padre padrone",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 31,
+   "year": 1978,
+   "sid": "1306266",
+   "title": "木屐树 L&#39;albero degli zoccoli",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 32,
+   "year": 1979,
+   "sid": "1292207",
+   "title": "铁皮鼓 Die Blechtrommel",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 32,
+   "year": 1979,
+   "sid": "1292260",
+   "title": "现代启示录 Apocalypse Now",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 33,
+   "year": 1980,
+   "sid": "1299330",
+   "title": "爵士春秋 All That Jazz",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 33,
+   "year": 1980,
+   "sid": "1303067",
+   "title": "影武者",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 34,
+   "year": 1981,
+   "sid": "1401370",
+   "title": "铁人 Człowiek z żelaza",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 35,
+   "year": 1982,
+   "sid": "1292927",
+   "title": "大失踪 Missing",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 35,
+   "year": 1982,
+   "sid": "1295774",
+   "title": "自由之路 Yol",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 36,
+   "year": 1983,
+   "sid": "1296703",
+   "title": "楢山节考 楢山節考",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 37,
+   "year": 1984,
+   "sid": "1302061",
+   "title": "德州巴黎 Paris, Texas",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 38,
+   "year": 1985,
+   "sid": "1303056",
+   "title": "爸爸去出差 Отац на службеном путу",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 39,
+   "year": 1986,
+   "sid": "1294620",
+   "title": "教会 The Mission",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 40,
+   "year": 1987,
+   "sid": "1410735",
+   "title": "在撒旦的阳光下 Sous le soleil de Satan",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 41,
+   "year": 1988,
+   "sid": "1298784",
+   "title": "征服者佩尔 Pelle erövraren",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 42,
+   "year": 1989,
+   "sid": "1292341",
+   "title": "性、谎言和录像带 Sex, Lies, and Videotape",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 43,
+   "year": 1990,
+   "sid": "1298974",
+   "title": "我心狂野 Wild at Heart",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 44,
+   "year": 1991,
+   "sid": "1298043",
+   "title": "巴顿·芬克 Barton Fink",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 45,
+   "year": 1992,
+   "sid": "1292990",
+   "title": "善意的背叛 Den goda viljan",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 46,
+   "year": 1993,
+   "sid": "1291546",
+   "title": "霸王别姬",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 46,
+   "year": 1993,
+   "sid": "1293818",
+   "title": "钢琴课 The Piano",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 47,
+   "year": 1994,
+   "sid": "1291832",
+   "title": "低俗小说 Pulp Fiction",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 48,
+   "year": 1995,
+   "sid": "1292206",
+   "title": "地下 Подземље",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 49,
+   "year": 1996,
+   "sid": "1294477",
+   "title": "秘密与谎言 Secrets &amp; Lies",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 50,
+   "year": 1997,
+   "sid": "1296177",
+   "title": "樱桃的滋味 طعم گیلاس",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 50,
+   "year": 1997,
+   "sid": "1303453",
+   "title": "鳗鱼 うなぎ",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 51,
+   "year": 1998,
+   "sid": "1293455",
+   "title": "永恒和一日 Μία αιωνιότητα και μία μέρα",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 52,
+   "year": 1999,
+   "sid": "1300820",
+   "title": "罗塞塔 Rosetta",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 53,
+   "year": 2000,
+   "sid": "1291562",
+   "title": "黑暗中的舞者 Dancer in the Dark",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 54,
+   "year": 2001,
+   "sid": "1306524",
+   "title": "儿子的房间 La stanza del figlio",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 55,
+   "year": 2002,
+   "sid": "1296736",
+   "title": "钢琴家 The Pianist",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 56,
+   "year": 2003,
+   "sid": "1292272",
+   "title": "大象 Elephant",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 57,
+   "year": 2004,
+   "sid": "1308774",
+   "title": "华氏9/11 Fahrenheit 9/11",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 58,
+   "year": 2005,
+   "sid": "1418570",
+   "title": "孩子 L&#39;enfant",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 59,
+   "year": 2006,
+   "sid": "1780122",
+   "title": "风吹麦浪 The Wind That Shakes the Barley",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 60,
+   "year": 2007,
+   "sid": "2078989",
+   "title": "四月三周两天 4 luni, 3 săptămâni și 2 zile",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 61,
+   "year": 2008,
+   "sid": "2170919",
+   "title": "墙壁之间 Entre les murs",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 62,
+   "year": 2009,
+   "sid": "2464346",
+   "title": "白丝带 Das weiße Band – Eine deutsche Kindergeschichte",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 63,
+   "year": 2010,
+   "sid": "4280102",
+   "title": "能召回前世的布米叔叔 ลุงบุญมีระลึกชาติ",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 64,
+   "year": 2011,
+   "sid": "2336735",
+   "title": "生命之树 The Tree of Life",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 65,
+   "year": 2012,
+   "sid": "4798707",
+   "title": "爱 Amour",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 66,
+   "year": 2013,
+   "sid": "10535568",
+   "title": "阿黛尔的生活 La Vie d&#39;Adèle",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 67,
+   "year": 2014,
+   "sid": "21770915",
+   "title": "冬眠 Kış Uykusu",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 68,
+   "year": 2015,
+   "sid": "26295860",
+   "title": "流浪的迪潘 Dheepan",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 69,
+   "year": 2016,
+   "sid": "26653676",
+   "title": "我是布莱克 I, Daniel Blake",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 70,
+   "year": 2017,
+   "sid": "26610229",
+   "title": "方形 The Square",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 71,
+   "year": 2018,
+   "sid": "27622447",
+   "title": "小偷家族 万引き家族",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 72,
+   "year": 2019,
+   "sid": "27010768",
+   "title": "寄生虫 기생충",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 74,
+   "year": 2021,
+   "sid": "34820925",
+   "title": "钛 Titane",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 75,
+   "year": 2022,
+   "sid": "27066152",
+   "title": "悲情三角 Triangle of Sadness",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 76,
+   "year": 2023,
+   "sid": "35633650",
+   "title": "坠落的审判 Anatomie d&#39;une chute",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 77,
+   "year": 2024,
+   "sid": "36195543",
+   "title": "阿诺拉 Anora",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 78,
+   "year": 2025,
+   "sid": "37247238",
+   "title": "普通事故 یک تصادف ساده",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  },
+  {
+   "edition": 79,
+   "year": 2026,
+   "sid": "37168181",
+   "title": "峡湾 Fjord",
+   "category": "金棕榈奖 Palme d&#39;Or"
+  }
+ ],
+ "venice": [
+  {
+   "edition": 1,
+   "year": 1949,
+   "sid": "1297584",
+   "title": "情妇玛侬",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1949; 1949－10(圣马可金狮奖)"
+  },
+  {
+   "edition": 2,
+   "year": 1950,
+   "sid": "1470844",
+   "title": "刑事法庭",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1950; 1950－11(圣马可金狮奖)"
+  },
+  {
+   "edition": 3,
+   "year": 1950,
+   "sid": "1291879",
+   "title": "罗生门",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1951; 1951－12(圣马可金狮奖)"
+  },
+  {
+   "edition": 4,
+   "year": 1952,
+   "sid": "1421933",
+   "title": "禁忌的游戏",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1952; 1952－13(圣马可金狮奖)"
+  },
+  {
+   "edition": 5,
+   "year": 1953,
+   "sid": "1303577",
+   "title": "雨月物语",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1953; 1953"
+  },
+  {
+   "edition": 6,
+   "year": 1954,
+   "sid": "1296112",
+   "title": "罗密欧与朱丽叶",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1954; 1954－15"
+  },
+  {
+   "edition": 7,
+   "year": 1955,
+   "sid": "1303566",
+   "title": "词语",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1955; 1955－16"
+  },
+  {
+   "edition": 8,
+   "year": 1956,
+   "sid": "1306559",
+   "title": "大河之歌",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1957; 1957－18"
+  },
+  {
+   "edition": 9,
+   "year": 1958,
+   "sid": "1294022",
+   "title": "无法松的一生",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1958; 1958－19"
+  },
+  {
+   "edition": 10,
+   "year": 1959,
+   "sid": "1473855",
+   "title": "大战争",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1959; 1959－20"
+  },
+  {
+   "edition": 11,
+   "year": 1959,
+   "sid": "1294393",
+   "title": "罗维雷将军",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1959; 1959－20"
+  },
+  {
+   "edition": 12,
+   "year": 1960,
+   "sid": "1300688",
+   "title": "横渡莱茵河",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1960; 1960－21"
+  },
+  {
+   "edition": 13,
+   "year": 1961,
+   "sid": "1400240",
+   "title": "去年在马里昂巴德",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1961; 1961－22"
+  },
+  {
+   "edition": 14,
+   "year": 1962,
+   "sid": "1302863",
+   "title": "家庭日记",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1962; 1962－23"
+  },
+  {
+   "edition": 15,
+   "year": 1962,
+   "sid": "1294421",
+   "title": "伊万的童年",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1962; 1962－23"
+  },
+  {
+   "edition": 16,
+   "year": 1963,
+   "sid": "1295463",
+   "title": "城市上空的手",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1963; 1963－24"
+  },
+  {
+   "edition": 17,
+   "year": 1964,
+   "sid": "1299261",
+   "title": "红色沙漠",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1964; 1964－25"
+  },
+  {
+   "edition": 18,
+   "year": 1965,
+   "sid": "1303547",
+   "title": "北斗七星",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1965; 1965－26"
+  },
+  {
+   "edition": 19,
+   "year": 1966,
+   "sid": "1419005",
+   "title": "阿尔及尔之战",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1966; 1966－27"
+  },
+  {
+   "edition": 20,
+   "year": 1967,
+   "sid": "1301649",
+   "title": "白日美人",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1967; 1967－28"
+  },
+  {
+   "edition": 21,
+   "year": 1968,
+   "sid": "1299527",
+   "title": "马戏院帐篷顶上的艺人",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1968; 1968－29"
+  },
+  {
+   "edition": 22,
+   "year": 1980,
+   "sid": "1294508",
+   "title": "大西洋城",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1980; 1980－37"
+  },
+  {
+   "edition": 23,
+   "year": 1980,
+   "sid": "1293439",
+   "title": "女煞葛洛莉",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1980; 1980－37"
+  },
+  {
+   "edition": 24,
+   "year": 1981,
+   "sid": "1294928",
+   "title": "德国姊妹",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1981; 1981－38"
+  },
+  {
+   "edition": 25,
+   "year": 1982,
+   "sid": "1306625",
+   "title": "事物的状态",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1982; 1982－39"
+  },
+  {
+   "edition": 26,
+   "year": 1983,
+   "sid": "1294341",
+   "title": "芳名卡门",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1983; 1983－40"
+  },
+  {
+   "edition": 27,
+   "year": 1984,
+   "sid": "1296917",
+   "title": "寂静太阳年",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1984; 1984－41"
+  },
+  {
+   "edition": 28,
+   "year": 1985,
+   "sid": "1292445",
+   "title": "天涯沦落女",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1985; 1985－42"
+  },
+  {
+   "edition": 29,
+   "year": 1986,
+   "sid": "1294039",
+   "title": "绿光",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1986; 1986－43"
+  },
+  {
+   "edition": 30,
+   "year": 1987,
+   "sid": "1292586",
+   "title": "再见，孩子们",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1987; 1987－44"
+  },
+  {
+   "edition": 31,
+   "year": 1988,
+   "sid": "1470902",
+   "title": "圣洁酒徒的传奇",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1988; 1988－45"
+  },
+  {
+   "edition": 32,
+   "year": 1989,
+   "sid": "1294194",
+   "title": "悲情城市",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1989; 1989－46"
+  },
+  {
+   "edition": 33,
+   "year": 1990,
+   "sid": "1301744",
+   "title": "君臣人子小命呜呼",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1990; 1990－47"
+  },
+  {
+   "edition": 34,
+   "year": 1991,
+   "sid": "1303040",
+   "title": "蒙古精神",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1991; 1991－48"
+  },
+  {
+   "edition": 35,
+   "year": 1992,
+   "sid": "1300108",
+   "title": "秋菊打官司",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1992; 1992－49"
+  },
+  {
+   "edition": 36,
+   "year": 1993,
+   "sid": "1297833",
+   "title": "银色·性·男女",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1993; 1993－50"
+  },
+  {
+   "edition": 37,
+   "year": 1993,
+   "sid": "1292048",
+   "title": "蓝白红三部曲之蓝",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1993; 1993－50"
+  },
+  {
+   "edition": 38,
+   "year": 1994,
+   "sid": "1303036",
+   "title": "暴雨将至",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1994; 1994－51"
+  },
+  {
+   "edition": 39,
+   "year": 1994,
+   "sid": "1296370",
+   "title": "爱情万岁",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1994; 1994－51"
+  },
+  {
+   "edition": 40,
+   "year": 1995,
+   "sid": "1294434",
+   "title": "三轮车夫",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1995; 1995－52"
+  },
+  {
+   "edition": 41,
+   "year": 1996,
+   "sid": "1296394",
+   "title": "傲气盖天",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1996; 1996－53"
+  },
+  {
+   "edition": 42,
+   "year": 1997,
+   "sid": "1302642",
+   "title": "花火",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1997; 1997－54"
+  },
+  {
+   "edition": 43,
+   "year": 1998,
+   "sid": "1306546",
+   "title": "他们微笑的样子",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1998; 1998－55"
+  },
+  {
+   "edition": 44,
+   "year": 1999,
+   "sid": "1294963",
+   "title": "一个都不能少",
+   "category": "doulist:153972869,1402129",
+   "note": "award=1999; 1999－56"
+  },
+  {
+   "edition": 45,
+   "year": 2000,
+   "sid": "1306587",
+   "title": "生命的圆圈",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2000; 2000－57"
+  },
+  {
+   "edition": 46,
+   "year": 2001,
+   "sid": "1307772",
+   "title": "季风婚宴",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2001; 2001－58"
+  },
+  {
+   "edition": 47,
+   "year": 2002,
+   "sid": "1307714",
+   "title": "玛德莲堕落少女",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2002; 2002－59"
+  },
+  {
+   "edition": 48,
+   "year": 2003,
+   "sid": "1308074",
+   "title": "回归",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2003; 2003－60"
+  },
+  {
+   "edition": 49,
+   "year": 2004,
+   "sid": "1309001",
+   "title": "维拉·德雷克",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2004; 2004－61"
+  },
+  {
+   "edition": 50,
+   "year": 2005,
+   "sid": "1418834",
+   "title": "断背山",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2005; 2005－62"
+  },
+  {
+   "edition": 51,
+   "year": 2006,
+   "sid": "1872133",
+   "title": "三峡好人",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2006; 2006－63"
+  },
+  {
+   "edition": 52,
+   "year": 2007,
+   "sid": "1828115",
+   "title": "色，戒",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2007; 2007－64"
+  },
+  {
+   "edition": 53,
+   "year": 2008,
+   "sid": "5180088",
+   "title": "土地与面包",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2008; 2008－65"
+  },
+  {
+   "edition": 54,
+   "year": 2008,
+   "sid": "3007826",
+   "title": "摔角王",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2008; 2008"
+  },
+  {
+   "edition": 55,
+   "year": 2009,
+   "sid": "3902408",
+   "title": "黎巴嫩",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2009; 2009－66"
+  },
+  {
+   "edition": 56,
+   "year": 2010,
+   "sid": "3683521",
+   "title": "在某处",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2010; 2010－67"
+  },
+  {
+   "edition": 57,
+   "year": 2011,
+   "sid": "3731625",
+   "title": "浮士德",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2011; 2011－68"
+  },
+  {
+   "edition": 58,
+   "year": 2012,
+   "sid": "10487226",
+   "title": "圣殇",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2012; 2012－69"
+  },
+  {
+   "edition": 59,
+   "year": 2013,
+   "sid": "24872948",
+   "title": "罗马环城高速",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2013; 2013－70"
+  },
+  {
+   "edition": 60,
+   "year": 2014,
+   "sid": "6521506",
+   "title": "寒枝雀静",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2014; 2014－71"
+  },
+  {
+   "edition": 61,
+   "year": 2015,
+   "sid": "26581464",
+   "title": "来自远方",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2015; 2015－72"
+  },
+  {
+   "edition": 62,
+   "year": 2016,
+   "sid": "26844993",
+   "title": "离开的女人",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2016; 2016－73"
+  },
+  {
+   "edition": 63,
+   "year": 2017,
+   "sid": "26752852",
+   "title": "水形物语",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2017; 2017－74"
+  },
+  {
+   "edition": 64,
+   "year": 2018,
+   "sid": "1950330",
+   "title": "罗马",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2018; 2018－75"
+  },
+  {
+   "edition": 65,
+   "year": 2019,
+   "sid": "27119724",
+   "title": "小丑",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2019; 2019－76"
+  },
+  {
+   "edition": 66,
+   "year": 2020,
+   "sid": "30458949",
+   "title": "无依之地",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2020; 2020－77"
+  },
+  {
+   "edition": 67,
+   "year": 2021,
+   "sid": "35318021",
+   "title": "正发生",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2021; 2021－78"
+  },
+  {
+   "edition": 68,
+   "year": 2022,
+   "sid": "36017999",
+   "title": "所有的美丽与血泪",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2022; 2022－79"
+  },
+  {
+   "edition": 69,
+   "year": 2023,
+   "sid": "35350109",
+   "title": "可怜的东西",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2023; 2023"
+  },
+  {
+   "edition": 70,
+   "year": 2024,
+   "sid": null,
+   "title": "The Room Next Door",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2024; wikidata supplement"
+  },
+  {
+   "edition": 71,
+   "year": 2025,
+   "sid": null,
+   "title": "Father Mother Sister Brother",
+   "category": "doulist:153972869,1402129",
+   "note": "award=2025; wikidata supplement"
+  }
+ ],
+ "oscar": [
+  {
+   "edition": 1,
+   "year": 1927,
+   "sid": "1295753",
+   "title": "日出",
+   "category": "doulist:17057",
+   "note": "《日出》-1927-"
+  },
+  {
+   "edition": 2,
+   "year": 1927,
+   "sid": "1293774",
+   "title": "翼",
+   "category": "doulist:17057",
+   "note": "《翼》-1927-"
+  },
+  {
+   "edition": 3,
+   "year": 1929,
+   "sid": "1292670",
+   "title": "百老汇旋律",
+   "category": "doulist:17057",
+   "note": "《百老汇歌舞》-1929-"
+  },
+  {
+   "edition": 4,
+   "year": 1930,
+   "sid": "1295116",
+   "title": "西线无战事",
+   "category": "doulist:17057",
+   "note": "《西线无战事》-1930-"
+  },
+  {
+   "edition": 5,
+   "year": 1931,
+   "sid": "1295928",
+   "title": "壮志千秋",
+   "category": "doulist:17057",
+   "note": "《壮志千秋》-1931-"
+  },
+  {
+   "edition": 6,
+   "year": 1932,
+   "sid": "1297626",
+   "title": "大饭店",
+   "category": "doulist:17057",
+   "note": "《大饭店》-1932-"
+  },
+  {
+   "edition": 7,
+   "year": 1933,
+   "sid": "1300344",
+   "title": "乱世春秋",
+   "category": "doulist:17057",
+   "note": "〈乱世春秋〉-1933"
+  },
+  {
+   "edition": 8,
+   "year": 1934,
+   "sid": "1295684",
+   "title": "一夜风流",
+   "category": "doulist:17057",
+   "note": "〈一夜风流〉-1934-"
+  },
+  {
+   "edition": 9,
+   "year": 1935,
+   "sid": "1298059",
+   "title": "叛舰喋血记",
+   "category": "doulist:17057",
+   "note": "〈叛舰喋血记〉-1935-"
+  },
+  {
+   "edition": 10,
+   "year": 1936,
+   "sid": "1294874",
+   "title": "歌舞大王齐格飞",
+   "category": "doulist:17057",
+   "note": "〈歌舞大王齐格飞〉-1936-"
+  },
+  {
+   "edition": 11,
+   "year": 1937,
+   "sid": "1293216",
+   "title": "左拉传",
+   "category": "doulist:17057",
+   "note": "〈左拉传〉-1937-"
+  },
+  {
+   "edition": 12,
+   "year": 1938,
+   "sid": "1300636",
+   "title": "浮生若梦",
+   "category": "doulist:17057",
+   "note": "〈浮生若梦〉-1938-"
+  },
+  {
+   "edition": 13,
+   "year": 1939,
+   "sid": "1300267",
+   "title": "乱世佳人",
+   "category": "doulist:17057",
+   "note": "〈乱世佳人〉-1939-"
+  },
+  {
+   "edition": 14,
+   "year": 1940,
+   "sid": "1293824",
+   "title": "蝴蝶梦",
+   "category": "doulist:17057",
+   "note": "〈蝴蝶梦〉-1940-"
+  },
+  {
+   "edition": 15,
+   "year": 1941,
+   "sid": "1293322",
+   "title": "青山翠谷",
+   "category": "doulist:17057",
+   "note": "〈青山翠谷〉-1941-"
+  },
+  {
+   "edition": 16,
+   "year": 1942,
+   "sid": "1296753",
+   "title": "卡萨布兰卡",
+   "category": "doulist:17057",
+   "note": "〈卡萨布兰卡〉-1942-"
+  },
+  {
+   "edition": 17,
+   "year": 1942,
+   "sid": "1300321",
+   "title": "忠勇之家",
+   "category": "doulist:17057",
+   "note": "〈忠勇之家〉-1942-"
+  },
+  {
+   "edition": 18,
+   "year": 1944,
+   "sid": "1292855",
+   "title": "与我同行",
+   "category": "doulist:17057",
+   "note": "〈与我同行〉-1944-"
+  },
+  {
+   "edition": 19,
+   "year": 1945,
+   "sid": "1297634",
+   "title": "失去的周末",
+   "category": "doulist:17057",
+   "note": "〈失去的周未〉-1945-"
+  },
+  {
+   "edition": 20,
+   "year": 1946,
+   "sid": "1294100",
+   "title": "黄金时代",
+   "category": "doulist:17057",
+   "note": "〈黄金时代〉-1946-"
+  },
+  {
+   "edition": 21,
+   "year": 1947,
+   "sid": "1292808",
+   "title": "君子协定",
+   "category": "doulist:17057",
+   "note": "〈君子协定〉-1947-"
+  },
+  {
+   "edition": 22,
+   "year": 1948,
+   "sid": "1296390",
+   "title": "王子复仇记",
+   "category": "doulist:17057",
+   "note": "〈王子复仇记〉-1948-"
+  },
+  {
+   "edition": 23,
+   "year": 1949,
+   "sid": "1293697",
+   "title": "当代奸雄",
+   "category": "doulist:17057",
+   "note": "〈当代奸雄〉-1949-"
+  },
+  {
+   "edition": 24,
+   "year": 1950,
+   "sid": "1401385",
+   "title": "彗星美人",
+   "category": "doulist:17057",
+   "note": "〈彗星美人〉-1950-"
+  },
+  {
+   "edition": 25,
+   "year": 1951,
+   "sid": "1316522",
+   "title": "一个美国人在巴黎",
+   "category": "doulist:17057",
+   "note": "〈花都艳舞〉-1951-"
+  },
+  {
+   "edition": 26,
+   "year": 1952,
+   "sid": "1292730",
+   "title": "戏王之王",
+   "category": "doulist:17057",
+   "note": "〈戏王之王〉-1952-"
+  },
+  {
+   "edition": 27,
+   "year": 1953,
+   "sid": "1298656",
+   "title": "乱世忠魂",
+   "category": "doulist:17057",
+   "note": "〈乱世忠魂〉-1953-"
+  },
+  {
+   "edition": 28,
+   "year": 1954,
+   "sid": "1292521",
+   "title": "码头风云",
+   "category": "doulist:17057",
+   "note": "〈码头风云〉-1954-"
+  },
+  {
+   "edition": 29,
+   "year": 1955,
+   "sid": "1293584",
+   "title": "君子好逑",
+   "category": "doulist:17057",
+   "note": "〈马蒂〉-1955-"
+  },
+  {
+   "edition": 30,
+   "year": 1956,
+   "sid": "1458202",
+   "title": "环游世界八十天",
+   "category": "doulist:17057",
+   "note": "〈环游世界80天〉-1956-"
+  },
+  {
+   "edition": 31,
+   "year": 1957,
+   "sid": "1294958",
+   "title": "桂河大桥",
+   "category": "doulist:17057",
+   "note": "〈桂河大桥〉-1957-"
+  },
+  {
+   "edition": 32,
+   "year": 1958,
+   "sid": "1298127",
+   "title": "金粉世界",
+   "category": "doulist:17057",
+   "note": "〈金粉世界〉-1958-"
+  },
+  {
+   "edition": 33,
+   "year": 1959,
+   "sid": "1293150",
+   "title": "宾虚",
+   "category": "doulist:17057",
+   "note": "〈宾虚〉-1959-"
+  },
+  {
+   "edition": 34,
+   "year": 1960,
+   "sid": "1394218",
+   "title": "桃色公寓",
+   "category": "doulist:17057",
+   "note": "〈公寓春光〉-1960-"
+  },
+  {
+   "edition": 35,
+   "year": 1961,
+   "sid": "1295225",
+   "title": "西区故事",
+   "category": "doulist:17057",
+   "note": "〈西区故事〉-1961-"
+  },
+  {
+   "edition": 36,
+   "year": 1962,
+   "sid": "1292349",
+   "title": "阿拉伯的劳伦斯",
+   "category": "doulist:17057",
+   "note": "〈阿拉伯的劳伦斯〉-1962-"
+  },
+  {
+   "edition": 37,
+   "year": 1963,
+   "sid": "1292591",
+   "title": "汤姆·琼斯",
+   "category": "doulist:17057",
+   "note": "〈汤姆琼斯〉-1963-"
+  },
+  {
+   "edition": 38,
+   "year": 1964,
+   "sid": "1297965",
+   "title": "窈窕淑女",
+   "category": "doulist:17057",
+   "note": "〈窈窕淑女〉-1964-"
+  },
+  {
+   "edition": 39,
+   "year": 1965,
+   "sid": "1294408",
+   "title": "音乐之声",
+   "category": "doulist:17057",
+   "note": "〈音乐之声〉-1965-"
+  },
+  {
+   "edition": 40,
+   "year": 1966,
+   "sid": "1296260",
+   "title": "日月精忠",
+   "category": "doulist:17057",
+   "note": "〈日月精忠〉-1966-"
+  },
+  {
+   "edition": 41,
+   "year": 1967,
+   "sid": "1295480",
+   "title": "炎热的夜晚",
+   "category": "doulist:17057",
+   "note": "〈炎热的夜晚〉-1967-"
+  },
+  {
+   "edition": 42,
+   "year": 1968,
+   "sid": "1293219",
+   "title": "雾都孤儿",
+   "category": "doulist:17057",
+   "note": "〈雾都孤儿〉-1968-"
+  },
+  {
+   "edition": 43,
+   "year": 1969,
+   "sid": "1297628",
+   "title": "午夜牛郎",
+   "category": "doulist:17057",
+   "note": "〈午夜牛郎〉-1969-"
+  },
+  {
+   "edition": 44,
+   "year": 1970,
+   "sid": "1298308",
+   "title": "巴顿将军",
+   "category": "doulist:17057",
+   "note": "〈巴顿将军〉-1970-"
+  },
+  {
+   "edition": 45,
+   "year": 1971,
+   "sid": "3013046",
+   "title": "法国贩毒网",
+   "category": "doulist:17057",
+   "note": "〈法国贩毒网〉-1971-"
+  },
+  {
+   "edition": 46,
+   "year": 1972,
+   "sid": "1291841",
+   "title": "教父",
+   "category": "doulist:17057",
+   "note": "〈教父〉-1972-"
+  },
+  {
+   "edition": 47,
+   "year": 1973,
+   "sid": "1292269",
+   "title": "骗中骗",
+   "category": "doulist:17057",
+   "note": "〈骗中骗〉-1973-"
+  },
+  {
+   "edition": 48,
+   "year": 1974,
+   "sid": "1299131",
+   "title": "教父2",
+   "category": "doulist:17057",
+   "note": "〈教父〉-1974-"
+  },
+  {
+   "edition": 49,
+   "year": 1975,
+   "sid": "1292224",
+   "title": "飞越疯人院",
+   "category": "doulist:17057",
+   "note": "〈飞越疯人院〉-1975-"
+  },
+  {
+   "edition": 50,
+   "year": 1976,
+   "sid": "1295742",
+   "title": "洛奇",
+   "category": "doulist:17057",
+   "note": "〈洛奇〉-1976-"
+  },
+  {
+   "edition": 51,
+   "year": 1977,
+   "sid": "1296987",
+   "title": "安妮·霍尔",
+   "category": "doulist:17057",
+   "note": "〈安妮·霍尔〉-1977-"
+  },
+  {
+   "edition": 52,
+   "year": 1978,
+   "sid": "1292403",
+   "title": "猎鹿人",
+   "category": "doulist:17057",
+   "note": "〈猎鹿人〉-1978"
+  },
+  {
+   "edition": 53,
+   "year": 1979,
+   "sid": "1300685",
+   "title": "克莱默夫妇",
+   "category": "doulist:17057",
+   "note": "〈克莱默夫妇〉-1979-"
+  },
+  {
+   "edition": 54,
+   "year": 1980,
+   "sid": "1294925",
+   "title": "普通人",
+   "category": "doulist:17057",
+   "note": "〈普通人〉-1980-"
+  },
+  {
+   "edition": 55,
+   "year": 1981,
+   "sid": "1300487",
+   "title": "烈火战车",
+   "category": "doulist:17057",
+   "note": "〈火的战车〉-1981-"
+  },
+  {
+   "edition": 56,
+   "year": 1982,
+   "sid": "1292238",
+   "title": "甘地传",
+   "category": "doulist:17057",
+   "note": "〈甘地传〉-1982-"
+  },
+  {
+   "edition": 57,
+   "year": 1983,
+   "sid": "1293341",
+   "title": "母女情深",
+   "category": "doulist:17057",
+   "note": "〈母女情深〉-1983-"
+  },
+  {
+   "edition": 58,
+   "year": 1984,
+   "sid": "1293399",
+   "title": "莫扎特传",
+   "category": "doulist:17057",
+   "note": "〈莫扎特传〉-1984-"
+  },
+  {
+   "edition": 59,
+   "year": 1985,
+   "sid": "1291840",
+   "title": "走出非洲",
+   "category": "doulist:17057",
+   "note": "〈走出非洲〉-1985-"
+  },
+  {
+   "edition": 60,
+   "year": 1986,
+   "sid": "1293396",
+   "title": "野战排",
+   "category": "doulist:17057",
+   "note": "〈野战排〉-1986-"
+  },
+  {
+   "edition": 61,
+   "year": 1987,
+   "sid": "1293172",
+   "title": "末代皇帝",
+   "category": "doulist:17057",
+   "note": "〈末代皇帝〉-1987-"
+  },
+  {
+   "edition": 62,
+   "year": 1988,
+   "sid": "1291870",
+   "title": "雨人",
+   "category": "doulist:17057",
+   "note": "〈雨人〉-1988-"
+  },
+  {
+   "edition": 63,
+   "year": 1989,
+   "sid": "1293204",
+   "title": "为黛西小姐开车",
+   "category": "doulist:17057",
+   "note": "〈为戴茜小姐开车〉-1989-"
+  },
+  {
+   "edition": 64,
+   "year": 1990,
+   "sid": "1293764",
+   "title": "与狼共舞",
+   "category": "doulist:17057",
+   "note": "〈与狼共舞〉-1990-"
+  },
+  {
+   "edition": 65,
+   "year": 1991,
+   "sid": "1293544",
+   "title": "沉默的羔羊",
+   "category": "doulist:17057",
+   "note": "〈沉默的羔羊〉-1991-"
+  },
+  {
+   "edition": 66,
+   "year": 1992,
+   "sid": "1293566",
+   "title": "不可饶恕",
+   "category": "doulist:17057",
+   "note": "〈不可饶恕〉-1992-"
+  },
+  {
+   "edition": 67,
+   "year": 1993,
+   "sid": "1295124",
+   "title": "辛德勒的名单",
+   "category": "doulist:17057",
+   "note": "〈辛德勒的名单〉-1993-"
+  },
+  {
+   "edition": 68,
+   "year": 1994,
+   "sid": "1292720",
+   "title": "阿甘正传",
+   "category": "doulist:17057",
+   "note": "〈阿甘正传〉-1994-"
+  },
+  {
+   "edition": 69,
+   "year": 1995,
+   "sid": "1294639",
+   "title": "勇敢的心",
+   "category": "doulist:17057",
+   "note": "〈勇敢的心〉-1995-"
+  },
+  {
+   "edition": 70,
+   "year": 1996,
+   "sid": "1291853",
+   "title": "英国病人",
+   "category": "doulist:17057",
+   "note": "〈英国病人〉-1996-"
+  },
+  {
+   "edition": 71,
+   "year": 1997,
+   "sid": "1292722",
+   "title": "泰坦尼克号",
+   "category": "doulist:17057",
+   "note": "〈泰坦尼克〉-1997-"
+  },
+  {
+   "edition": 72,
+   "year": 1998,
+   "sid": "1300220",
+   "title": "莎翁情史",
+   "category": "doulist:17057",
+   "note": "〈恋爱中的莎士比亚〉-1998-"
+  },
+  {
+   "edition": 73,
+   "year": 1999,
+   "sid": "1292062",
+   "title": "美国丽人",
+   "category": "doulist:17057",
+   "note": "〈美国丽人〉-1999-"
+  },
+  {
+   "edition": 74,
+   "year": 2000,
+   "sid": "1293530",
+   "title": "角斗士",
+   "category": "doulist:17057",
+   "note": "〈角斗士〉-2000-"
+  },
+  {
+   "edition": 75,
+   "year": 2001,
+   "sid": "1306029",
+   "title": "美丽心灵",
+   "category": "doulist:17057",
+   "note": "〈美丽心灵〉-2001-"
+  },
+  {
+   "edition": 76,
+   "year": 2002,
+   "sid": "1307697",
+   "title": "芝加哥",
+   "category": "doulist:17057",
+   "note": "〈芝加哥〉-2002-"
+  },
+  {
+   "edition": 77,
+   "year": 2003,
+   "sid": "1291552",
+   "title": "指环王3：王者无敌",
+   "category": "doulist:17057",
+   "note": "〈指环王3：王者回归〉-2003"
+  },
+  {
+   "edition": 78,
+   "year": 2004,
+   "sid": "1388216",
+   "title": "撞车",
+   "category": "doulist:17057",
+   "note": "〈撞车〉-2005-"
+  },
+  {
+   "edition": 79,
+   "year": 2004,
+   "sid": "1309016",
+   "title": "百万美元宝贝",
+   "category": "doulist:17057",
+   "note": "〈百万美元宝贝〉-2004-"
+  },
+  {
+   "edition": 80,
+   "year": 2006,
+   "sid": "1315316",
+   "title": "无间道风云",
+   "category": "doulist:17057",
+   "note": "<无间道风云> -2006-"
+  },
+  {
+   "edition": 81,
+   "year": 2007,
+   "sid": "1857099",
+   "title": "老无所依",
+   "category": "doulist:17057",
+   "note": "80th <2007>"
+  },
+  {
+   "edition": 82,
+   "year": 2008,
+   "sid": "2028645",
+   "title": "拆弹部队",
+   "category": "doulist:17057",
+   "note": "82th <2009>"
+  },
+  {
+   "edition": 83,
+   "year": 2008,
+   "sid": "2209573",
+   "title": "贫民窟的百万富翁",
+   "category": "doulist:17057",
+   "note": "81th <2008>"
+  },
+  {
+   "edition": 84,
+   "year": 2010,
+   "sid": "4023638",
+   "title": "国王的演讲",
+   "category": "doulist:17057",
+   "note": "83th <2010>"
+  },
+  {
+   "edition": 85,
+   "year": 2011,
+   "sid": "6097775",
+   "title": "艺术家",
+   "category": "doulist:17057",
+   "note": "84th <2011>"
+  },
+  {
+   "edition": 86,
+   "year": 2012,
+   "sid": "6549903",
+   "title": "逃离德黑兰",
+   "category": "doulist:17057",
+   "note": "85th <2012>"
+  },
+  {
+   "edition": 87,
+   "year": 2013,
+   "sid": "6879185",
+   "title": "为奴十二年",
+   "category": "doulist:17057",
+   "note": "86th <2013>"
+  },
+  {
+   "edition": 88,
+   "year": 2014,
+   "sid": "20438962",
+   "title": "鸟人",
+   "category": "doulist:17057",
+   "note": "87th <2014>"
+  },
+  {
+   "edition": 89,
+   "year": 2015,
+   "sid": "25954475",
+   "title": "聚焦",
+   "category": "doulist:17057",
+   "note": "88th <2015>"
+  },
+  {
+   "edition": 90,
+   "year": 2016,
+   "sid": "26648249",
+   "title": "月光男孩",
+   "category": "doulist:17057",
+   "note": "89th <2016>"
+  },
+  {
+   "edition": 91,
+   "year": 2017,
+   "sid": "26752852",
+   "title": "水形物语",
+   "category": "doulist:17057",
+   "note": "90th <2017>"
+  },
+  {
+   "edition": 92,
+   "year": 2018,
+   "sid": "27060077",
+   "title": "绿皮书",
+   "category": "doulist:17057",
+   "note": "91th <2018>"
+  },
+  {
+   "edition": 93,
+   "year": 2019,
+   "sid": "27010768",
+   "title": "寄生虫",
+   "category": "doulist:17057",
+   "note": "92th <2019>"
+  },
+  {
+   "edition": 94,
+   "year": 2020,
+   "sid": "30458949",
+   "title": "无依之地",
+   "category": "doulist:17057",
+   "note": "93th <2020>"
+  },
+  {
+   "edition": 95,
+   "year": 2021,
+   "sid": "35048413",
+   "title": "健听女孩",
+   "category": "doulist:17057",
+   "note": "94th <2021>"
+  },
+  {
+   "edition": 96,
+   "year": 2022,
+   "sid": "30314848",
+   "title": "瞬息全宇宙",
+   "category": "doulist:17057",
+   "note": "95th <2022>"
+  },
+  {
+   "edition": 97,
+   "year": 2023,
+   "sid": "35593344",
+   "title": "奥本海默",
+   "category": "doulist:17057",
+   "note": "96th <2023>"
+  },
+  {
+   "edition": 98,
+   "year": 2024,
+   "sid": "36195543",
+   "title": "阿诺拉",
+   "category": "doulist:17057",
+   "note": "97th <2024>"
+  },
+  {
+   "edition": 99,
+   "year": 2025,
+   "sid": "36176155",
+   "title": "一战再战",
+   "category": "doulist:17057",
+   "note": "98th <2025>"
+  }
+ ]
+}

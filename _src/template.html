@@ -3,418 +3,904 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>待看片库 · TSPDT 1000（__TOTAL__ 部）</title>
+<title>影卷 · 正典片单</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0c10">
-<meta name="description" content="TSPDT 1000 待看片库：748 部未看电影，可筛选、搜索并标记已看。">
+<meta name="theme-color" content="#f5f5f1">
+<meta name="description" content="Cinefold 影卷：TSPDT 1000、戛纳金棕榈、奥斯卡最佳影片、威尼斯金狮、Sight & Sound、Letterboxd 等片单的观影进度，可筛选、搜索并记录看过，带观影日志。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="待看片库">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="影卷">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
+
+/* ============================================================
+   1. Tokens — 白（默认）
+   ============================================================ */
 :root{
-  --site-bg:#0b0c10; --site-fg:#eae7df; --site-accent:#e0b46a; --site-on-accent:#14161c;
-  --site-surface:#14161c; --site-muted:#979dab; --site-border:rgba(255,255,255,.07);
-  --site-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  --site-radius:14px; --site-space:1; --site-type:1; --site-motion:1;
-  --bg:var(--site-bg); --panel:var(--site-surface); --panel2:#191c24; --line:var(--site-border);
-  --text:var(--site-fg); --muted:var(--site-muted); --gold:var(--site-accent); --gold-l:#f3d49b;
+  --canvas:#f5f5f1;          /* 桌面/画布：冷白 */
+  --card:#ffffff;            /* 卡片/板材：纯白 */
+  --well:#ecece7;            /* 凹槽/海报底 */
+  --ink:#191b15;             /* 主墨色（带橄榄底调） */
+  --ink2:#4c5142;            /* 次级墨色 */
+  --ink3:#767b6a;            /* 弱化墨色 */
+  --seal:#5a6b2f;            /* 橄榄印 */
+  --seal-deep:#46551f;
+  --brass:#6d7a45;           /* 评分绿 */
+  --line:rgba(25,27,21,.18);
+  --line-strong:rgba(25,27,21,.38);
+  --line-soft:rgba(25,27,21,.08);
+  --shadow-card:0 12px 26px rgba(25,27,21,.13);
+  --shadow-modal:0 32px 80px rgba(25,27,21,.28);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --wrap:1280px;
+  color-scheme:light;
 }
+/* ============================================================
+   2. Base
+   ============================================================ */
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
-  margin:0;color:var(--text);background:#0b0c10;
-  background-image:
-    radial-gradient(900px 420px at 78% -6%, rgba(120,100,60,.14), transparent 65%),
-    radial-gradient(700px 380px at 6% 4%, rgba(70,90,140,.10), transparent 65%);
-  background-repeat:no-repeat;
-  font-family:var(--site-font);
+  margin:0;background:var(--canvas);color:var(--ink);
+  font:13px/1.7 var(--sans);
   -webkit-font-smoothing:antialiased;
+  transition:background .25s,color .25s;
 }
-::selection{background:rgba(224,180,106,.28)}
+::selection{background:var(--seal);color:var(--card)}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-.serif{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif}
-
-/* ---------- hero ---------- */
-.hero{padding:calc(86px + env(safe-area-inset-top)) 0 30px;position:relative;overflow:hidden}
-.hero::after{
-  content:"";position:absolute;left:28px;right:28px;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(224,180,106,.35),transparent);
+button{font-family:inherit;color:inherit}
+img{display:block}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:32px;padding-right:32px}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-.kicker{font-size:11px;letter-spacing:.30em;color:var(--gold);text-transform:uppercase}
-.kicker span{color:var(--muted);letter-spacing:.08em;margin-left:10px;text-transform:none}
-.hero h1{
-  font-family:"Songti SC","Noto Serif SC",Georgia,serif;
-  font-weight:600;font-size:calc(clamp(42px,6vw,66px) * var(--site-type,1));letter-spacing:.02em;
-  margin:16px 0 12px;line-height:1.1;
-}
-.hero h1 em{font-style:normal;color:var(--gold);font-size:.62em;margin-left:16px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-.hero .sub{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 26px;max-width:760px}
-.stats{display:flex;flex-wrap:wrap;gap:16px 52px;padding:20px 0 4px;border-top:1px solid var(--line)}
-.stat-n{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:25px;font-variant-numeric:tabular-nums}
-.stat-l{font-size:11.5px;color:var(--muted);margin-top:5px;letter-spacing:.1em}
 
-/* ---------- insights ---------- */
-.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14px * var(--site-space,1));margin:calc(30px * var(--site-space,1)) 0 calc(36px * var(--site-space,1))}
-.insight{
-  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 70%),var(--panel);
-  border:1px solid var(--line);border-radius:var(--site-radius);padding:calc(18px * var(--site-space,1)) calc(18px * var(--site-space,1)) calc(16px * var(--site-space,1));position:relative;overflow:hidden;
-}
-.insight::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:linear-gradient(180deg,var(--gold),transparent)}
-.insight-h{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px}
-.insight-b{font-size:12.8px;line-height:1.8;color:#c6c3bc}
-.insight-b b{color:var(--text);font-weight:600}
+/* ============================================================
+   3. App shell
+   ============================================================ */
+.app{container-type:inline-size;position:relative;z-index:1;padding-bottom:70px}
+/* ============================================================
+   4. Masthead — 报头
+   ============================================================ */
+.mast{padding-top:0}
+.mast-rule{border-top:3px solid var(--ink);position:relative;margin-top:0}
+.mast-rule::after{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--ink)}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 14px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-word{display:flex;align-items:baseline;gap:10px;min-width:0;white-space:nowrap}
+.brand-cn{font:700 21px/1 var(--serif);letter-spacing:.22em}
+.brand-lat{font:600 9.5px/1 var(--mono);letter-spacing:.32em;color:var(--ink3);text-transform:uppercase}
+.brand-tag{font:9.5px/1 var(--mono);letter-spacing:.2em;color:var(--ink3);border-left:1px solid var(--line-strong);padding-left:10px;margin-left:2px}
 
-/* ---------- charts ---------- */
-.explorer{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:30px}
-.panel{grid-column:span 5;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--site-radius) * 1.15);padding:calc(18px * var(--site-space,1)) calc(18px * var(--site-space,1)) calc(12px * var(--site-space,1));min-width:0}
-.panel.wide{grid-column:span 7}
-.panel.full{grid-column:span 12}
-.bars-two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
-.bar-col{display:flex;flex-direction:column;gap:1px;min-width:0}
-.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-.panel-h h2{font-size:15px;margin:0;font-weight:600;letter-spacing:.05em}
-.panel-h span{font-size:11px;color:var(--muted);letter-spacing:.04em}
-.seg{display:inline-flex;gap:2px;background:rgba(255,255,255,.05);padding:2px;border-radius:8px}
-.seg button{border:0;background:none;color:var(--muted);font-size:11px;padding:3px 10px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
-.seg button:hover{color:var(--text)}
-.seg button.on{background:rgba(224,180,106,.18);color:var(--gold-l)}
-.decades.years{gap:2px}
-.decades.years .col{max-width:none;border-radius:2px 2px 0 0}
-.decades.years .dec-col{padding:0}
-.decades.years .dec-col .x{font-size:8px;white-space:nowrap}
+.account{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.acct-card{display:flex;align-items:center;gap:12px;min-width:0}
+.acct-name{font:600 13.5px/1.2 var(--serif);letter-spacing:.06em;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.acct-prog{font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
+.acct-prog b{color:var(--seal)}
+.acct-rule{width:104px;height:3px;background:var(--line-soft);position:relative;border-radius:1px;overflow:hidden}
+.acct-rule i{position:absolute;inset:0 right:auto;background:var(--seal);border-radius:1px}
+
+/* ---------- 卷宗 tabs ---------- */
+.vol-tabs{
+  display:flex;align-items:flex-end;gap:0;flex-wrap:wrap;
+  border-bottom:1px solid var(--line-strong);margin-bottom:0;
+}
+.vol-group{display:flex;align-items:flex-end;gap:0;min-width:0}
+.vol-group + .vol-group{margin-left:8px}
+.vol-group-label{
+  font:600 9px/1 var(--mono);letter-spacing:.24em;color:var(--ink3);
+  padding:0 10px 11px 0;text-transform:uppercase;align-self:flex-end;white-space:nowrap;
+}
+.vol-tab{
+  appearance:none;background:none;border:1px solid transparent;border-bottom:0;cursor:pointer;
+  font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--ink3);
+  padding:10px 14px 11px;margin-bottom:-1px;border-radius:3px 3px 0 0;white-space:nowrap;
+  transition:color .15s,background .15s;
+}
+.vol-tab:hover{color:var(--ink)}
+.vol-tab.on{
+  color:var(--ink);background:var(--card);border-color:var(--line-strong);
+  box-shadow:inset 0 2px 0 var(--seal);padding-bottom:12px;position:relative;
+}
+.vol-tab .n{color:var(--ink3);margin-left:6px;font-weight:400;font-size:10px}
+.vol-tab.on .n{color:var(--seal)}
+
+/* ---------- Hero 卷面 ---------- */
+.hero{position:relative;padding:34px 0 22px;border-bottom:1px solid var(--line)}
+.hero-kicker{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.kicker-mono{font:600 10px/1.6 var(--mono);letter-spacing:.26em;color:var(--seal);text-transform:uppercase}
+.kicker-sub{font:10px/1.6 var(--mono);letter-spacing:.14em;color:var(--ink3)}
+.hero-line{display:flex;align-items:flex-start;gap:26px;flex-wrap:wrap}
+.hero-title{
+  font:700 clamp(40px,8.2cqw,86px)/1.02 var(--serif);letter-spacing:.01em;margin:0;
+  display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+}
+.hero-title em{font:400 clamp(14px,2cqw,17px)/1 var(--mono);font-style:normal;letter-spacing:.14em;color:var(--ink3)}
+.hero-title em b{color:var(--seal);font-weight:600}
+.hero-seal{
+  margin-left:auto;flex:none;align-self:flex-start;
+  width:58px;height:58px;border:2px solid var(--seal);outline:1px solid var(--seal);outline-offset:3px;
+  color:var(--seal);display:grid;place-items:center;border-radius:2px;transform:rotate(3deg);
+  writing-mode:vertical-rl;font:700 17px/1.16 var(--serif);letter-spacing:.18em;
+  opacity:.85;user-select:none;
+}
+.hero-desc{color:var(--ink2);font-size:13.5px;line-height:1.85;margin:14px 0 4px;max-width:780px}
+.hero-desc .dim{color:var(--ink3)}
+/* stats 台账 */
+.ledger{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 26px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.stat{padding-right:26px;border-right:1px solid var(--line-soft)}
+.stat:last-child{border-right:0;padding-right:0}
+.stat-l{font:600 9px/1 var(--mono);letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;margin-bottom:7px}
+.stat-n{font:600 23px/1 var(--serif);letter-spacing:.02em;white-space:nowrap}
+.stat-n small{font:10px/1 var(--mono);color:var(--ink3);letter-spacing:.06em;margin-left:5px;font-weight:400}
+
+/* ============================================================
+   5. Explorer — 馆藏构成
+   ============================================================ */
+.explorer{margin:26px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font:700 19px/1.2 var(--serif);letter-spacing:.06em;margin:0;display:flex;align-items:baseline;gap:12px}
+.sec-head h2 .lat{font:600 9px/1 var(--mono);letter-spacing:.28em;color:var(--ink3);text-transform:uppercase}
+.sec-head .note{font:10.5px/1.5 var(--mono);color:var(--ink3);letter-spacing:.04em}
+.sec-collapse{display:none;border:1px solid var(--line-strong);background:none;border-radius:2px;
+  font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--ink2);padding:7px 12px;cursor:pointer}
+.explorer-body{display:block}
+.explorer.collapsed .explorer-body{display:none}
+
+/* 注记 */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px;margin-bottom:18px}
+.note{border-top:1.5px solid var(--line-strong);padding:11px 2px 2px;position:relative;min-width:0}
+.note-h{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+.note-n{font:700 14px/1 var(--serif);color:var(--seal)}
+.note-t{font:600 10px/1 var(--mono);letter-spacing:.2em;color:var(--ink2);text-transform:uppercase}
+.note-b{font:12.5px/1.85 var(--sans);color:var(--ink2)}
+.note-b b{color:var(--ink);font-weight:600}
+
+/* 面板 */
+.panels{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:15px 17px 12px;min-width:0;position:relative;
+}
+.panel.s5{grid-column:span 5}.panel.s7{grid-column:span 7}.panel.s12{grid-column:span 12}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;flex-wrap:wrap}
+.panel-h h3{font:600 15px/1.3 var(--serif);letter-spacing:.08em;margin:0;display:flex;align-items:baseline;gap:9px}
+.panel-h h3 .lat{font:600 8.5px/1 var(--mono);letter-spacing:.26em;color:var(--ink3);text-transform:uppercase}
+.panel-h .ph-note{font:10px/1.5 var(--mono);color:var(--ink3);letter-spacing:.04em}
+
+/* seg：纸质印章选 */
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden;background:var(--canvas)}
+.seg button{
+  appearance:none;border:0;background:none;cursor:pointer;
+  font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--ink3);
+  padding:7px 11px;transition:background .15s,color .15s;
+}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--card)}
+.seg button b{font-weight:600;opacity:.62;margin-left:3px}
+.seg button.on b{opacity:.9}
+
+/* 条形（馆藏构成） */
 .bars{display:flex;flex-direction:column;gap:1px}
+.bar-col{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bars-two{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
 .bar-row{
-  display:grid;grid-template-columns:96px 1fr 44px;gap:12px;align-items:center;
-  background:none;border:0;color:inherit;padding:5px 8px;border-radius:8px;cursor:pointer;
-  text-align:left;font-size:13px;transition:background .15s;
+  display:grid;grid-template-columns:104px 1fr 38px;gap:10px;align-items:center;
+  appearance:none;border:0;background:none;text-align:left;cursor:pointer;
+  padding:4px 7px;border-radius:2px;transition:background .14s;
 }
-.bars-two[data-dim="director"] .bar-row{grid-template-columns:156px 1fr 44px}
-.bars[data-dim="country"] .bar-row{grid-template-columns:110px 1fr 44px}
-.bar-row:hover{background:rgba(255,255,255,.045)}
-.bar-row .lbl{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
-.bar-row .track{height:9px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden}
-.bar-row .fill{display:block;height:100%;border-radius:6px;
-  background:linear-gradient(90deg,rgba(224,180,106,.32),rgba(224,180,106,.85));
-  transition:width calc(400ms * var(--site-motion,1)) cubic-bezier(.2,.7,.3,1)}
-.bar-row .num{font-size:11.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.bar-row.active{background:rgba(224,180,106,.07)}
-.bar-row.active .lbl{color:var(--gold-l);font-weight:600}
-.bar-row.active .fill{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
-.bar-row.zero{opacity:.32}
+.bars-two[data-dim="director"] .bar-row{grid-template-columns:150px 1fr 38px}
+.bar-row:hover{background:var(--well)}
+.bar-row .lbl{font:12px/1.4 var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .track{height:7px;position:relative}
+.bar-row .fill{
+  display:block;height:100%;border-radius:1px;
+  background:repeating-linear-gradient(-55deg,var(--seal) 0 2.4px,rgba(90,107,47,.25) 2.4px 4.6px);
+  transition:width .4s cubic-bezier(.2,.7,.3,1),background .15s;
+}
+.bar-row .num{font:11px/1 var(--mono);color:var(--ink3);text-align:right}
+.bar-row:hover .lbl{color:var(--ink)}
+.bar-row.active{background:var(--well)}
+.bar-row.active .lbl{color:var(--seal);font-weight:600}
+.bar-row.active .fill{background:var(--seal)}
+.bar-row.zero{opacity:.34}
 
-.decades{display:flex;gap:6px;align-items:flex-end;height:342px;padding:6px 2px 0}
+/* 年代柱状 */
+.decades{display:flex;align-items:flex-end;gap:4px;height:218px;padding:4px 2px 0;overflow:hidden;
+  background:repeating-linear-gradient(to top,transparent 0 53px,var(--line-soft) 53px 54px);}
 .dec-col{
-  flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;
-  background:none;border:0;color:var(--muted);cursor:pointer;padding:0 1px 2px;border-radius:6px;transition:opacity .2s;
+  appearance:none;border:0;background:none;cursor:pointer;flex:1;min-width:0;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;
+  padding:0 1px 2px;border-radius:2px;color:var(--ink3);
 }
-.dec-col:hover{background:rgba(255,255,255,.035)}
-.dec-col .v{font-size:10px;font-variant-numeric:tabular-nums;min-height:13px;line-height:1}
-.dec-col .col{width:100%;max-width:36px;border-radius:3px 3px 0 0;min-height:2px;
-  background:linear-gradient(180deg,rgba(224,180,106,.85),rgba(140,105,50,.28));
-  transition:height calc(400ms * var(--site-motion,1)) cubic-bezier(.2,.7,.3,1)}
-.dec-col .x{font-size:9px;letter-spacing:.02em;color:var(--muted);line-height:1}
-.dec-col.active{color:var(--gold-l)}
-.dec-col.active .col{background:linear-gradient(180deg,var(--gold-l),var(--gold))}
-.dec-col.active .x{color:var(--gold)}
+.dec-col:hover{background:var(--line-soft)}
+.dec-col .v{font:9.5px/1 var(--mono);min-height:12px;color:var(--ink3)}
+.dec-col .col{width:100%;max-width:30px;min-height:2px;border-radius:1px 1px 0 0;
+  background:var(--ink2);opacity:.55;
+  transition:height .4s cubic-bezier(.2,.7,.3,1)}
+.dec-col .x{font:9px/1 var(--mono);letter-spacing:.02em;color:var(--ink3)}
+.dec-col.active .col{background:var(--seal);opacity:1}
+.dec-col.active .v,.dec-col.active .x{color:var(--seal)}
+.decades.years{gap:1px}
+.decades.years .col{max-width:none;border-radius:1px 1px 0 0}
+.decades.years .x{font-size:7.5px}
 
-/* ---------- toolbar ---------- */
+/* ============================================================
+   6. Toolbar — 检索台（sticky）
+   ============================================================ */
 .toolbar{
-  position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-  margin:0 -28px;padding:13px 28px;background:rgba(10,11,15,.88);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+  margin:18px -32px 0;padding:11px 32px;
+  background:var(--canvas);border-bottom:1px solid var(--line-strong);border-top:1px solid var(--line);
+  box-shadow:0 6px 18px -12px rgba(25,27,21,.3);
 }
-.toolbar input[type=search]{
-  flex:1 1 220px;min-width:180px;background:var(--panel2);border:1px solid var(--line);color:var(--text);
-  border-radius:9px;padding:9px 13px;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;
-}
-.toolbar input[type=search]:focus{border-color:rgba(224,180,106,.5);box-shadow:0 0 0 3px rgba(224,180,106,.09)}
-.toolbar input::placeholder{color:#6f7480}
+.search{display:flex;align-items:center;gap:9px;flex:1 1 240px;min-width:190px;
+  border-bottom:2px solid var(--ink);padding:7px 1px;transition:border-color .15s;min-width:0}
+.search:focus-within{border-color:var(--seal)}
+.search .ico{color:var(--ink3);flex:none;display:grid;place-items:center}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:13px/1.4 var(--sans);color:var(--ink);padding:0}
+.search input::placeholder{font:11px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink3)}
 .toolbar select{
-  background:var(--panel2);border:1px solid var(--line);color:#cfccc5;border-radius:9px;
-  padding:9px 10px;font-size:12.5px;outline:none;max-width:210px;cursor:pointer;
+  appearance:none;background:var(--card);border:1px solid var(--line-strong);border-radius:2px;
+  font:11.5px/1.2 var(--mono);color:var(--ink2);padding:8px 24px 8px 10px;max-width:190px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237d7461'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;
 }
-.toolbar select:hover{border-color:rgba(255,255,255,.16)}
+.toolbar select:hover{border-color:var(--ink3)}
 .btn{
-  background:transparent;border:1px solid rgba(224,180,106,.38);color:var(--gold);border-radius:9px;
-  padding:9px 16px;font-size:12.5px;cursor:pointer;transition:background .15s;
+  appearance:none;border-radius:2px;cursor:pointer;
+  font:600 11.5px/1 var(--mono);letter-spacing:.12em;padding:9px 15px;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
 }
-.btn:hover{background:rgba(224,180,106,.09)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 0}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn-seal{background:var(--seal);border:1px solid var(--seal);color:#fff}
+.btn-seal:hover{background:var(--seal-deep);border-color:var(--seal-deep)}
+.btn-line{background:none;border:1px solid var(--line-strong);color:var(--ink)}
+.btn-line:hover{background:var(--well)}
+.btn-text{background:none;border:0;color:var(--seal);padding:4px 2px;letter-spacing:.08em;
+  border-bottom:1px solid transparent}
+.btn-text:hover{border-bottom-color:var(--seal)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 0;min-height:0}
 .chip{
-  background:rgba(224,180,106,.08);border:1px solid rgba(224,180,106,.28);color:#ddc9a3;
-  padding:5px 11px;border-radius:99px;font-size:12px;cursor:pointer;transition:background .15s;
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line-strong);border-left:2px solid var(--seal);
+  border-radius:2px;padding:5px 9px;font:10.5px/1.3 var(--mono);letter-spacing:.04em;color:var(--ink2);
+  transition:background .14s;
 }
-.chip:hover{background:rgba(224,180,106,.16)}
-.chip span{color:var(--gold);margin-left:3px}
-.result-line{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px 2px;color:var(--muted);font-size:12.5px}
-.result-line #count{color:var(--text);font-weight:600;letter-spacing:.03em}
-.hint{font-size:11.5px;color:#767b87}
+.chip:hover{background:var(--well);color:var(--ink)}
+.chip .x{color:var(--seal);font-weight:600}
+.result-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:16px 1px 4px;color:var(--ink3);font:10.5px/1.5 var(--mono);letter-spacing:.05em;flex-wrap:wrap}
+.result-line #count b{color:var(--ink);font-weight:600}
+.scope-note{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid var(--seal);border-radius:2px;
+  color:var(--seal);font:600 9px/1.5 var(--mono);letter-spacing:.08em;vertical-align:1px;white-space:nowrap}
 
-/* ---------- grid ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:calc(18px * var(--site-space,1));padding:20px 0 70px}
+/* ============================================================
+   7. 档案卡 Grid
+   ============================================================ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px;padding:14px 0 60px}
 .card{
-  background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--site-radius) * .85);overflow:hidden;cursor:pointer;
-  display:flex;flex-direction:column;transition:transform calc(180ms * var(--site-motion,1)) ease,border-color calc(180ms * var(--site-motion,1)),box-shadow calc(180ms * var(--site-motion,1));
-  outline:none;
+  background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;
+  display:flex;flex-direction:column;cursor:pointer;position:relative;min-width:0;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
-.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:rgba(224,180,106,.45);box-shadow:0 14px 30px rgba(0,0,0,.42)}
-.poster{position:relative;aspect-ratio:2/3;background:linear-gradient(165deg,#1c1f27,#101218);overflow:hidden}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.poster.noimg{display:flex;align-items:center;justify-content:center}
-.poster.noimg::after{content:"暂无海报";font-size:11px;color:#5f6470;letter-spacing:.15em}
-.rank{
-  position:absolute;top:8px;left:8px;font-size:10.5px;color:var(--gold-l);font-variant-numeric:tabular-nums;
-  background:rgba(6,7,10,.72);border:1px solid rgba(224,180,106,.3);padding:2px 7px;border-radius:99px;
-  backdrop-filter:blur(3px);
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-card)}
+.card-no{display:flex;align-items:baseline;gap:8px;padding:7px 10px 6px;border-bottom:1px solid var(--line-soft)}
+.card-no .no{font:600 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--seal);white-space:nowrap;
+  min-width:0;overflow:hidden;text-overflow:ellipsis}
+.card-no .yr{font:9.5px/1 var(--mono);letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
+.card-no .ldr{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-2px);opacity:.55}
+.mount{position:relative;aspect-ratio:2/3;background:var(--well);overflow:hidden}
+.mount img{width:100%;height:100%;object-fit:cover;filter:saturate(.96);transition:filter .2s}
+.card:hover .mount img{filter:saturate(1.04)}
+/* 裁切角标 */
+.crop{position:absolute;width:8px;height:8px;border:1px solid rgba(255,255,255,.62);pointer-events:none;z-index:1}
+.crop.tl{top:5px;left:5px;border-right:0;border-bottom:0}
+.crop.tr{top:5px;right:5px;border-left:0;border-bottom:0}
+.crop.bl{bottom:5px;left:5px;border-right:0;border-top:0}
+.crop.br{bottom:5px;right:5px;border-left:0;border-top:0}
+.mount.noimg::after{content:"暂无海报";position:absolute;inset:0;display:grid;place-items:center;
+  font:10px/1 var(--mono);letter-spacing:.3em;color:var(--ink3)}
+/* 看过按钮 */
+.watch-tgl{
+  position:absolute;right:7px;bottom:7px;z-index:3;cursor:pointer;
+  background:rgba(20,22,16,.64);border:1px solid rgba(255,255,255,.6);color:#f4f4ee;
+  font:600 9.5px/1 var(--mono);letter-spacing:.1em;padding:5px 7px;border-radius:2px;
+  backdrop-filter:blur(2px);transition:background .15s,color .15s;
 }
-.card-body{padding:10px 11px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card-title{
-  margin:0;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.01em;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;
+.watch-tgl:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+.card.watched .watch-tgl{background:var(--seal);border-color:var(--seal);color:#fff}
+/* 已看大印 */
+.stamp{
+  position:absolute;top:9px;right:9px;z-index:2;pointer-events:none;
+  display:grid;place-items:center;width:30px;padding:6px 0;
+  border:1.6px solid var(--seal);outline:1px solid var(--seal);outline-offset:2px;border-radius:2px;
+  writing-mode:vertical-rl;font:700 12.5px/1.12 var(--serif);letter-spacing:.22em;color:var(--seal);
+  transform:rotate(7deg);background:rgba(255,255,255,.94);
+  box-shadow:0 2px 10px rgba(25,27,21,.28);
 }
-.card-meta{font-size:11px;color:var(--muted);line-height:1.5;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:auto;padding-top:4px}
-.tag{font-size:10px;color:#cfc5b0;background:rgba(224,180,106,.07);border:1px solid rgba(224,180,106,.16);padding:1px 6px;border-radius:99px}
-.rate{margin-left:auto;font-size:11px;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
-.empty{padding:60px 0 100px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
-/* ---------- watched state ---------- */
-.watch-btn{
-  position:absolute;top:8px;right:8px;z-index:2;background:rgba(6,7,10,.74);
-  border:1px solid rgba(224,180,106,.32);color:#dcd2bc;border-radius:99px;
-  padding:3px 8px;font-size:10px;line-height:1.25;cursor:pointer;backdrop-filter:blur(3px);
-  transition:background .15s,color .15s,border-color .15s;
+.stamp.fresh{animation:stampIn .34s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes stampIn{
+  0%{transform:scale(2.1) rotate(7deg);opacity:0}
+  62%{transform:scale(.92) rotate(7deg);opacity:1}
+  100%{transform:scale(1) rotate(7deg);opacity:1}
 }
-.watch-btn:hover{background:rgba(224,180,106,.2);color:var(--gold-l)}
-.card.watched{border-color:rgba(224,180,106,.34)}
-.card.watched .poster img{filter:grayscale(.62) brightness(.6)}
-.card.watched .card-title{color:#b9b6ae}
-.card.watched .watch-btn{background:var(--site-accent);border-color:var(--site-accent);color:var(--site-on-accent);font-weight:600}
-#status-seg button b{font-weight:600;opacity:.72;margin-left:2px;font-variant-numeric:tabular-nums}
-#status-seg button.on b{opacity:1}
-.modal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.modal-watch{
-  display:inline-block;border:1px solid rgba(224,180,106,.4);background:transparent;color:var(--gold);
-  padding:9px 16px;border-radius:10px;font-size:12.5px;cursor:pointer;transition:background .15s;
-}
-.modal-watch:hover{background:rgba(224,180,106,.1)}
-.modal-watch.on{background:var(--site-accent);border-color:var(--site-accent);color:var(--site-on-accent);font-weight:600}
-.toast{
-  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;
-  transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
-  display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);
-  background:#1b1f28;border:1px solid rgba(224,180,106,.35);color:var(--text);
-  padding:10px 16px;border-radius:99px;font-size:12.5px;box-shadow:0 18px 40px rgba(0,0,0,.5);
-  transition:opacity .2s,transform .2s;
-}
-.toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
-.toast button{background:none;border:0;color:var(--gold);font-size:12.5px;cursor:pointer;padding:0 2px}
-/* ---------- catalog bar ---------- */
-.catalog-bar{display:flex;align-items:center;gap:10px;margin:-10px 0 22px;flex-wrap:wrap}
-.catalog-chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#cfc6b4;
-  border:1px solid rgba(224,180,106,.25);background:rgba(224,180,106,.06);border-radius:999px;padding:5px 12px}
-.catalog-chip b{color:var(--gold);font-weight:600}
-.catalog-select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 10px;font-size:12.5px;cursor:pointer}
-/* ---------- account / auth ---------- */
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.account-btn{background:transparent;border:1px solid rgba(224,180,106,.4);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;transition:background .15s}
-.account-btn:hover{background:rgba(224,180,106,.1)}
-.account-btn.ghost{border-color:var(--line);color:var(--muted)}
-.acct-name{font-size:13px;font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct-prog{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.acct-prog b{color:var(--gold)}
-.auth-panel{max-width:420px}
-.auth-head{text-align:center;margin-bottom:16px}
-.auth-head img{width:64px;height:64px;border-radius:14px;margin-bottom:10px}
-.auth-head h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:24px;margin:0 0 6px;font-weight:600}
-.auth-head p{color:var(--muted);font-size:12px;margin:0}
-.auth-tabs{width:100%;display:flex;margin-bottom:16px}
-.auth-tabs button{flex:1;font-size:12.5px;padding:8px 10px}
-#auth-form label{display:block;font-size:12px;color:var(--muted);margin-bottom:12px}
-#auth-form input{width:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font-size:15px;outline:none}
-#auth-form input:focus{border-color:rgba(224,180,106,.55);box-shadow:0 0 0 3px rgba(224,180,106,.08)}
-.confirm-row{display:none}
-#auth-form.auth-mode-register .confirm-row{display:block}
-.auth-submit{width:100%;background:var(--gold);border:0;color:var(--site-on-accent);font-weight:600;border-radius:10px;padding:12px;font-size:14px;cursor:pointer;margin-top:4px}
-.auth-submit:disabled{opacity:.6;cursor:wait}
-.auth-err{color:#e88b7a;font-size:12px;min-height:16px;margin:10px 0 0;text-align:center}
-.auth-note{color:#6f7480;font-size:11px;line-height:1.6;margin:14px 0 0;text-align:center}
-/* ---------- douban import ---------- */
-.import-panel{max-width:480px}
-.import-label{display:block;font-size:12px;color:var(--muted);margin-bottom:12px}
-.import-label input{width:100%;margin-top:6px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font-size:15px;outline:none}
-.import-label input:focus{border-color:rgba(224,180,106,.55);box-shadow:0 0 0 3px rgba(224,180,106,.08)}
-.import-progress{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin:4px 0 14px}
-.import-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(224,180,106,.45),var(--gold));border-radius:99px;transition:width .25s}
-.import-status{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0 0 14px}
-.import-list{list-style:none;margin:0 0 18px;padding:0;max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:10px}
-.import-list li{display:flex;gap:8px;align-items:baseline;padding:7px 11px;font-size:12.5px;border-bottom:1px solid var(--line)}
-.import-list li:last-child{border-bottom:0}
-.import-list .rank{color:var(--gold);font-size:10.5px;font-variant-numeric:tabular-nums;min-width:38px}
-.import-list .more{color:var(--muted);font-size:11.5px}
-.import-hidden{border:1px solid rgba(224,180,106,.22);background:rgba(224,180,106,.04);border-radius:10px;padding:12px;margin:0 0 16px}
-.import-hidden-h{font-size:12px;color:#cfc6b4;line-height:1.7;margin:0 0 8px}
-.import-hidden-list{display:grid;gap:2px;max-height:190px;overflow:auto}
-.import-hidden-item{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:4px 6px;border-radius:6px;cursor:pointer}
-.import-hidden-item:hover{background:rgba(255,255,255,.04)}
-.import-hidden-item input{accent-color:var(--gold);margin:0;flex:none}
-.import-hidden-item .rank{color:var(--gold);font-size:10.5px;min-width:38px;font-variant-numeric:tabular-nums}
-.import-hidden-item.done{opacity:.55;cursor:default}
-@media(max-width:640px){
-  .hero-top{flex-direction:column}
-  .account{justify-content:flex-start}
-}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
-}
+.card.watched .mount img{filter:saturate(.5) sepia(.16) brightness(.9)}
+.card.watched{border-color:var(--line-strong)}
+.card-body{padding:9px 11px 10px;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.card-title{margin:0;font:600 14px/1.42 var(--serif);letter-spacing:.01em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.84em}
+.card.watched .card-title{color:var(--ink2)}
+.card-meta{font:11px/1.5 var(--sans);color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-foot{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.tag{font:9.5px/1 var(--mono);letter-spacing:.05em;color:var(--ink2);
+  border:1px solid var(--line);border-radius:2px;padding:3px 5px;white-space:nowrap}
+.rate{margin-left:auto;font:600 11px/1 var(--mono);color:var(--brass);white-space:nowrap}
+.rate .star{margin-right:2px}
+/* 全站检索：搜索卡片所属片单徽标 */
+.card-cats{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-width:0}
+.cat-badge{font:600 8.5px/1 var(--mono);letter-spacing:.02em;color:var(--seal);
+  border:1px solid var(--line-strong);border-radius:2px;padding:3px 4px;background:var(--card);
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.cat-more{font:600 8.5px/1.5 var(--mono);letter-spacing:.04em;color:var(--ink3);padding:0 2px}
 
+/* 空档案盒 */
+.empty{padding:64px 20px 90px;text-align:center;color:var(--ink2)}
+.empty svg{margin:0 auto 18px;display:block;opacity:.85}
+.empty h3{font:700 19px/1.4 var(--serif);letter-spacing:.08em;margin:0 0 8px;color:var(--ink)}
+.empty p{font:12.5px/1.9 var(--sans);color:var(--ink3);margin:0 auto 18px;max-width:420px}
 
-/* ---------- modal ---------- */
+/* ============================================================
+   8. Footer — 版权页
+   ============================================================ */
+.colophon{margin-top:8px;border-top:3px solid var(--ink);position:relative;padding:18px 0 44px;color:var(--ink3)}
+.colophon::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--ink)}
+.colophon{position:relative}
+.colo-grid{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.colo-p{font:11.5px/1.9 var(--sans);margin:6px 0 0;max-width:560px}
+.colo-mark{font:600 9.5px/1.6 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+.colo-col{min-width:0}
+
+/* ============================================================
+   8.5 个人空间 Profile
+   ============================================================ */
+body.profile-on .hero,body.profile-on .vol-tabs{display:none}
+.prof-band{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:30px 0 20px;border-bottom:1px solid var(--line)}
+.prof-id{display:flex;align-items:center;gap:16px;min-width:0}
+.prof-seal{width:58px;height:58px;flex:none;background:var(--seal);color:var(--card);display:grid;place-items:center;border-radius:2px;font:700 30px/1 var(--serif);box-shadow:inset 0 0 0 2px var(--card)}
+.prof-kicker{font:600 9.5px/1.5 var(--mono);letter-spacing:.26em;color:var(--seal);text-transform:uppercase;margin-bottom:3px}
+.prof-name{font:700 clamp(26px,4.2cqw,38px)/1.15 var(--serif);letter-spacing:.05em;margin:0 0 4px}
+.prof-sub{font:10.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--ink3)}
+.prof-mile{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+.prof-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mile{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+.mile-stamp{display:grid;place-items:center;width:34px;height:58px;padding:0;border:1.5px solid var(--seal);outline:1px solid var(--seal);outline-offset:2px;border-radius:2px;writing-mode:vertical-rl;font:700 12px/1.1 var(--serif);letter-spacing:.18em;color:var(--seal);transform:rotate(3deg);background:var(--card)}
+.mile.off .mile-stamp{border:1.5px dashed var(--line-strong);outline:0;color:var(--ink3);opacity:.75}
+.mile-cap{font:9px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink3);text-align:center;white-space:nowrap}
+.mile.on .mile-cap{color:var(--seal)}
+.prof-total{display:grid;grid-template-columns:290px 1fr;gap:12px 34px;padding:10px 2px 4px;align-items:start}
+.big-n{display:flex;align-items:baseline;gap:9px;font:700 46px/1 var(--serif);letter-spacing:.01em}
+.big-n span{font:11px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink3);font-weight:400}
+.big-bar{height:10px;background:var(--line-soft);border:1px solid var(--line);border-radius:2px;padding:1px;margin:10px 0 7px}
+.big-bar i{display:block;height:100%;border-radius:1px;background:repeating-linear-gradient(-55deg,var(--seal) 0 2.4px,rgba(90,107,47,.25) 2.4px 4.6px);transition:width .4s cubic-bezier(.2,.7,.3,1)}
+.big-cap{font:10px/1.7 var(--mono);color:var(--ink3);letter-spacing:.04em}
+.prof-cats{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+.pcat{display:grid;grid-template-columns:28px minmax(96px,1fr) 76px 66px;align-items:center;gap:8px;padding:6px 8px;border:0;background:none;text-align:left;cursor:pointer;border-radius:2px;min-width:0}
+.pcat:hover{background:var(--well)}
+.pcat .k{font:9px/1 var(--mono);letter-spacing:.08em;color:var(--ink3)}
+.pcat .n{font:600 12.5px/1.4 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcat:hover .n{color:var(--seal)}
+.pcat .t{height:6px;background:var(--line-soft);position:relative;border-radius:1px}
+.pcat .t i{position:absolute;inset:0 right:auto;border-radius:1px;background:var(--seal)}
+.pcat .c{font:9.5px/1 var(--mono);color:var(--ink3);text-align:right;white-space:nowrap}
+/* 观影日志时间线 */
+.timeline{display:flex;flex-direction:column;padding:2px 0 0}
+.tgroup + .tgroup{margin-top:6px}
+.tg-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 2px 5px;border-bottom:1px solid var(--line-soft)}
+.tg-m{font:600 9.5px/1 var(--mono);letter-spacing:.18em;color:var(--seal)}
+.tg-c{font:9px/1 var(--mono);color:var(--ink3);letter-spacing:.06em}
+.tentry{display:grid;grid-template-columns:12px 44px minmax(0,1fr) 64px;gap:9px;align-items:start;border:0;background:none;text-align:left;padding:7px 2px 7px 0;cursor:pointer;min-width:0}
+.tentry:hover{background:var(--well)}
+.te-rail{position:relative;align-self:stretch;min-height:28px}
+.te-rail::before{content:"";position:absolute;left:5px;top:-7px;bottom:-7px;border-left:1px solid var(--line-strong);opacity:.5}
+.te-dot{position:absolute;left:2px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--seal);opacity:.85}
+.te-date{font:600 10px/1.7 var(--mono);color:var(--ink3);letter-spacing:.04em;white-space:nowrap}
+.te-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.te-title{font:600 12.5px/1.45 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tentry:hover .te-title{color:var(--seal)}
+.te-meta{font:10px/1.5 var(--mono);color:var(--ink3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  font:9.5px/1.7 var(--mono);color:var(--ink3);text-align:right;white-space:nowrap;letter-spacing:.04em}
+.te-side-rate{color:var(--brass);font-weight:600}
+.prof-empty{padding:22px 4px;font:12px/1.8 var(--sans);color:var(--ink3)}
+.prof-grid{padding-bottom:4px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+.notes.one{grid-template-columns:1fr;margin-bottom:0;gap:0}
+.notes.one .note{border-top:0;border-left:1.5px solid var(--line-strong);padding:2px 0 2px 12px;margin-bottom:14px}
+.notes.one .note:last-child{margin-bottom:0}
+.acct-name[data-profile]{cursor:pointer}
+.acct-name[data-profile]:hover{color:var(--seal)}
+.bar-row.plain{cursor:default}
+.bar-row.plain:hover{background:none}
+
+/* ============================================================
+   9. Modal 弹层
+   ============================================================ */
 .modal{position:fixed;inset:0;z-index:100;display:none}
-.modal.open{display:block}
-.modal-mask{position:absolute;inset:0;background:rgba(3,4,7,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal.open{display:grid;place-items:center;padding:22px}
+.modal-mask{position:absolute;inset:0;background:rgba(18,20,14,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .modal-panel{
-  position:relative;max-width:780px;margin:6vh auto;background:#12141b;border:1px solid rgba(255,255,255,.1);
-  border-radius:calc(var(--site-radius) * 1.3);padding:26px;box-shadow:0 42px 90px rgba(0,0,0,.65);max-height:88vh;overflow:auto;
+  position:relative;width:100%;max-width:780px;max-height:88vh;overflow:auto;
+  background:var(--card);border:1px solid var(--line-strong);border-radius:3px;
+  box-shadow:var(--shadow-modal);
+  animation:panelIn .22s cubic-bezier(.2,.8,.3,1);
 }
+@keyframes panelIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-panel::before{content:"";position:absolute;inset:5px;border:1px solid var(--line-soft);pointer-events:none;border-radius:1px}
 .modal-x{
-  position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
-  background:rgba(255,255,255,.03);color:var(--muted);font-size:19px;line-height:1;cursor:pointer;
+  position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--card);border-radius:2px;
+  font:15px/1 var(--sans);color:var(--ink3);
 }
-.modal-x:hover{color:var(--text);background:rgba(255,255,255,.07)}
-.modal-grid{display:grid;grid-template-columns:225px 1fr;gap:26px}
-.modal-poster img{width:100%;border-radius:10px;display:block;background:#0d0f14}
-.modal-info h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:25px;line-height:1.35;margin:10px 0 8px;font-weight:600}
-.modal-kicker{font-size:10.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-.modal-meta{color:var(--muted);font-size:12.5px;margin-bottom:4px}
-.modal-rate{color:var(--gold);font-size:15px;font-weight:600;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.modal-rate span{color:var(--muted);font-size:11.5px;font-weight:400;margin-left:8px}
-.modal-dl{display:grid;grid-template-columns:60px 1fr;gap:9px 14px;font-size:12.5px;line-height:1.65;margin:16px 0 20px}
-.modal-dl dt{color:var(--muted)}
-.modal-dl dd{margin:0;color:#d9d6cf}
-.modal-link{
-  display:inline-block;border:1px solid rgba(224,180,106,.4);color:var(--gold);
-  padding:9px 18px;border-radius:10px;font-size:12.5px;transition:background .15s;
+.modal-x:hover{color:var(--seal);border-color:var(--seal)}
+.rec-no{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font:600 9px/1.5 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);
+  border-bottom:1px solid var(--line);padding:14px 56px 11px 24px;flex-wrap:wrap;
 }
-.modal-link:hover{background:rgba(224,180,106,.1)}
+.rec-no b{color:var(--seal);font-weight:600}
+/* 档案详情 */
+.detail-grid{display:grid;grid-template-columns:236px 1fr;gap:28px;padding:22px 24px 26px}
+.detail-mount{position:relative;align-self:start}
+.detail-mount img{width:100%;border-radius:2px;background:var(--well);border:1px solid var(--line)}
+.detail-mount .stamp{width:38px;font-size:16px;top:auto;bottom:-10px;right:-8px;background:var(--card)}
+.detail-info{min-width:0}
+.detail-kicker{font:600 9.5px/1.6 var(--mono);letter-spacing:.24em;color:var(--seal);text-transform:uppercase}
+.detail-title{font:700 27px/1.3 var(--serif);letter-spacing:.015em;margin:8px 0 6px;overflow-wrap:anywhere}
+.detail-sub{font:11.5px/1.7 var(--mono);letter-spacing:.06em;color:var(--ink3)}
+.detail-rate{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
+.detail-rate b{font:700 20px/1 var(--mono);color:var(--brass)}
+.detail-rate span{font:10.5px/1 var(--mono);color:var(--ink3);letter-spacing:.05em}
+.fields{margin:16px 0 20px;display:flex;flex-direction:column;gap:9px}
+.field-row{display:flex;align-items:baseline;gap:10px;min-width:0}
+.field-row .k{flex:none;width:44px;font:600 9.5px/1.8 var(--mono);letter-spacing:.18em;color:var(--ink3)}
+.field-row .ldr{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px);opacity:.5;min-width:12px}
+.field-row .v{flex:0 1 auto;max-width:76%;font:12.5px/1.75 var(--sans);color:var(--ink2);text-align:right;overflow-wrap:anywhere}
+.detail-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stamp-btn{
+  appearance:none;cursor:pointer;background:none;border:1.5px solid var(--seal);color:var(--seal);
+  font:600 12px/1 var(--mono);letter-spacing:.14em;padding:11px 18px;border-radius:2px;
+  display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s,transform .1s;
+}
+.stamp-btn:hover{background:var(--seal);color:#fff}
+.stamp-btn:active{transform:scale(.97)}
+.stamp-btn.on{background:var(--seal);color:#fff}
+.stamp-btn.on::after{content:"✓";font-family:var(--sans)}
+.detail-note{font:10px/1.7 var(--mono);color:var(--ink3);margin-top:14px;letter-spacing:.03em}
+.detail-mount.noimg::after{content:"暂无海报";position:absolute;inset:0;display:grid;place-items:center;
+  font:10px/1 var(--mono);letter-spacing:.3em;color:var(--ink3)}
+.my-rating{display:flex;align-items:center;gap:9px;margin:9px 0 2px;flex-wrap:wrap}
+.my-rating .lbl{font:600 9.5px/1 var(--mono);letter-spacing:.18em;color:var(--ink3)}
+.my-rating-score{font:600 10px/1 var(--mono);color:var(--brass);letter-spacing:.04em}
+.my-rating-none{font:10px/1.5 var(--mono);color:var(--ink3)}
+.my-rating-edit{font-size:10px;padding:2px 0;letter-spacing:.06em}
+.stars{display:inline-flex;gap:2px;align-items:center}
+.star{position:relative;display:inline-block;font-family:var(--serif);line-height:1;color:var(--line-strong)}
+.my-rating .star{font-size:19px}
+.star .fg{position:absolute;left:0;top:0;bottom:0;overflow:hidden;color:var(--brass);white-space:nowrap}
+.detail-when{font:10px/1.6 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:3px}
+.my-comment{margin-top:14px;border-top:1px dashed var(--line-strong);padding-top:10px}
+.my-comment-h{font:600 9.5px/1 var(--mono);letter-spacing:.2em;color:var(--seal);text-transform:uppercase;margin-bottom:6px}
+.my-comment-b{margin:0;font:12.5px/1.85 var(--sans);color:var(--ink2);overflow-wrap:anywhere}
 
-/* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line);padding-top:22px;padding-bottom:calc(46px + env(safe-area-inset-bottom));color:#767b87;font-size:11.5px;line-height:1.8}
-.foot p{margin:4px 0}
-
-@media(max-width:1020px){
-  .insights{grid-template-columns:repeat(2,1fr)}
-  .panel,.panel.wide,.panel.full{grid-column:span 12}
-  .decades{height:240px}
+/* 记录弹层 */
+.rate-stars{display:flex;justify-content:center;gap:6px;padding:10px 0 4px}
+.star-cell{position:relative;display:inline-block;line-height:1;padding:4px 5px}
+.star-cell .star{font-size:40px;transition:transform .12s}
+@media (hover:hover){
+  .star-cell:hover .star{transform:scale(1.06)}
 }
-@media(max-width:760px){
+.star-half{position:absolute;top:0;bottom:0;width:50%;border:0;background:none;padding:0;cursor:pointer;z-index:2}
+.star-half.l{left:0}
+.star-half.r{right:0}
+.rate-film{font:600 15px/1.5 var(--serif);color:var(--ink);text-align:center;margin:2px 0 0;padding:0 8px}
+.rate-hint{text-align:center;font:10.5px/1.7 var(--mono);color:var(--ink3);letter-spacing:.03em;margin:0 0 12px;min-height:18px}
+.comment-toggle{display:flex;align-items:center;width:100%;margin:0;padding:8px 0;
+  font-size:10.5px;letter-spacing:.08em;text-align:left;border-top:1px dashed var(--line-strong)}
+.record-comment{margin-top:10px}
+.record-comment textarea{width:100%;min-height:86px;resize:vertical;background:var(--card);
+  border:1px solid var(--line-strong);border-radius:2px;padding:9px 10px;
+  font:12.5px/1.8 var(--sans);color:var(--ink);outline:none}
+.record-comment textarea:focus{border-color:var(--seal)}
+.record-comment-count{text-align:right;font:9.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:5px}
+.confirm-text{font:12.5px/1.9 var(--sans);color:var(--ink2);margin:0 0 16px}
+.sheet-actions .btn-line{flex:0 0 auto}
+
+/* 阅览证 / 导入记录 弹层通用 */
+.sheet{max-width:430px}
+.sheet-head{text-align:center;padding:28px 26px 4px}
+.sheet-seal{width:44px;height:44px;margin:0 auto 12px;background:var(--seal);color:var(--card);
+  display:grid;place-items:center;border-radius:2px;font:700 24px/1 var(--serif);box-shadow:inset 0 0 0 2px var(--card)}
+.sheet-head h2{font:700 24px/1.3 var(--serif);letter-spacing:.2em;margin:0 0 6px;text-indent:.2em}
+.sheet-head p{font:11px/1.8 var(--mono);color:var(--ink3);letter-spacing:.04em;margin:0}
+.sheet-head .auth-kicker{font:600 8.5px/1 var(--mono);letter-spacing:.32em;color:var(--seal);
+  text-transform:uppercase;margin:0 0 13px;text-indent:.16em}
+.sheet-tabs{display:flex;margin:20px 30px 0;background:var(--well)}
+.sheet-tabs button{flex:1;padding:10px 0;font-size:11px;letter-spacing:.2em;text-indent:.2em}
+.sheet-body{padding:8px 30px 26px}
+.auth-body{padding-top:20px}
+.auth-body .sheet-submit{margin-top:10px;padding:13px;letter-spacing:.3em;text-indent:.3em}
+.f-field{display:block;margin-bottom:15px}
+.f-field .flabel{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.22em;color:var(--ink3);margin-bottom:7px;text-transform:uppercase}
+.f-field input{
+  width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--ink3);
+  padding:8px 1px;font:14.5px/1.4 var(--sans);color:var(--ink);outline:none;
+  transition:border-color .15s;border-radius:0;
+}
+.f-field input:focus{border-color:var(--seal)}
+.f-field input::placeholder{color:var(--ink3);font-size:12px}
+.confirm-row{display:none}
+.register .confirm-row{display:block}
+.hero-desc .dim{color:var(--ink3)}
+.sheet-err{color:var(--seal);font:11.5px/1.6 var(--sans);min-height:18px;margin:6px 0 0;text-align:center}
+.sheet-submit{width:100%;margin-top:6px;padding:12px}
+.sheet-note{font:10px/1.8 var(--mono);color:var(--ink3);letter-spacing:.02em;text-align:center;margin:16px 0 0}
+
+/* 导入记录进度 + 结果 */
+.prog-track{height:8px;border:1px solid var(--line-strong);border-radius:2px;padding:1px;margin:6px 0 12px;background:var(--canvas)}
+.prog-track span{display:block;height:100%;width:0;border-radius:1px;
+  background:repeating-linear-gradient(-55deg,var(--seal) 0 3px,rgba(90,107,47,.28) 3px 6px);
+  transition:width .25s}
+.imp-status{font:11.5px/1.8 var(--mono);color:var(--ink2);letter-spacing:.03em;margin:0 0 14px}
+.imp-list{list-style:none;margin:0 0 14px;padding:0;max-height:200px;overflow:auto;
+  border:1px solid var(--line);border-radius:2px;background:var(--card)}
+.imp-list li{display:flex;gap:10px;align-items:baseline;padding:7px 11px;font:12.5px/1.5 var(--sans);border-bottom:1px solid var(--line-soft)}
+.imp-list li:last-child{border-bottom:0}
+.imp-list .rank{font:9px/1 var(--mono);color:var(--seal);min-width:62px;letter-spacing:.03em;white-space:nowrap}
+.imp-list .imp-date{margin-left:auto;font:9.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em}
+.imp-list .imp-stars{color:var(--brass);letter-spacing:.08em;margin-right:7px}
+.imp-list .imp-tag{color:var(--seal);border:1px solid var(--line-strong);border-radius:2px;
+  padding:2px 4px;margin-right:7px;font-size:9px;letter-spacing:.06em}
+.imp-list .more{color:var(--ink3);font-size:11px}
+.sheet-actions{display:flex;gap:10px;align-items:center}
+.sheet-actions .sheet-submit{flex:1;margin:0}
+
+/* toast 纸笺 */
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:130;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:14px;max-width:min(92vw,460px);
+  background:var(--card);border:1px solid var(--line-strong);border-left:3px solid var(--seal);
+  box-shadow:0 16px 40px rgba(25,27,21,.22);
+  padding:10px 15px;border-radius:2px;font:12px/1.6 var(--sans);
+  transition:opacity .22s,transform .22s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{appearance:none;background:none;border:0;border-bottom:1px solid var(--seal);
+  color:var(--seal);font:600 10.5px/1 var(--mono);letter-spacing:.08em;cursor:pointer;padding:2px 0;flex:none}
+
+/* ============================================================
+   12. 容器查询 —— 细桌面 / 平板 / 手机
+   ============================================================ */
+@container (max-width: 1020px){
+  .notes{grid-template-columns:repeat(2,1fr)}
+  .panel.s5,.panel.s7{grid-column:span 12}
+  .decades{height:210px}
+  .hero-seal{display:none}
+}
+@container (max-width: 760px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .mast-top{padding:16px 0 12px;align-items:center;flex-wrap:wrap;row-gap:10px}
+  .account.is-user{width:100%;justify-content:flex-start}
+  .acct-rule{width:88px}
+  .brand-tag{display:none}
+  .vol-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vol-tabs::-webkit-scrollbar{display:none}
+  .vol-group{flex:none}
+  .hero{padding:24px 0 18px}
+  .hero-seal{display:none}
+  .hero-desc{font-size:12.5px;margin-top:10px}
+  .ledger{gap:0 18px;row-gap:14px;margin-top:16px;padding-top:12px}
+  .stat{padding-right:18px}
+  .stat-n{font-size:19px}
+  .notes{grid-template-columns:1fr;gap:0}
+  .note{margin-bottom:12px}
   .bars-two{grid-template-columns:1fr;gap:0}
+  .bars-two[data-dim="director"] .bar-row{grid-template-columns:118px 1fr 38px}
+  .toolbar{margin:14px -18px 0;padding:10px 18px;gap:8px 10px}
+  .search{flex:1 1 100%}
+  .toolbar select{flex:1 1 calc(50% - 6px);max-width:none;min-width:0}
+  #reset{flex:0 0 auto}
+  .stat:nth-child(3){border-right:0}
+  .dec-col .x{font-size:8px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px;padding-top:12px}
+  .card-title{font-size:13px;min-height:2.84em}
+  .card-body{padding:8px 9px 9px}
+  .decades{height:180px}
+  .sec-collapse{display:inline-block}
+  .result-line{padding-top:12px}
+  .prof-band{gap:14px}
+  .prof-mile{margin-left:0;order:3;width:100%}
+  .prof-actions{order:2;margin-left:auto}
+  .prof-total{grid-template-columns:1fr}
+  .prof-cats{grid-template-columns:1fr}
+  .pcat{grid-template-columns:26px minmax(84px,1fr) 70px 62px;padding:6px 4px}
+  .prof-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .colo-grid{flex-direction:column}
 }
-@media(max-width:640px){
-  .wrap{padding:0 18px}
-  .hero{padding:60px 0 24px}
-  .insights{grid-template-columns:1fr}
-  .toolbar{margin:0 -18px;padding:11px 18px}
-  .toolbar select{max-width:none;flex:1 1 130px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
-  .modal-panel{margin:4vh 14px;padding:20px}
-  .modal-grid{grid-template-columns:1fr}
-  .modal-poster{max-width:190px}
-  .stats{gap:14px 30px}
+/* ============================================================
+   13. 弹层响应式（弹层位于 .app 容器之外，按视口断点）
+   ============================================================ */
+@media (max-width: 760px){
+  .modal.open{padding:12px}
+  .sheet-body{padding:6px 20px 22px}
+  .sheet-tabs{margin-left:20px;margin-right:20px}
+  .auth-body{padding:18px 20px 22px}
+  .detail-grid{grid-template-columns:104px minmax(0,1fr);column-gap:14px;row-gap:6px;
+    padding:16px 16px 20px;align-items:start}
+  .detail-info{display:contents}
+  .detail-mount{grid-column:1;grid-row:1 / span 6;max-width:none;align-self:start}
+  .detail-mount .stamp{width:28px;font-size:12px;top:6px;right:6px;bottom:auto;
+    background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(25,27,21,.22)}
+  .detail-kicker{grid-column:2;grid-row:1;font-size:9px;letter-spacing:.16em}
+  .detail-title{grid-column:2;grid-row:2;font-size:21px;margin:2px 0}
+  .detail-sub{grid-column:2;grid-row:3;font-size:10px;line-height:1.6}
+  .detail-rate{grid-column:2;grid-row:4;margin:3px 0 0}
+  .detail-rate b{font-size:17px}
+  .my-rating{grid-column:2;grid-row:5;margin:3px 0 0;gap:6px}
+  .my-rating .star{font-size:17px}
+  .star-cell .star{font-size:34px}
+  .detail-when{grid-column:2;grid-row:6;margin-top:1px}
+  .fields{grid-column:1/-1;grid-row:7;margin:12px 0 14px;gap:7px}
+  .field-row .v{max-width:70%}
+  .detail-actions{grid-column:1/-1;grid-row:8;gap:10px}
+  .detail-actions .stamp-btn{flex:1;justify-content:center;padding:11px 12px}
+  .detail-note{grid-column:1/-1;grid-row:9;margin-top:9px}
+  .my-comment{grid-column:1/-1;grid-row:10}
+  .star-cell .star{font-size:34px}
+  .rate-film{font-size:14px}
+  .comment-toggle{font-size:11px}
+  .record-comment textarea{font-size:16px;line-height:1.7;min-height:72px}
 }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div class="kicker" id="kicker">TSPDT · 1000 Greatest Films <span>2025 年 1 月版</span></div>
-      <div class="account" id="account">
-        <button type="button" class="account-btn" id="btn-auth">登录 / 注册</button>
+<div class="app" id="app">
+
+  <header class="mast wrap">
+    <div class="mast-rule"></div>
+    <div class="mast-top">
+      <div class="brand">
+        <span class="brand-word">
+          <span class="brand-cn">影卷</span>
+          <span class="brand-lat">Cinefold</span>
+        </span>
+        <span class="brand-tag mono">观影档案馆</span>
       </div>
+      <div class="account" id="account"></div>
     </div>
-    <h1>千部佳片<em id="hero-count">__TOTAL__ 部</em></h1>
-    <p class="sub">按豆列《TSPDT 1000 Greatest Films（2025年1月版）》整理的完整片库。浏览无需登录；登录后可以给每部电影标记「已看」，进度只属于你自己、可跨设备同步。数据抓取于 2026-11-27。</p>
-    <div class="catalog-bar" id="catalog-bar"></div>
-    <div class="stats">__STATS__</div>
-  </div>
-</header>
 
-<main class="wrap">
-  <section class="insights">__INSIGHTS__</section>
+    <nav class="vol-tabs" id="volTabs" aria-label="片单卷宗"></nav>
 
-  <section class="explorer" id="explorer">
-    <div class="panel full">
-      <div class="panel-h"><h2>类型</h2><span>点击条形筛选 · 再点取消</span></div>
-      <div class="bars-two" id="bars-genre" data-dim="genre"></div>
+    <div class="hero">
+      <div class="hero-kicker">
+        <span class="kicker-mono" id="heroKicker">卷壹 · 正典档案 — TSPDT 1000 GREATEST FILMS</span>
+        <span class="kicker-sub" id="heroKickerSub">2025 年 1 月版</span>
+      </div>
+      <div class="hero-line">
+        <h1 class="hero-title" id="heroTitle">TSPDT<em><b>__TOTAL__</b> 部</em></h1>
+        <span class="hero-seal" id="heroSeal" aria-hidden="true">正典</span>
+      </div>
+      <p class="hero-desc" id="heroDesc">TSPDT 1000 Greatest Films（2025 年 1 月版）完整片库。浏览无须登录；看过的影片可记为「看过」，只属于你、跨设备同步。</p>
+      <div class="ledger" id="stats">__STATS__</div>
     </div>
-    <div class="panel">
-      <div class="panel-h">
-        <h2>年代 / 年份</h2>
-        <div class="seg" id="time-seg">
-          <button type="button" data-view="decade" class="on">年代</button>
-          <button type="button" data-view="year">年份</button>
+  </header>
+
+  <main class="wrap" id="homeView">
+    <section class="explorer" id="explorer">
+      <div class="sec-head">
+        <h2>馆藏构成 <span class="lat">Collection Profile</span></h2>
+        <button class="sec-collapse" id="explorerToggle" type="button" aria-expanded="true">收起</button>
+      </div>
+      <div class="explorer-body" id="explorerBody">
+        <div class="notes" id="notes">__INSIGHTS__</div>
+        <div class="panels">
+          <div class="panel s12">
+            <div class="panel-h">
+              <h3>类型 <span class="lat">Genres</span></h3>
+              <span class="ph-note">点击条形筛选，再点取消</span>
+            </div>
+            <div class="bars-two" id="bars-genre" data-dim="genre"></div>
+          </div>
+          <div class="panel s5">
+            <div class="panel-h">
+              <h3>年代 <span class="lat">Decades</span></h3>
+              <div class="seg" id="time-seg">
+                <button type="button" data-view="decade" class="on">年代</button>
+                <button type="button" data-view="year">年份</button>
+              </div>
+            </div>
+            <div class="decades" id="bars-decade" data-dim="decade"></div>
+          </div>
+          <div class="panel s7">
+            <div class="panel-h">
+              <h3>国家 / 地区 <span class="lat">Countries</span></h3>
+              <span class="ph-note">Top 10 · 完整列表见检索台</span>
+            </div>
+            <div class="bars" id="bars-country" data-dim="country"></div>
+          </div>
+          <div class="panel s12">
+            <div class="panel-h">
+              <h3>导演 <span class="lat">Directors</span></h3>
+              <span class="ph-note">高频导演 Top 15 · 全部导演见检索台</span>
+            </div>
+            <div class="bars-two" id="bars-director" data-dim="director"></div>
+          </div>
         </div>
       </div>
-      <div class="decades" id="bars-decade" data-dim="decade"></div>
-    </div>
-    <div class="panel wide">
-      <div class="panel-h"><h2>国家 / 地区</h2><span>Top 10 · 完整列表见工具栏</span></div>
-      <div class="bars" id="bars-country" data-dim="country"></div>
-    </div>
-    <div class="panel full">
-      <div class="panel-h"><h2>导演</h2><span>高频导演 Top 15 · 全部导演见工具栏</span></div>
-      <div class="bars-two" id="bars-director" data-dim="director"></div>
-    </div>
-  </section>
+    </section>
 
-  <div class="toolbar">
-    <input id="q" type="search" placeholder="搜索片名 / 导演 / 演员 / 类型 / 年份…" autocomplete="off" spellcheck="false">
-    <div class="seg" id="status-seg" role="group" aria-label="观看状态">
-      <button type="button" data-status="unwatched" class="on">未看 <b id="n-unwatched">__TOTAL__</b></button>
-      <button type="button" data-status="watched">已看 <b id="n-watched">0</b></button>
-      <button type="button" data-status="all">全部</button>
+    <div class="toolbar">
+      <div class="search">
+        <span class="ico" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="4.4"/><path d="M9.4 9.4 13 13"/>
+          </svg>
+        </span>
+        <input id="q" type="search" placeholder="检索 片名 / 导演 / 演员 / 类型 / 年份" autocomplete="off" spellcheck="false" aria-label="检索片库">
+      </div>
+      <div class="seg" id="status-seg" role="group" aria-label="观看状态">
+        <button type="button" data-status="unwatched" class="on">未看<b id="n-unwatched">__TOTAL__</b></button>
+        <button type="button" data-status="watched">已看<b id="n-watched">0</b></button>
+        <button type="button" data-status="all">全部</button>
+      </div>
+      <select id="sel-year" aria-label="按年份筛选"></select>
+      <select id="sel-director" aria-label="按导演筛选"></select>
+      <select id="sel-country" aria-label="按国家筛选"></select>
+      <select id="sel-sort" aria-label="排序">
+        <option value="rank">按卷内名次</option>
+        <option value="year-desc">年份：新 → 旧</option>
+        <option value="year-asc">年份：旧 → 新</option>
+        <option value="rating">评分：高 → 低</option>
+        <option value="title">片名</option>
+      </select>
+      <button id="reset" class="btn btn-line" type="button">重置</button>
     </div>
-    <select id="sel-year" aria-label="按年份筛选"></select>
-    <select id="sel-director" aria-label="按导演筛选"></select>
-    <select id="sel-country" aria-label="按国家筛选"></select>
-    <select id="sel-sort" aria-label="排序">
-      <option value="rank">按 TSPDT 排名</option>
-      <option value="year-desc">年份：新 → 旧</option>
-      <option value="year-asc">年份：旧 → 新</option>
-      <option value="rating">评分：高 → 低</option>
-      <option value="title">片名</option>
-    </select>
-    <button id="reset" class="btn" type="button">重置</button>
-  </div>
 
-  <div class="chips" id="chips"></div>
-  <div class="result-line"><span id="count"></span><span class="hint">点击卡片查看详情 · 登录后可标记已看</span></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>没有符合当前筛选条件的影片。</div>
-</main>
+    <div class="chips" id="chips"></div>
+    <div class="result-line">
+      <span id="count"></span>
+      <span>点击卡片查阅档案</span>
+    </div>
 
-<footer class="wrap foot">
-  <p>数据来源：豆瓣豆列《TSPDT 1000 Greatest Films（2025年1月版）》与豆瓣电影条目；海报已本地化。</p>
-  <p>浏览无需登录；「已看」进度保存在云端账号中，不同设备登录同一账号即可同步。密码不会以明文保存。安装为 App 并首次联网加载后，片库与海报可离线浏览（离线时暂不能修改标记）。</p>
-</footer>
+    <div class="grid" id="grid"></div>
 
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <span id="toast-text"></span>
-  <button type="button" id="toast-undo">撤销</button>
+    <div class="empty" id="empty" hidden>
+      <svg width="120" height="86" viewBox="0 0 120 86" fill="none" stroke="var(--ink3)" stroke-width="1.3">
+        <path d="M14 30h92v44a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V30Z"/>
+        <path d="M14 30 22 12h76l8 18" stroke-dasharray="3 3"/>
+        <path d="M32 30v-8h44v8" />
+        <path d="M26 46h34M26 55h26M26 64h18" stroke="var(--seal)" stroke-width="1.6"/>
+        <circle cx="92" cy="56" r="9" stroke="var(--seal)"/>
+        <path d="M88 56h8M92 52v8" stroke="var(--seal)"/>
+      </svg>
+      <h3>档案盒是空的</h3>
+      <p id="empty-text">当前检索条件下没有影片。试试放宽筛选，或重置检索。</p>
+      <button class="btn btn-seal" type="button" id="empty-reset">重置检索</button>
+    </div>
+  </main>
+
+  <main class="wrap profile" id="profileView" hidden>
+    <div class="prof-band">
+      <div class="prof-id">
+        <div class="prof-seal serif" id="profSeal">卷</div>
+        <div>
+          <div class="prof-kicker">Personal Space · 个人空间</div>
+          <h1 class="prof-name" id="profName">—</h1>
+          <div class="prof-sub" id="profCert"></div>
+        </div>
+      </div>
+      <div class="prof-mile" id="profMilestones"></div>
+      <div class="prof-actions">
+        <button class="btn btn-line" type="button" id="profClear">清空记录</button>
+        <button class="btn btn-line" type="button" id="profBack">← 返回馆藏</button>
+      </div>
+    </div>
+
+    <div class="panels" style="margin-top:16px">
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>总进度 <span class="lat">Overall</span></h3>
+          <span class="ph-note">点击卷宗，查看该卷的看片进度</span>
+        </div>
+        <div class="prof-total">
+          <div>
+            <div class="big-n"><b id="profWatched">0</b><span>/ <span id="profAll">0</span> 部已看</span></div>
+            <div class="big-bar"><i id="profBar" style="width:0"></i></div>
+            <div class="big-cap mono" id="profCap"></div>
+          </div>
+          <div class="prof-cats" id="profCats"></div>
+        </div>
+      </div>
+
+      <div class="panel s5">
+        <div class="panel-h">
+          <h3>年代 <span class="lat">Decades</span></h3>
+          <span class="ph-note">已看影片的年代落点</span>
+        </div>
+        <div class="decades" id="prof-decade"></div>
+      </div>
+      <div class="panel s7">
+        <div class="panel-h">
+          <h3>国家 / 地区 <span class="lat">Countries</span></h3>
+          <span class="ph-note">已看影片 Top 8</span>
+        </div>
+        <div class="bars" id="prof-country"></div>
+      </div>
+
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>导演 <span class="lat">Directors</span></h3>
+          <span class="ph-note">已看影片 Top 12 · 你的作者地图</span>
+        </div>
+        <div class="bars-two" id="prof-director"></div>
+      </div>
+
+      <div class="panel s7">
+        <div class="panel-h">
+          <h3>观影日志 <span class="lat">Viewing Log</span></h3>
+          <span class="ph-note" id="profRecentNote"></span>
+        </div>
+        <div class="timeline" id="profLog"></div>
+      </div>
+      <div class="panel s5">
+        <div class="panel-h">
+          <h3>阅览注记 <span class="lat">Marginalia</span></h3>
+        </div>
+        <div class="notes one" id="profNotes"></div>
+      </div>
+
+      <div class="panel s12">
+        <div class="panel-h">
+          <h3>已看片目 <span class="lat">Watched</span></h3>
+          <button class="btn btn-line" type="button" id="profAllBtn" style="padding:6px 11px">查看全部 →</button>
+        </div>
+        <div class="grid prof-grid" id="profGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon wrap">
+    <div class="colo-grid">
+      <div class="colo-col">
+        <div class="colo-mark">Cinefold · 影卷 — 观影档案馆</div>
+        <p class="colo-p">数据来源：TSPDT 1000、戛纳金棕榈、奥斯卡最佳影片、威尼斯金狮、视与听 2022、Letterboxd Top 500 与豆瓣电影。</p>
+      </div>
+      <div class="colo-col">
+        <div class="colo-mark">阅览说明</div>
+        <p class="colo-p">浏览无须登录；看过的影片可记为「看过」，进度保存在账号中、跨设备同步。密码不落明文。断网时仍可翻阅片库与海报。</p>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-mask" data-close></div>
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="影片详情">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="影片档案">
     <button class="modal-x" data-close aria-label="关闭">×</button>
     <div id="modal-body"></div>
   </div>
@@ -422,145 +908,347 @@ button{font-family:inherit}
 
 <div class="modal" id="auth" aria-hidden="true">
   <div class="modal-mask" data-auth-close></div>
-  <div class="modal-panel auth-panel" role="dialog" aria-modal="true" aria-label="登录或注册">
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="阅览证">
     <button class="modal-x" data-auth-close aria-label="关闭">×</button>
-    <div class="auth-head">
-      <img src="icons/apple-touch-icon.png" alt="">
-      <h2 id="auth-title">登录</h2>
-      <p>登录后标记只属于你自己，可跨设备同步</p>
+    <div class="sheet-head auth-head">
+      <p class="auth-kicker">Cinefold · Reading Pass</p>
+      <h2 id="auth-title">阅览证</h2>
+      <p>登录或新办 · 你的看过记录只属于你 · 跨设备同步</p>
     </div>
-    <div class="seg auth-tabs" id="auth-tabs">
+    <div class="seg sheet-tabs" id="auth-tabs">
       <button type="button" data-auth-tab="login" class="on">登录</button>
-      <button type="button" data-auth-tab="register">注册</button>
+      <button type="button" data-auth-tab="register">新办</button>
     </div>
-    <form id="auth-form" class="auth-mode-login">
-      <label>用户名<input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="2–20 位，支持中文"></label>
-      <label>密码<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="至少 8 位"></label>
-      <label class="confirm-row">确认密码<input name="confirm" type="password" minlength="8" placeholder="再输入一次"></label>
-      <button class="auth-submit" type="submit" id="auth-submit">登录</button>
-      <p class="auth-err" id="auth-err"></p>
-    </form>
-    <p class="auth-note">密码在浏览器端做 31 万次 PBKDF2 慢哈希后再传输，服务器不保存明文密码。</p>
+    <div class="sheet-body auth-body">
+      <form id="auth-form" autocomplete="on">
+        <label class="f-field"><span class="flabel">用户名</span>
+          <input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="2–20 位，支持中文"></label>
+        <label class="f-field"><span class="flabel">密码</span>
+          <input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="至少 8 位"></label>
+        <label class="f-field confirm-row"><span class="flabel">确认密码</span>
+          <input name="confirm" type="password" minlength="8" placeholder="再输入一次"></label>
+        <button class="btn btn-seal sheet-submit" type="submit" id="auth-submit">登录</button>
+        <p class="sheet-err" id="auth-err"></p>
+      </form>
+      <p class="sheet-note">密码只在本浏览器内做不可逆处理，服务器不保存明文。</p>
+    </div>
   </div>
 </div>
 
 <div class="modal" id="import" aria-hidden="true">
   <div class="modal-mask" data-import-close></div>
-  <div class="modal-panel import-panel" role="dialog" aria-modal="true" aria-label="导入豆瓣已看">
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="导入记录：从豆瓜导入已看">
     <button class="modal-x" type="button" data-import-close aria-label="关闭">×</button>
-    <div class="auth-head">
-      <h2>导入豆瓣已看</h2>
-      <p>读取你公开的豆瓣「看过」，匹配本片库后一键标记</p>
+    <div class="sheet-head">
+      <h2>导入记录</h2>
+      <p>读取公开的豆瓜「看过」 · 匹配馆藏 · 一键记录</p>
     </div>
-    <div id="import-step-uid">
-      <label class="import-label">豆瓣 ID 或主页链接
-        <input id="import-uid" autocomplete="off" spellcheck="false" placeholder="豆瓣 ID，或粘贴 douban.com/people/… 链接">
-      </label>
-      <p class="auth-note">需要你的豆瓣「看过」列表对所有人可见。只读取榜单影片的匹配结果，不会修改豆瓣数据；豆瓣会隐藏限制级条目，扫描后可手动勾选。</p>
-      <button class="auth-submit" type="button" id="import-scan">开始读取</button>
-      <p class="auth-err" id="import-err"></p>
-    </div>
-    <div id="import-step-progress" hidden>
-      <div class="import-progress"><span id="import-bar"></span></div>
-      <p class="import-status" id="import-status" aria-live="polite">正在读取…</p>
-      <button class="account-btn ghost" type="button" id="import-cancel">取消</button>
-    </div>
-    <div id="import-step-result" hidden>
-      <p class="import-status" id="import-result-text"></p>
-      <ul class="import-list" id="import-list"></ul>
-      <div class="import-hidden" id="import-hidden" hidden>
-        <p class="import-hidden-h" id="import-hidden-h"></p>
-        <div class="import-hidden-list" id="import-hidden-list"></div>
+    <div class="sheet-body">
+      <div id="import-step-uid">
+        <label class="f-field"><span class="flabel">豆瓜 ID 或主页链接</span>
+          <input id="import-uid" autocomplete="off" spellcheck="false" placeholder="例：ahbei 或主页链接"></label>
+        <p class="sheet-note" style="text-align:left;margin:0 0 16px">需要「看过」对所有人可见。只读取匹配项，不会改动豆瓜数据；日期取自豆瓜「看过」时间。</p>
+        <button class="btn btn-seal sheet-submit" type="button" id="import-scan">开始导入</button>
+        <p class="sheet-err" id="import-err"></p>
       </div>
-      <div class="modal-actions">
-        <button class="auth-submit" type="button" id="import-confirm" style="flex:1">导入</button>
-        <button class="account-btn ghost" type="button" data-import-close>取消</button>
+      <div id="import-step-progress" hidden>
+        <div class="prog-track"><span id="import-bar"></span></div>
+        <p class="imp-status" id="import-status" aria-live="polite">正在查阅…</p>
+        <button class="btn btn-line" type="button" id="import-cancel">取消</button>
       </div>
-      <p class="auth-err" id="import-result-err"></p>
+      <div id="import-step-result" hidden>
+        <p class="imp-status" id="import-result-text"></p>
+        <ul class="imp-list" id="import-list"></ul>
+        <div class="sheet-actions">
+          <button class="btn btn-seal sheet-submit" type="button" id="import-confirm">记录</button>
+          <button class="btn btn-line" type="button" data-import-close>取消</button>
+        </div>
+        <p class="sheet-err" id="import-result-err"></p>
+      </div>
     </div>
   </div>
 </div>
 
+<div class="modal" id="record" aria-hidden="true">
+  <div class="modal-mask" data-record-close></div>
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="记录看过">
+    <button class="modal-x" type="button" data-record-close aria-label="关闭">×</button>
+    <div class="sheet-head">
+      <h2>记录</h2>
+      <p class="rate-film" id="record-film"></p>
+    </div>
+    <div class="sheet-body">
+      <div class="rate-stars" id="record-stars"></div>
+      <p class="rate-hint" id="record-hint">点星打分 · 支持半颗星</p>
+      <button class="btn-text comment-toggle" type="button" id="record-comment-toggle">＋ 写短评</button>
+      <div class="record-comment" id="record-comment-box" hidden>
+        <textarea id="record-comment" maxlength="1000" placeholder="写一句短评…（可留空）"></textarea>
+        <div class="record-comment-count mono" id="record-comment-count">0 / 1000</div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-line" type="button" data-record-close>取消</button>
+        <button class="btn btn-seal sheet-submit" type="button" id="record-save">保存记录</button>
+      </div>
+      <p class="sheet-err" id="record-err"></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirm" aria-hidden="true">
+  <div class="modal-mask" data-confirm-close></div>
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="清空记录">
+    <button class="modal-x" type="button" data-confirm-close aria-label="关闭">×</button>
+    <div class="sheet-head">
+      <div class="sheet-seal serif">清</div>
+      <h2>清空记录</h2>
+      <p>此操作不可撤销</p>
+    </div>
+    <div class="sheet-body">
+      <p class="confirm-text" id="confirm-text"></p>
+      <div class="sheet-actions">
+        <button class="btn btn-line" type="button" data-confirm-close>取消</button>
+        <button class="btn btn-seal sheet-submit" type="button" id="confirm-go">确认清空</button>
+      </div>
+      <p class="sheet-err" id="confirm-err"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo">撤销</button>
+</div>
 <script>
+/* ============================================================
+   Cinefold 影卷 — 页面逻辑（设计契约见 docs/DESIGN.md）
+   ============================================================ */
 const DATA = __DATA__;
-const MOVIES = DATA.movies;
-const ORDER = DATA.order;
-const DIM_LABEL = DATA.dimLabels;
-const HIDDEN = new Set(DATA.hiddenSids || []);
-
-const state = {genre:null, decade:null, year:null, country:null, director:null, q:'', sort:'rank', status:'unwatched'};
-
+const ALL_MOVIES = DATA.movies;
+const CATALOGS = DATA.catalogs;
+const CAT_BY_SLUG = new Map(CATALOGS.map(c => [c.slug, c]));
+/* 片单短标：全局语境只显示徽标，不显示卷内名次 */
+const CAT_META = {
+  'tspdt-1000': {badge: 'TSPDT'},
+  'palme-dor': {badge: '金棕榈'},
+  'oscar-best-picture': {badge: '奥斯卡'},
+  'venice-golden-lion': {badge: '金狮'},
+  'sight-sound-2022': {badge: 'S&S'},
+  'letterboxd-500': {badge: 'Letterboxd'},
+};
+/* sid → 所属片单（归属索引；只用于标注与筛选，不参与结果集合成） */
+const SID_CATS = new Map();
+for (const c of CATALOGS){
+  for (const s of (c.sids || [])){
+    const sid = String(s);
+    const arr = SID_CATS.get(sid);
+    if (arr) arr.push(c.slug);
+    else SID_CATS.set(sid, [c.slug]);
+  }
+}
 const DIMS = ['genre','decade','year','country','director'];
+const POSTER = 'posters/';
+const ROMAN = ['壹','贰','叁','肆','伍','陆'];
+const GROUP_ORDER = ['正典','奖项','观众'];
+const DIM_LABEL = {genre:'类型', decade:'年代', year:'年份', country:'国家', director:'导演'};
+const TAIL_DESC = '浏览无须登录；看过的影片可记为「看过」，只属于你、跨设备同步。';
+
 const $ = s => document.querySelector(s);
 const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const decadeOf = y => y ? Math.floor(y/10)*10 : null;
+const app = $('#app');
+const explorer = $('#explorer');
+const modalEl = $('#modal');
+const authEl = $('#auth');
+const importEl = $('#import');
+const recordEl = $('#record');
+const confirmEl = $('#confirm');
+const toastEl = $('#toast');
+const NOTES_TSPDT_HTML = $('#notes') ? $('#notes').innerHTML : '';
 
-/* ---------- account + per-user marks ---------- */
-const AUTH_ITER = 310000;
+let activeCat = CATALOGS[0];
+let MOVIES = [];
+let CAT_RANKS = null;
+let ORDER = {genre:[],country:[],director:[],decade:[],year:[]};
+const OVERALL = {};
+let ORDER_ALL = null;          /* 全站检索：全库选项顺序 */
+let timeView = 'decade';
+
+const state = {genre:null,decade:null,year:null,country:null,director:null,q:'',sort:'rank',status:'unwatched'};
+
 let me = null;
 let marks = new Set();
+let markTimes = new Map();
+let markRatings = new Map();   /* sid -> 0–10 分（1 星 = 2 分） */
+let markComments = new Map();  /* sid -> 个人短评 | null（按需从服务端取） */
 let pendingSid = null;
-let authMode = 'login';
-const enc = s => new TextEncoder().encode(s);
 
-async function api(path, body){
-  const opts = body === undefined ? {} : {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  };
-  const res = await fetch(path, opts);
-  let data = null;
-  try { data = await res.json(); } catch (e) {}
-  return { status: res.status, data: data || {} };
-}
-async function deriveVerifier(username, password){
-  const salt = 'tspdt-v1:' + username.trim().toLowerCase();
-  const key = await crypto.subtle.importKey('raw', enc(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc(salt), iterations: AUTH_ITER, hash: 'SHA-256' }, key, 256);
-  return btoa(String.fromCharCode(...new Uint8Array(bits)));
-}
-function marksKey(name){ return 'tspdt-marks:' + name; }
-function cacheMarks(){ if (me) { try { localStorage.setItem(marksKey(me.username), JSON.stringify([...marks])); } catch (e) {} } }
-function loadMarks(name){ try { const raw = JSON.parse(localStorage.getItem(marksKey(name)) || '[]'); return new Set(Array.isArray(raw) ? raw.map(String) : []); } catch (e) { return new Set(); } }
-function statusMatch(m){
-  if (state.status === 'watched') return marks.has(m.sid);
-  if (state.status === 'unwatched') return !marks.has(m.sid);
-  return true;
-}
-
+const decadeOf = y => y ? Math.floor(y/10)*10 : null;
 function dimValues(m, key){
-  if (key === 'genre') return m.genres;
-  if (key === 'country') return m.countries;
+  if (key === 'genre') return m.genres || [];
+  if (key === 'country') return m.countries || [];
   if (key === 'director') return m.director ? m.director.split('/').map(s => s.trim()).filter(Boolean) : [];
   if (key === 'decade') return decadeOf(m.year) ? [decadeOf(m.year)] : [];
   if (key === 'year') return m.year ? [m.year] : [];
   return [];
 }
-function dimMatch(m, key){
-  const v = state[key];
-  if (v === null || v === '') return true;
-  return dimValues(m, key).some(x => x === v);
+function rankOf(m){ const r = CAT_RANKS ? CAT_RANKS.get(String(m.sid)) : m.rank; return r || 0; }
+function no4(r){ return r ? 'No.' + String(r).padStart(4, '0') : '未编号'; }
+/* 全局身份码：由豆瓣 sid 直接派生，稳定、唯一、可核对 */
+function archiveCode(m){ return 'CF-' + String(m.sid); }
+/* 全局排序名次：TSPDT 优先，否则所属片单最靠前的卷内名次；仅排序，不展示 */
+function rankInfo(m){
+  const tspdt = Number(m.rank) || 0;
+  if (tspdt) return { rank: tspdt };
+  const sid = String(m.sid);
+  let best = 0;
+  for (const c of CATALOGS){
+    const r = c.ranks ? (Number(c.ranks[sid]) || 0) : 0;
+    if (r && (!best || r < best)) best = r;
+  }
+  return { rank: best };
 }
-/* ---------- search ---------- */
+function catTitle(slug){ const c = slug && CAT_BY_SLUG.get(slug); return c ? c.title : ''; }
+function catBadge(slug){ return (CAT_META[slug] || {}).badge || catTitle(slug) || String(slug || ''); }
+function sidHash(s){ let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function fmtYmd(ts){ const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function fmtMonth(ts){ const d = new Date(ts); return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月'; }
+
+/* ---------- 卷宗切换 ---------- */
+function catalogMovies(cat){
+  const set = new Set((cat.sids || []).map(String));
+  return set.size ? ALL_MOVIES.filter(m => set.has(String(m.sid))) : ALL_MOVIES;
+}
+/* 选项顺序与计数（片单口径与全站口径共用） */
+function buildDims(src){
+  const byCount = key => {
+    const c = new Map();
+    for (const m of src) for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v) || 0) + 1);
+    return [...c.entries()]
+      .sort((a,b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'zh-Hans-CN'))
+      .map(x => x[0]);
+  };
+  const order = {
+    genre: byCount('genre'), country: byCount('country'), director: byCount('director'),
+    decade: byCount('decade').sort((a,b) => a-b), year: byCount('year').sort((a,b) => a-b),
+  };
+  const overall = {};
+  for (const k of DIMS){
+    const c = new Map();
+    for (const m of src) for (const v of new Set(dimValues(m, k))) c.set(v, (c.get(v)||0)+1);
+    overall[k] = c;
+  }
+  return { order, overall };
+}
+function initGlobalScope(){
+  ORDER_ALL = buildDims(ALL_MOVIES).order;
+}
+function setCatalog(slug, push){
+  const hit = CATALOGS.find(c => c.slug === slug) || CATALOGS[0];
+  activeCat = hit;
+  MOVIES = catalogMovies(hit);
+  CAT_RANKS = hit.ranks ? new Map(Object.entries(hit.ranks).map(([k,v]) => [String(k), v])) : null;
+  const dims = buildDims(MOVIES);
+  ORDER = dims.order;
+  for (const k of DIMS) OVERALL[k] = dims.overall[k];
+  for (const k of DIMS) state[k] = null;
+  state.q = ''; $('#q').value = '';
+  document.title = '影卷 · ' + hit.title;
+  applyCatalogChrome();
+  renderTabs();
+  update();
+  if (push){
+    const u = new URL(location.href);
+    u.searchParams.set('catalog', hit.slug);
+    history.replaceState(null, '', u.toString());
+  }
+}
+function renderTabs(){
+  const el = $('#volTabs');
+  const groups = GROUP_ORDER.filter(g => CATALOGS.some(c => (c.group || '其他') === g));
+  el.innerHTML = groups.map(g => {
+    const cats = CATALOGS.filter(c => (c.group || '其他') === g);
+    return '<div class="vol-group"><span class="vol-group-label">' + E(g) + '</span>' +
+      cats.map(c => {
+        const on = c.slug === activeCat.slug;
+        return '<button type="button" class="vol-tab' + (on ? ' on' : '') + '" data-cat="' + E(c.slug) +
+          '" aria-pressed="' + on + '">' + E(c.title) +
+          '<span class="n">' + (c.count || catalogMovies(c).length) + '</span></button>';
+      }).join('') + '</div>';
+  }).join('');
+}
+
+/* ---------- 卷面 ---------- */
+function statBlock(){
+  const rated = MOVIES.filter(m => m.rating);
+  const avg = rated.length ? (rated.reduce((s,m)=>s+m.rating,0)/rated.length).toFixed(2) : '—';
+  const ys = MOVIES.map(m => m.year).filter(Boolean);
+  const span = ys.length ? Math.min(...ys) + '–' + Math.max(...ys) : '—';
+  const dirs = new Set(), cs = new Set(), gs = new Set();
+  for (const m of MOVIES){
+    for (const d of (m.director || '').split(/\s*\/\s*/)) if (d) dirs.add(d);
+    for (const c of m.countries || []) cs.add(c);
+    for (const g of m.genres || []) gs.add(g);
+  }
+  return [
+    [MOVIES.length.toLocaleString('en-US'), '部入藏'],
+    [avg, '平均豆瓣分'],
+    [span, '年份跨度'],
+    [dirs.size, '位导演'],
+    [cs.size, '国家地区'],
+    [gs.size, '个类型'],
+  ].map(([a,b]) => '<div class="stat"><div class="stat-l">' + b + '</div><div class="stat-n">' + a + '</div></div>').join('');
+}
+function applyCatalogChrome(){
+  const cat = activeCat;
+  const i = CATALOGS.indexOf(cat);
+  $('#heroKicker').textContent = '卷' + (ROMAN[i] || '·') + ' · ' + (cat.group || '') + '档案 — ' + String(cat.title).toUpperCase();
+  $('#heroKickerSub').textContent = cat.subtitle || '';
+  $('#heroTitle').innerHTML = E(cat.hero || cat.title) + '<em><b>' + MOVIES.length.toLocaleString('en-US') + '</b> 部</em>';
+  $('#heroSeal').textContent = cat.group || '';
+  $('#heroDesc').innerHTML = E(cat.desc || '') + ' <span class="dim">' + TAIL_DESC + '</span>';
+  $('#stats').innerHTML = statBlock();
+  renderNotes();
+}
+function renderNotes(){
+  const el = $('#notes');
+  if (activeCat.slug === 'tspdt-1000' && NOTES_TSPDT_HTML){
+    el.innerHTML = NOTES_TSPDT_HTML;
+    return;
+  }
+  const decCount = new Map();
+  for (const m of MOVIES){ const d = decadeOf(m.year); if (d) decCount.set(d, (decCount.get(d)||0)+1); }
+  const topDec = [...decCount.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const byDir = new Map();
+  for (const m of MOVIES) for (const d of dimValues(m,'director')) byDir.set(d,(byDir.get(d)||0)+1);
+  const topDir = [...byDir.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const ys = MOVIES.map(m=>m.year).filter(Boolean);
+  const best = MOVIES.filter(m=>m.rating).sort((a,b)=>b.rating-a.rating)[0];
+  const rated = MOVIES.filter(m=>m.rating);
+  const avg = rated.length ? (rated.reduce((s,m)=>s+m.rating,0)/rated.length).toFixed(2) : '—';
+  const items = [
+    ['一','年代剖面', topDec && ys.length ? '<b>' + topDec[0] + 's 最多，' + topDec[1] + ' 部</b>；全卷覆盖 ' + Math.min(...ys) + '–' + Math.max(...ys) + ' 年。' : '年代数据暂缺。'],
+    ['二','导演版图', topDir ? '共 ' + byDir.size + ' 位导演；<b>' + E(topDir[0]) + ' 以 ' + topDir[1] + ' 部居首</b>。' : '导演数据暂缺。'],
+    ['三','评分坐标', best ? '《' + E(best.title.split(/\s+[A-Za-z]/)[0]) + '》<b>' + best.rating.toFixed(1) + ' 分</b>居首；全卷平均 ' + avg + ' 分。' : '评分数据暂缺。'],
+  ];
+  el.innerHTML = items.map(([n,t,b]) =>
+    '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
+    '<div class="note-b">' + b + '</div></div>').join('');
+}
+
+/* ---------- 检索 ---------- */
 const normText = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const SEARCH_FIELDS = new WeakMap();
 function searchFields(m){
   let f = SEARCH_FIELDS.get(m);
   if (!f){
     f = {
-      title: normText(m.title),
-      director: normText(m.director),
-      cast: normText(m.cast),
-      genres: normText((m.genres || []).join(' ')),
-      countries: normText((m.countries || []).join(' ')),
+      title: normText(m.title), director: normText(m.director), cast: normText(m.cast),
+      genres: normText((m.genres||[]).join(' ')), countries: normText((m.countries||[]).join(' ')),
       year: m.year ? String(m.year) : '',
     };
     SEARCH_FIELDS.set(m, f);
   }
   return f;
 }
-/* 子序列匹配的最小窗口：字符需按序出现且跨度不能太散（避免跨多个名字误命中） */
 function subsequenceWindow(needle, hay){
   let i = 0, end = -1;
   for (let j = 0; j < hay.length; j++){
@@ -573,7 +1261,7 @@ function subsequenceWindow(needle, hay){
   }
   return end - start;
 }
-const FIELD_WEIGHTS = [['title', 8], ['director', 6], ['cast', 4], ['genres', 3], ['countries', 2], ['year', 2]];
+const FIELD_WEIGHTS = [['title',8],['director',6],['cast',4],['genres',3],['countries',2],['year',2]];
 function tokenScore(fields, token){
   const ascii = /^[a-z0-9]+$/.test(token);
   const allowFuzzy = ascii ? token.length >= 3 : token.length >= 4;
@@ -593,6 +1281,9 @@ function queryTokens(){
   __qTokens = raw ? raw.split(/\s+/).map(normText).filter(Boolean) : [];
   return __qTokens;
 }
+/* 检索态：搜索词非空即搜索总条目库 ALL_MOVIES；空词回到当前片单 */
+function searchOn(){ return queryTokens().length > 0; }
+function scopeMovies(){ return searchOn() ? ALL_MOVIES : MOVIES; }
 function matchScore(m, tokens){
   if (!tokens.length) return 0;
   const fields = searchFields(m);
@@ -604,65 +1295,61 @@ function matchScore(m, tokens){
   }
   return total;
 }
-function matchQuery(m){
-  const tokens = queryTokens();
-  return !tokens.length || matchScore(m, tokens) > 0;
+function dimMatch(m, key){
+  const v = state[key];
+  if (v === null || v === '') return true;
+  return dimValues(m, key).some(x => x === v);
 }
 function pass(m, skip){
-  for (const k of DIMS){
+  for (const k of ['genre','decade','year','country','director']){
     if (k === skip) continue;
     if (!dimMatch(m, k)) return false;
   }
-  if (skip !== 'q' && !matchQuery(m)) return false;
+  if (skip !== 'q' && queryTokens().length && !matchScore(m, queryTokens())) return false;
   return true;
 }
-function countsFor(key){
+function statusMatch(m){
+  if (state.status === 'watched') return marks.has(String(m.sid));
+  if (state.status === 'unwatched') return !marks.has(String(m.sid));
+  return true;
+}
+function countsFor(key, src){
   const c = new Map();
-  for (const m of MOVIES){
+  for (const m of (src || MOVIES)){
+    if (!statusMatch(m)) continue;
     if (!pass(m, key)) continue;
-    for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v) || 0) + 1);
+    for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v)||0)+1);
   }
   return c;
 }
 
-/* overall counts (static) */
-const OVERALL = {};
-for (const k of DIMS){
-  const c = new Map();
-  for (const m of MOVIES) for (const v of new Set(dimValues(m, k))) c.set(v, (c.get(v) || 0) + 1);
-  OVERALL[k] = c;
-}
-
-/* ---------- charts ---------- */
+/* ---------- 图表 ---------- */
 function barRow(key, k, v, max){
-  const w = v ? Math.max(2, v / max * 100) : 0;
+  const w = v ? Math.max(2, v/max*100) : 0;
   const active = state[key] === k;
-  return '<button type="button" class="bar-row' + (active ? ' active' : '') + (v ? '' : ' zero') +
+  return '<button type="button" class="bar-row' + (active?' active':'') + (v?'':' zero') +
     '" data-key="' + E(k) + '" aria-pressed="' + active + '">' +
     '<span class="lbl">' + E(k) + '</span>' +
     '<span class="track"><span class="fill" style="width:' + w + '%"></span></span>' +
     '<span class="num">' + v + '</span></button>';
 }
-
 function renderBars(key, topN, cols){
   const el = $('#bars-' + key);
+  if (!el) return;
   const c = countsFor(key);
-  const all = ORDER[key].filter(k => OVERALL[key].get(k));
+  const all = ORDER[key].filter(k => OVERALL[key] && OVERALL[key].get(k));
   let keys = topN ? all.slice(0, topN) : all;
   if (state[key] !== null && !keys.includes(state[key])) keys = [state[key], ...keys];
   let max = 1;
   for (const k of keys) max = Math.max(max, c.get(k) || 0);
   const rows = keys.map(k => barRow(key, k, c.get(k) || 0, max));
   if (cols === 2){
-    const half = Math.ceil(rows.length / 2);
-    el.innerHTML = '<div class="bar-col">' + rows.slice(0, half).join('') + '</div>' +
-                   '<div class="bar-col">' + rows.slice(half).join('') + '</div>';
+    const half = Math.ceil(rows.length/2);
+    el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
   } else {
     el.innerHTML = rows.join('');
   }
 }
-
-let timeView = 'decade';
 function renderTimeChart(){
   const el = $('#bars-decade');
   el.dataset.dim = timeView;
@@ -670,196 +1357,367 @@ function renderTimeChart(){
   const c = countsFor(timeView);
   const keys = ORDER[timeView];
   let max = 1;
-  for (const k of keys) max = Math.max(max, c.get(k) || 0);
-  const H = 272;
+  for (const k of keys) max = Math.max(max, c.get(k)||0);
+  const H = Math.max(60, (el.clientHeight || 232) - 42);
   el.innerHTML = keys.map(k => {
-    const v = c.get(k) || 0;
-    const h = v ? Math.max(timeView === 'year' ? 2 : 4, Math.round(v / max * H)) : 2;
+    const v = c.get(k)||0;
+    const h = v ? Math.max(timeView==='year'?2:4, Math.round(v/max*H)) : 2;
     const active = state[timeView] === k;
-    const label = timeView === 'year' ? (k % 20 === 0 ? k : '') : k + 's';
-    const tip = timeView === 'year' ? (k + ' 年 · ' + v + ' 部') : (k + 's · ' + v + ' 部');
-    return '<button type="button" class="dec-col' + (active ? ' active' : '') + '" data-key="' + k +
-      '" aria-pressed="' + active + '" title="' + tip + '" style="opacity:' + (v ? 1 : .38) + '">' +
-      '<span class="v">' + (timeView === 'decade' && v ? v : '') + '</span>' +
+    const label = timeView === 'year' ? (k % 20 === 0 ? k : '') : (k % 20 === 0 ? k + 's' : '');
+    return '<button type="button" class="dec-col' + (active?' active':'') + '" data-key="' + k +
+      '" aria-pressed="' + active + '" title="' + k + (timeView==='year'?' 年':'s') + ' · ' + v + ' 部"' +
+      ' style="opacity:' + (v?1:.4) + '">' +
+      '<span class="v">' + (timeView==='decade'&&v ? v : '') + '</span>' +
       '<span class="col" style="height:' + h + 'px"></span>' +
       '<span class="x">' + label + '</span></button>';
   }).join('');
 }
 
-/* ---------- list ---------- */
+/* ---------- 列表 ---------- */
 function filtered(){
   const tokens = queryTokens();
-  const arr = MOVIES.filter(m => pass(m, 'q') && statusMatch(m));
-  const s = state.sort;
+  const search = tokens.length > 0;
+  const arr = scopeMovies().filter(m => pass(m, 'q') && statusMatch(m));
+  const rankKey = search ? (m => rankInfo(m).rank || 0) : rankOf;
   const cmp = {
-    'rank': (a, b) => (a.rank || 1e9) - (b.rank || 1e9),
-    'year-desc': (a, b) => (b.year || 0) - (a.year || 0) || (a.rank || 1e9) - (b.rank || 1e9),
-    'year-asc': (a, b) => (a.year || 0) - (b.year || 0) || (a.rank || 1e9) - (b.rank || 1e9),
-    'rating': (a, b) => (b.rating || 0) - (a.rating || 0) || (b.votes || 0) - (a.votes || 0),
-    'title': (a, b) => a.title.localeCompare(b.title, 'zh-Hans-CN')
-  }[s];
-  if (tokens.length){
-    return arr
-      .map(m => [m, matchScore(m, tokens)])
-      .filter(x => x[1] > 0)
-      .sort((a, b) => b[1] - a[1] || cmp(a[0], b[0]))
-      .map(x => x[0]);
+    'rank': (a,b) => (rankKey(a)||1e9)-(rankKey(b)||1e9),
+    'year-desc': (a,b) => (b.year||0)-(a.year||0) || (rankKey(a)||1e9)-(rankKey(b)||1e9),
+    'year-asc': (a,b) => (a.year||0)-(b.year||0) || (rankKey(a)||1e9)-(rankKey(b)||1e9),
+    'rating': (a,b) => (b.rating||0)-(a.rating||0) || (b.votes||0)-(a.votes||0),
+    'title': (a,b) => a.title.localeCompare(b.title, 'zh-Hans-CN'),
+  }[state.sort];
+  if (search){
+    const scored = arr.map(m => [m, matchScore(m, tokens)]).filter(x => x[1] > 0);
+    /* 默认「按名次」即相关度优先、名次决胜；显式排序时以该排序为主、相关度决胜 */
+    if (state.sort === 'rank') scored.sort((a,b) => b[1]-a[1] || (rankKey(a[0])||1e9)-(rankKey(b[0])||1e9));
+    else scored.sort((a,b) => cmp(a[0],b[0]) || b[1]-a[1]);
+    return scored.map(x => x[0]);
   }
   return arr.sort(cmp);
 }
-
-function cardHTML(m){
+function cardHTML(m, opts){
+  opts = opts || {};
+  const search = !!opts.search;
   const firstDir = m.director ? m.director.split(/\s*\/\s*/)[0] : '';
   const moreDir = m.director && m.director.includes(' / ') ? ' 等' : '';
-  const meta = [m.year || '', m.countries[0] || ''].filter(Boolean).join(' · ') +
-    (firstDir ? '<br>' + E(firstDir + moreDir) : '');
-  const tags = m.genres.slice(0, 2).map(g => '<span class="tag">' + E(g) + '</span>').join('');
-  const rate = m.rating ? '<span class="rate">★ ' + m.rating.toFixed(1) + '</span>' : '';
-  const rank = m.rank ? '<span class="rank">#' + m.rank + '</span>' : '';
-  const isW = marks.has(m.sid);
-  const watchLabel = isW ? '✓ 已看' : (me ? '标记已看' : '登录标记');
-  const watch = '<button type="button" class="watch-btn" data-watch="' + E(m.sid) + '" aria-pressed="' + isW +
-    '" title="' + (isW ? '取消已看标记' : (me ? '标记为已看' : '登录后可标记')) + '">' + watchLabel + '</button>';
-  const fb = E((m.title || '?').trim().slice(0, 1));
-  return '<article class="card' + (isW ? ' watched' : '') + '" data-sid="' + E(m.sid) + '" tabindex="0" role="button" aria-label="' + E(m.title) + '">' +
-    '<div class="poster" data-fb="' + fb + '">' +
-      '<img loading="lazy" src="' + E(m.local) + '" alt="' + E(m.title) + ' 海报" ' +
-        'onerror="this.closest(\'.poster\').classList.add(\'noimg\');this.remove()">' + rank + watch +
+  const meta = [firstDir + moreDir, (m.countries||[])[0]].filter(Boolean).join(' · ');
+  const tags = (m.genres||[]).slice(0,2).map(g => '<span class="tag">' + E(g) + '</span>').join('');
+  const rate = m.rating ? '<span class="rate"><span class="star">★</span>' + m.rating.toFixed(1) + '</span>' : '';
+  const global = !!opts.global;
+  const noHTML = (search || global) ? archiveCode(m) : no4(rankOf(m));
+  const cats = search ? (SID_CATS.get(String(m.sid)) || []) : [];
+  const catsHTML = cats.length
+    ? '<div class="card-cats">' +
+        cats.slice(0, 2).map(slug => '<span class="cat-badge" title="' + E(catTitle(slug)) + '">' +
+          E(catBadge(slug)) + '</span>').join('') +
+        (cats.length > 2 ? '<span class="cat-more">+' + (cats.length - 2) + '</span>' : '') +
+      '</div>'
+    : '';
+  const isW = marks.has(String(m.sid));
+  const stampHTML = isW ? '<span class="stamp">已看</span>' : '';
+  const tgl = '<button type="button" class="watch-tgl" data-watch="' + E(m.sid) + '" aria-pressed="' + isW +
+    '" title="' + (isW ? '撤销「看过」记录' : '记录《' + E(m.title) + '》看过') + '">' + (isW ? '撤销' : '看过') + '</button>';
+  return '<article class="card' + (isW?' watched':'') + '" data-sid="' + E(m.sid) + '" tabindex="0" role="button" aria-label="' + E(m.title) + '">' +
+    '<div class="card-no"><span class="no">' + noHTML + '</span><span class="ldr"></span><span class="yr">' + (m.year || '——') + '</span></div>' +
+    '<div class="mount">' +
+      '<img loading="lazy" src="' + POSTER + E(m.sid) + '.webp" alt="' + E(m.title) + ' 海报"' +
+        ' onerror="this.closest(\'.mount\').classList.add(\'noimg\');this.remove()">' +
+      '<span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>' +
+      stampHTML + tgl +
     '</div>' +
     '<div class="card-body">' +
       '<h3 class="card-title">' + E(m.title) + '</h3>' +
-      '<div class="card-meta">' + meta + '</div>' +
-      '<div class="tags">' + tags + rate + '</div>' +
+      '<div class="card-meta">' + E(meta) + '</div>' +
+      catsHTML +
+      '<div class="card-foot">' + tags + rate + '</div>' +
     '</div></article>';
 }
 
-/* ---------- toolbar / chips ---------- */
+/* ---------- 下拉 / 筛选片 ---------- */
 function fillSelects(){
-  const yearSel = $('#sel-year');
-  yearSel.innerHTML = '<option value="">全部年份</option>' +
-    ORDER.year.map(y => '<option value="' + y + '">' + y + '（' + (OVERALL.year.get(y) || 0) + '）</option>').join('');
-  const dirSel = $('#sel-director');
-  dirSel.innerHTML = '<option value="">全部导演</option>' +
-    ORDER.director.map(d => '<option value="' + E(d) + '">' + E(d) + '（' + (OVERALL.director.get(d) || 0) + '）</option>').join('');
-  const cSel = $('#sel-country');
-  cSel.innerHTML = '<option value="">全部国家 / 地区</option>' +
-    ORDER.country.map(c => '<option value="' + E(c) + '">' + E(c) + '（' + (OVERALL.country.get(c) || 0) + '）</option>').join('');
+  /* 检索态：下拉用全库选项与计数；浏览态沿用当前片单 */
+  const search = searchOn();
+  const src = search ? ALL_MOVIES : MOVIES;
+  const order = (search && ORDER_ALL) ? ORDER_ALL : ORDER;
+  const yearC = countsFor('year', src), dirC = countsFor('director', src), countryC = countsFor('country', src);
+  const keys = (list, val) => (val !== null && val !== '' && !list.some(k => String(k) === String(val)))
+    ? [val, ...list] : list;
+  $('#sel-year').innerHTML = '<option value="">全部年份</option>' +
+    keys(order.year, state.year).map(y => '<option value="' + y + '">' + y + '（' + (yearC.get(y)||0) + '）</option>').join('');
+  $('#sel-director').innerHTML = '<option value="">全部导演</option>' +
+    keys(order.director, state.director).map(d => '<option value="' + E(d) + '">' + E(d) + '（' + (dirC.get(d)||0) + '）</option>').join('');
+  $('#sel-country').innerHTML = '<option value="">全部国家 / 地区</option>' +
+    keys(order.country, state.country).map(c => '<option value="' + E(c) + '">' + E(c) + '（' + (countryC.get(c)||0) + '）</option>').join('');
 }
 function syncSelects(){
   $('#sel-year').value = state.year === null ? '' : String(state.year);
   $('#sel-director').value = state.director === null ? '' : state.director;
   $('#sel-country').value = state.country === null ? '' : state.country;
+  $('#sel-sort').value = state.sort;
+  const rankOpt = $('#sel-sort').querySelector('option[value="rank"]');
+  if (rankOpt) rankOpt.textContent = searchOn() ? '按相关度' : '按卷内名次';
 }
 function renderChips(){
   const parts = [];
-  for (const k of DIMS){
+  for (const k of ['genre','decade','year','country','director']){
     if (state[k] !== null) parts.push('<button type="button" class="chip" data-dim="' + k + '">' +
-      DIM_LABEL[k] + '：' + E(state[k]) + (k === 'decade' ? 's' : '') + ' <span>×</span></button>');
+      DIM_LABEL[k] + '：' + E(state[k]) + (k==='decade'?'s':'') + ' <span class="x">×</span></button>');
   }
-  if (state.q.trim()) parts.push('<button type="button" class="chip" data-dim="q">搜索：' +
-    E(state.q.trim()) + ' <span>×</span></button>');
+  if (state.q.trim()) parts.push('<button type="button" class="chip" data-dim="q">检索：' + E(state.q.trim()) + ' <span class="x">×</span></button>');
   $('#chips').innerHTML = parts.join('');
 }
+function toggleDim(dim, value){
+  if (dim === 'q'){ state.q = ''; $('#q').value = ''; }
+  else {
+    if (dim === 'year') state.decade = null;
+    if (dim === 'decade') state.year = null;
+    state[dim] = (state[dim] === value) ? null : value;
+  }
+  update();
+}
+function resetAll(){
+  for (const k of ['genre','decade','year','country','director']) state[k] = null;
+  state.q = ''; $('#q').value = ''; state.sort = 'rank'; $('#sel-sort').value = 'rank';
+  update();
+}
+function setStatus(s){
+  state.status = s;
+  [...document.querySelectorAll('#status-seg button')].forEach(x => x.classList.toggle('on', x.dataset.status === s));
+  update();
+}
 
-/* ---------- modal ---------- */
-const modal = $('#modal');
+/* ---------- 档案详情 ---------- */
 let currentModalSid = null;
-function openModal(m){
-  currentModalSid = m.sid;
-  const g = m.genres.map(E).join(' · ');
-  const isW = marks.has(m.sid);
+let modalMode = 'list';   /* list | search | global：决定详情显示卷内名次还是馆藏码 */
+function starGlyph(width){
+  return '<span class="star"><span class="bg">★</span>' +
+    (width ? '<span class="fg" style="width:' + width + '">★</span>' : '') + '</span>';
+}
+function starsHTML(value10){
+  const v = Number(value10) || 0;
+  let out = '';
+  for (let i = 1; i <= 5; i++){
+    const full = v >= i * 2;
+    const half = !full && v === i * 2 - 1;
+    out += starGlyph(full ? '100%' : (half ? '50%' : ''));
+  }
+  return '<span class="stars">' + out + '</span>';
+}
+function fillModalComment(sid){
+  const box = $('#modal-comment');
+  if (!box) return;
+  const paint = c => {
+    if (!c){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="my-comment-h">我的短评</div><p class="my-comment-b"></p>';
+    const p = box.querySelector('.my-comment-b');
+    if (p) p.textContent = c;
+  };
+  if (!me || !marks.has(sid)){ paint(null); return; }
+  if (markComments.has(sid)){ paint(markComments.get(sid)); return; }
+  paint(null);
+  api('/api/marks?sid=' + encodeURIComponent(sid)).then(({ status, data }) => {
+    if (status !== 200) return;
+    const c = data.mark && data.mark.comment ? String(data.mark.comment) : null;
+    markComments.set(sid, c);
+    if (currentModalSid === sid && $('#modal-comment')) paint(c);
+  }).catch(() => {});
+}
+function openModal(m, opts){
+  if (opts && opts.mode) modalMode = opts.mode;
+  currentModalSid = String(m.sid);
+  const sid = currentModalSid;
+  const isW = marks.has(sid);
+  const ctxSearch = modalMode === 'search';
+  const ctxGlobal = modalMode === 'global';
+  const rank = (!ctxSearch && !ctxGlobal) ? rankOf(m) : 0;
+  const code = archiveCode(m);
+  const headCode = (!ctxSearch && !ctxGlobal) ? no4(rank) : code;
+  const g = (m.genres||[]).map(E).join(' · ');
+  const myRating = markRatings.get(sid) || 0;
+  const at = markTimes.get(sid);
+  const scopeLabel = ctxSearch ? '全站检索' : (ctxGlobal ? 'Cinefold 馆藏' : E(activeCat.title));
+  const kicker = ctxSearch ? '全站检索'
+    : ctxGlobal ? 'Cinefold 馆藏'
+    : scopeLabel + (rank ? ' · 卷内第 ' + rank + ' 位' : '');
   const body =
-    '<div class="modal-grid">' +
-      '<div class="modal-poster"><img src="' + E(m.local) + '" alt="' + E(m.title) + ' 海报" ' +
-        'onerror="this.style.display=\'none\'"></div>' +
-      '<div class="modal-info">' +
-        '<div class="modal-kicker">TSPDT 1000' + (m.rank ? ' · 第 ' + m.rank + ' 位' : '') + '</div>' +
-        '<h2>' + E(m.title) + '</h2>' +
-        '<div class="modal-meta">' + [m.year, m.countries.join(' / ')].filter(Boolean).join(' · ') + '</div>' +
-        (m.rating ? '<div class="modal-rate">★ ' + m.rating.toFixed(1) +
-          '<span>' + (m.votes ? m.votes.toLocaleString('en-US') + ' 人评价' : '') + '</span></div>' : '') +
-        '<dl class="modal-dl">' +
-          '<dt>导演</dt><dd>' + (E(m.director) || '—') + '</dd>' +
-          '<dt>主演</dt><dd>' + (E(m.cast) || '—') + '</dd>' +
-          '<dt>类型</dt><dd>' + (g || '—') + '</dd>' +
-          '<dt>国家</dt><dd>' + (E(m.countries.join(' / ')) || '—') + '</dd>' +
-        '</dl>' +
-        '<div class="modal-actions">' +
-          '<button type="button" class="modal-watch' + (isW ? ' on' : '') + '" data-watch="' + E(m.sid) + '">' +
-            (isW ? '✓ 已看 · 点击取消' : (me ? '标记为已看' : '登录后标记')) + '</button>' +
-          '<a class="modal-link" href="' + E(m.url) + '" target="_blank" rel="noopener">在豆瓣打开 ↗</a>' +
+    '<div class="rec-no"><span>Cinefold Archive · 馆藏记录 <b>' + headCode + '</b></span><span>' + scopeLabel + '</span></div>' +
+    '<div class="detail-grid">' +
+      '<div class="detail-mount">' +
+        '<img src="' + POSTER + E(m.sid) + '.webp" alt="' + E(m.title) + ' 海报"' +
+          ' onerror="this.closest(\'.detail-mount\').classList.add(\'noimg\');this.remove()">' +
+        (isW ? '<span class="stamp">已看</span>' : '') +
+      '</div>' +
+      '<div class="detail-info">' +
+        '<div class="detail-kicker">' + kicker + '</div>' +
+        '<h2 class="detail-title">' + E(m.title) + '</h2>' +
+        '<div class="detail-sub">' + [m.year, (m.countries||[]).join(' / ')].filter(Boolean).join(' · ') +
+          (m.votes ? ' · ' + m.votes.toLocaleString('en-US') + ' 人评价' : '') + '</div>' +
+        (m.rating ? '<div class="detail-rate"><b>★ ' + m.rating.toFixed(1) + '</b><span>豆瓣评分</span></div>' : '') +
+        (isW ? '<div class="my-rating"><span class="lbl">我的评分</span>' +
+          (myRating
+            ? starsHTML(myRating) + '<span class="my-rating-score">' + myRating + ' 分</span>'
+            : '<span class="my-rating-none">未评分</span>') +
+          '<button type="button" class="btn-text my-rating-edit" data-edit="' + E(sid) + '">编辑记录</button></div>' : '') +
+        (isW && at ? '<div class="detail-when">记录于 ' + fmtYmd(at) + '</div>' : '') +
+        '<div class="fields">' +
+          '<div class="field-row"><span class="k">导演</span><span class="ldr"></span><span class="v">' + (E(m.director) || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">主演</span><span class="ldr"></span><span class="v">' + (E(m.cast) || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">类型</span><span class="ldr"></span><span class="v">' + (g || '—') + '</span></div>' +
+          '<div class="field-row"><span class="k">国家</span><span class="ldr"></span><span class="v">' + (E((m.countries||[]).join(' / ')) || '—') + '</span></div>' +
         '</div>' +
+        '<div class="detail-actions">' +
+          '<button type="button" class="stamp-btn' + (isW?' on':'') + '" data-watch="' + E(m.sid) + '">' +
+            (isW ? '撤销记录' : (me ? '记录看过' : '登录后记录')) + '</button>' +
+          '<a class="btn btn-line" href="' + E(m.url) + '" target="_blank" rel="noopener">豆瓣档案 ↗</a>' +
+        '</div>' +
+        '<p class="detail-note">观看记录与评分保存在你的个人空间，跨设备同步。</p>' +
+        '<div class="my-comment" id="modal-comment" hidden></div>' +
       '</div>' +
     '</div>';
   $('#modal-body').innerHTML = body;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  modalEl.classList.add('open');
+  modalEl.setAttribute('aria-hidden', 'false');
+  syncBodyLock();
+  fillModalComment(sid);
 }
 function closeModal(){
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  modalEl.classList.remove('open');
+  modalEl.setAttribute('aria-hidden', 'true');
+  syncBodyLock();
+}
+function syncBodyLock(){
+  const anyOpen = [modalEl, authEl, importEl, recordEl, confirmEl]
+    .some(el => el.classList.contains('open'));
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
 }
 
-/* ---------- catalog bar ---------- */
-function renderCatalogBar(){
-  const el = $('#catalog-bar');
-  if (!el) return;
-  const list = DATA.catalogs || (DATA.catalog ? [DATA.catalog] : []);
-  if (!list.length){ el.hidden = true; return; }
-  const cat = DATA.catalog || list[0];
-  const kicker = $('#kicker');
-  if (kicker && cat) kicker.innerHTML = E(cat.title) + (cat.subtitle ? ' <span>' + E(cat.subtitle) + '</span>' : '');
-  if (list.length > 1){
-    el.innerHTML = '<select class="catalog-select" id="catalog-select">' +
-      list.map(c => '<option value="' + E(c.slug) + '"' + (c.slug === cat.slug ? ' selected' : '') + '>' +
-        E(c.title) + '（' + (c.count || 0) + '）</option>').join('') + '</select>';
-    const sel = $('#catalog-select');
-    if (sel) sel.addEventListener('change', () => {
-      const u = new URL(location.href);
-      u.searchParams.set('catalog', sel.value);
-      location.href = u.toString();
-    });
-  } else {
-    el.innerHTML = '<span class="catalog-chip"><span>当前片库</span><b>' + E(cat.title) + '</b><span>· ' +
-      (cat.count || MOVIES.length) + ' 部</span></span>';
-  }
-}
-
-/* ---------- update ---------- */
+/* ---------- 总渲染 ---------- */
 function update(){
   const list = filtered();
-  const w = marks.size;
-  $('#count').textContent = '显示 ' + list.length + ' / ' + MOVIES.length + ' 部';
-  $('#n-unwatched').textContent = MOVIES.length - w;
-  $('#n-watched').textContent = w;
-  const ac = $('#acct-count');
-  if (ac) ac.textContent = w;
-  $('#grid').innerHTML = list.map(cardHTML).join('');
-  $('#empty').hidden = list.length !== 0;
-  if (state.status === 'watched' && !me) $('#empty').textContent = '登录后可以记录属于你自己的观看进度。';
-  else if (state.status === 'watched' && w === 0) $('#empty').textContent = '还没有标记已看的影片。在卡片右上角点「标记已看」，或用账号旁的「导入豆瓣已看」一键导入。';
+  const search = searchOn();
+  const watchedInCat = MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0);
+  const watchedAll = search ? ALL_MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0) : watchedInCat;
+  /* 口径分层：结果、状态计数、下拉为检索范围；台账、注记、图表、卷宗 tabs 保持当前片单 */
+  $('#n-unwatched').textContent = (search ? ALL_MOVIES.length : MOVIES.length) - watchedAll;
+  $('#n-watched').textContent = watchedAll;
+  $('#count').innerHTML = search
+    ? '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> / 全站 ' + ALL_MOVIES.length.toLocaleString('en-US') +
+      ' 部<span class="scope-note">全站检索</span>'
+    : '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> / 全卷 ' + MOVIES.length.toLocaleString('en-US') + ' 部';
+  $('#grid').innerHTML = list.map(m => cardHTML(m, {search})).join('');
+  const emptyEl = $('#empty');
+  const emptyText = $('#empty-text');
+  emptyEl.hidden = list.length !== 0;
+  if (state.status === 'watched' && !me) emptyText.textContent = '登录后可以记录属于你自己的观看进度。';
+  else if (state.status === 'watched' && watchedAll === 0) emptyText.textContent = '还没有任何观看记录。在卡片右下角点「看过」，或用账号旁的「导入记录」从豆瓜导入。';
   else if (list.length === 0 && state.q.trim() && state.status !== 'all'){
     const tokens = queryTokens();
-    const alt = MOVIES.filter(m => pass(m, 'q') && matchScore(m, tokens) > 0).length;
-    $('#empty').textContent = alt
-      ? '没有符合条件的影片；不限「已看 / 未看」时有 ' + alt + ' 部匹配，切换到「全部」查看。'
-      : '没有符合当前筛选条件的影片。';
-  }
-  else $('#empty').textContent = '没有符合当前筛选条件的影片。';
+    const alt = scopeMovies().filter(m => pass(m, 'q') && matchScore(m, tokens) > 0).length;
+    emptyText.textContent = alt
+      ? (search ? '全站' : '') + '没有符合条件的影片；不限「已看 / 未看」时有 ' + alt + ' 部匹配，切换到「全部」查看。'
+      : (search ? '全站检索无结果。换一个片名、导演或年份，或清空搜索回到当前卷宗。' : '当前检索条件下没有影片。试试放宽筛选，或重置检索。');
+  } else emptyText.textContent = search
+    ? '全站检索无结果。换一个片名、导演或年份，或清空搜索回到当前卷宗。'
+    : '当前检索条件下没有影片。试试放宽筛选，或重置检索。';
   renderBars('genre', null, 2);
   renderBars('director', 15, 2);
   renderBars('country', 10, 1);
   renderTimeChart();
   renderChips();
+  fillSelects();
   syncSelects();
+  renderAccount();
 }
 
-/* ---------- toast + watched actions ---------- */
+/* ---------- 账户 / 记录时间 ---------- */
+const AUTH_ITER = 310000;
+const enc = s => new TextEncoder().encode(s);
+async function api(path, body){
+  const opts = body === undefined ? {} : {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  };
+  const res = await fetch(path, opts);
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  return { status: res.status, data: data || {} };
+}
+async function deriveVerifier(username, password){
+  const salt = 'tspdt-v1:' + username.trim().toLowerCase();
+  const key = await crypto.subtle.importKey('raw', enc(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc(salt), iterations: AUTH_ITER, hash: 'SHA-256' }, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+function marksKey(name){ return 'tspdt-marks:' + name; }
+function cacheMarks(){
+  if (!me) return;
+  try {
+    localStorage.setItem(marksKey(me.username), JSON.stringify({
+      sids: [...marks],
+      times: Object.fromEntries(markTimes),
+      ratings: Object.fromEntries(markRatings),
+    }));
+  } catch (e) {}
+}
+function loadMarks(name){
+  try {
+    const raw = JSON.parse(localStorage.getItem(marksKey(name)) || 'null');
+    if (Array.isArray(raw)) return { sids: raw.map(String), times: new Map(), ratings: new Map() };
+    if (raw && Array.isArray(raw.sids)){
+      const times = new Map(), ratings = new Map();
+      for (const [k, v] of Object.entries(raw.times || {})) if (Number(v)) times.set(String(k), Number(v));
+      for (const [k, v] of Object.entries(raw.ratings || {})) if (Number.isFinite(Number(v))) ratings.set(String(k), Number(v));
+      return { sids: raw.sids.map(String), times, ratings };
+    }
+  } catch (e) {}
+  return { sids: [], times: new Map(), ratings: new Map() };
+}
+function applyServerMarks(data){
+  me = { username: data.user.username };
+  marks = new Set((data.marks || []).map(String));
+  markTimes = new Map();
+  markRatings = new Map();
+  markComments = new Map();
+  for (const pair of (data.markTimes || [])){
+    if (Array.isArray(pair) && pair[0] != null && Number(pair[1])) markTimes.set(String(pair[0]), Number(pair[1]));
+  }
+  for (const pair of (data.ratings || [])){
+    if (Array.isArray(pair) && pair[0] != null && Number.isFinite(Number(pair[1]))) markRatings.set(String(pair[0]), Number(pair[1]));
+  }
+  cacheMarks();
+}
+function renderAccount(){
+  const el = $('#account');
+  el.classList.toggle('is-user', !!me);
+  if (me){
+    const watchedAll = ALL_MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid))?1:0), 0);
+    const pct = ALL_MOVIES.length ? Math.round(watchedAll/ALL_MOVIES.length*100) : 0;
+    el.innerHTML = '<div class="acct-card">' +
+      '<div class="acct-meta"><span class="acct-name" data-profile title="打开个人空间">' + E(me.username) + '</span>' +
+        '<span class="acct-prog">已看 <b>' + watchedAll + '</b> / ' + ALL_MOVIES.length + '（' + pct + '%）</span>' +
+        '<span class="acct-rule"><i style="width:' + Math.max(2,pct) + '%"></i></span></div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-line" id="btn-space" style="padding:7px 11px">个人空间</button>' +
+      '<button type="button" class="btn btn-line" id="btn-import" style="padding:7px 11px">导入记录</button>' +
+      '<button type="button" class="btn btn-text" id="btn-logout">退出</button>';
+    $('#btn-space').addEventListener('click', openProfile);
+    $('#btn-logout').addEventListener('click', logout);
+    $('#btn-import').addEventListener('click', openImport);
+  } else {
+    el.innerHTML = '<button type="button" class="btn btn-seal" id="btn-auth">登录 / 注册</button>';
+    $('#btn-auth').addEventListener('click', () => openAuth('login'));
+  }
+}
+function offline(){
+  if (!navigator.onLine){ toast('离线状态，连网后再记录'); return true; }
+  return false;
+}
+
+/* ---------- 纸笺 ---------- */
 let toastTimer = null, toastUndo = null;
-const toastEl = $('#toast');
-function showToast(text, onUndo){
+function toast(text, onUndo){
   toastUndo = onUndo || null;
   $('#toast-text').textContent = text;
   $('#toast-undo').style.display = onUndo ? '' : 'none';
@@ -868,58 +1726,226 @@ function showToast(text, onUndo){
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 4200);
 }
 function hideToast(){ toastEl.classList.remove('show'); clearTimeout(toastTimer); toastUndo = null; }
-async function toggleWatched(sid){
-  const m = MOVIES.find(x => x.sid === sid);
-  if (!m) return;
-  if (!me){ pendingSid = sid; openAuth('login'); return; }
-  if (!navigator.onLine){ showToast('离线状态，连网后再标记'); return; }
-  const was = marks.has(sid);
-  const now = !was;
-  if (now) marks.add(sid); else marks.delete(sid);
-  cacheMarks();
-  renderAccount();
-  if (modal.classList.contains('open') && currentModalSid === sid) openModal(m);
-  update();
-  const short = m.title.split(/\s+[A-Za-z]/)[0] || m.title;
-  showToast(now ? '《' + short + '》已标记看过' : '已取消「已看」标记', () => toggleWatched(sid));
-  const { status } = await api('/api/marks', { sid, watched: now });
-  if (status === 200) return;
-  if (status === 401){
-    sessionExpired();
-    return;
-  }
-  if (now) marks.delete(sid); else marks.add(sid);
-  cacheMarks(); renderAccount(); update();
-  showToast('保存失败，请稍后重试');
-}
 $('#toast-undo').addEventListener('click', () => {
-  const fn = toastUndo;
-  hideToast();
-  if (fn) fn();
+  const fn = toastUndo; hideToast(); if (fn) fn();
 });
 
-/* ---------- account + auth UI ---------- */
-const authEl = $('#auth');
-function renderAccount(){
-  const el = $('#account');
-  if (me){
-    el.innerHTML = '<span class="acct-name">' + E(me.username) + '</span>' +
-      '<span class="acct-prog">已看 <b id="acct-count">' + marks.size + '</b> / ' + MOVIES.length + '</span>' +
-      '<button type="button" class="account-btn ghost" id="btn-import">导入豆瓣已看</button>' +
-      '<button type="button" class="account-btn ghost" id="btn-logout">退出</button>';
-    $('#btn-logout').addEventListener('click', logout);
-    $('#btn-import').addEventListener('click', openImport);
-  } else {
-    el.innerHTML = '<button type="button" class="account-btn" id="btn-auth">登录 / 注册</button>';
-    $('#btn-auth').addEventListener('click', () => openAuth('login'));
-  }
+/* ---------- 记录（看过 / 评分 / 短评） ---------- */
+function toggleWatched(sid){
+  sid = String(sid);
+  const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+  if (!m) return;
+  if (!me){ pendingSid = sid; openAuth('login'); return; }
+  if (offline()) return;
+  if (marks.has(sid)) unwatch(sid);
+  else openRecord(sid);
 }
+async function unwatch(sid){
+  sid = String(sid);
+  const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+  if (!m) return;
+  if (offline()) return;
+  const short = m.title.split(/\s+[A-Za-z]/)[0] || m.title;
+  const prev = {
+    rating: markRatings.get(sid) != null ? markRatings.get(sid) : null,
+    comment: markComments.get(sid) || null,
+  };
+  marks.delete(sid); markTimes.delete(sid); markRatings.delete(sid); markComments.delete(sid);
+  cacheMarks();
+  update();
+  if (profileOn) renderProfile();
+  if (modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
+  const { status } = await api('/api/marks', { sid, watched: false });
+  if (status === 200){ toast('已撤销《' + short + '》的记录', () => restoreRecord(sid, prev)); return; }
+  if (status === 401){ sessionExpired(); return; }
+  marks.add(sid); markTimes.set(sid, Date.now());
+  if (prev.rating != null) markRatings.set(sid, prev.rating);
+  if (prev.comment) markComments.set(sid, prev.comment);
+  cacheMarks();
+  update();
+  if (profileOn) renderProfile();
+  if (modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
+  toast('保存失败，请稍后重试');
+}
+async function restoreRecord(sid, prev){
+  const { status } = await api('/api/marks', { sid, watched: true, rating: prev.rating, comment: prev.comment });
+  if (status === 200){
+    const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+    marks.add(sid); markTimes.set(sid, Date.now());
+    if (prev.rating != null) markRatings.set(sid, prev.rating);
+    if (prev.comment) markComments.set(sid, prev.comment);
+    cacheMarks();
+    update();
+    if (profileOn) renderProfile();
+    if (m && modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
+    toast('已恢复记录');
+    return;
+  }
+  if (status === 401){ sessionExpired(); return; }
+  toast('恢复失败，请稍后重试');
+}
+
+let recordSid = null, recordStars = 0;
+function recordStarsHTML(){
+  let out = '';
+  for (let i = 1; i <= 5; i++){
+    const full = recordStars >= i;
+    const half = !full && recordStars === i - 0.5;
+    out += '<span class="star-cell">' + starGlyph(full ? '100%' : (half ? '50%' : '')) +
+      '<button type="button" class="star-half l" data-star="' + (i - 0.5) + '" aria-label="' + (i - 0.5) + ' 星" title="' + (i - 0.5) + ' 星"></button>' +
+      '<button type="button" class="star-half r" data-star="' + i + '" aria-label="' + i + ' 星" title="' + i + ' 星"></button>' +
+      '</span>';
+  }
+  $('#record-stars').innerHTML = out;
+  const score = recordStars ? Math.round(recordStars * 2) : 0;
+  $('#record-hint').textContent = recordStars
+    ? recordStars + ' 星 · ' + score + ' 分（再点同一处取消）'
+    : '点星打分 · 支持半颗星';
+}
+function updateCommentCount(){
+  $('#record-comment-count').textContent = $('#record-comment').value.length + ' / 1000';
+}
+function showCommentBox(show){
+  $('#record-comment-box').hidden = !show;
+  $('#record-comment-toggle').textContent = show ? '收起短评' : '＋ 写短评';
+}
+async function openRecord(sid){
+  sid = String(sid);
+  const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+  if (!m) return;
+  if (!me){ pendingSid = sid; openAuth('login'); return; }
+  if (offline()) return;
+  recordSid = sid;
+  recordStars = Math.round(markRatings.get(sid) || 0) / 2;
+  $('#record-film').textContent = '《' + m.title + '》';
+  $('#record-err').textContent = '';
+  const btn = $('#record-save');
+  btn.disabled = false;
+  btn.textContent = '保存记录';
+  $('#record-comment').value = markComments.get(sid) || '';
+  updateCommentCount();
+  showCommentBox(!!$('#record-comment').value);
+  recordStarsHTML();
+  recordEl.classList.add('open');
+  recordEl.setAttribute('aria-hidden', 'false');
+  syncBodyLock();
+  if (markComments.has(sid)) return;
+  try {
+    const { status, data } = await api('/api/marks?sid=' + encodeURIComponent(sid));
+    if (status === 200 && data.mark && recordSid === sid){
+      if (data.mark.rating != null) markRatings.set(sid, Number(data.mark.rating));
+      if (data.mark.at && !markTimes.has(sid)) markTimes.set(sid, Number(data.mark.at));
+      const c = data.mark.comment ? String(data.mark.comment) : null;
+      markComments.set(sid, c);
+      if (c){
+        $('#record-comment').value = c;
+        updateCommentCount();
+        showCommentBox(true);
+      }
+      recordStars = Math.round(markRatings.get(sid) || 0) / 2;
+      recordStarsHTML();
+    }
+  } catch (e) {}
+}
+function closeRecord(){
+  recordEl.classList.remove('open');
+  recordEl.setAttribute('aria-hidden', 'true');
+  recordSid = null;
+  syncBodyLock();
+}
+async function saveRecord(){
+  if (!recordSid) return;
+  const sid = recordSid;
+  const rating = recordStars ? Math.round(recordStars * 2) : null;
+  const comment = $('#record-comment').value.replace(/\s+/g, ' ').trim().slice(0, 1000) || null;
+  const m = ALL_MOVIES.find(x => String(x.sid) === sid);
+  const short = m ? (m.title.split(/\s+[A-Za-z]/)[0] || m.title) : sid;
+  const was = marks.has(sid);
+  const btn = $('#record-save');
+  btn.disabled = true;
+  btn.textContent = '正在保存…';
+  try {
+    const { status, data } = await api('/api/marks', { sid, watched: true, rating, comment });
+    btn.textContent = '保存记录';
+    if (status === 200){
+      marks.add(sid);
+      if (!markTimes.has(sid)) markTimes.set(sid, Date.now());
+      if (rating != null) markRatings.set(sid, rating); else markRatings.delete(sid);
+      markComments.set(sid, comment);
+      cacheMarks();
+      update();
+      if (profileOn) renderProfile();
+      if (!was){
+        const st = document.querySelector('.card[data-sid="' + sid + '"] .stamp');
+        if (st) st.classList.add('fresh');
+      }
+      closeRecord();
+      if (m && modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
+      if (was) toast('《' + short + '》记录已更新');
+      else toast('《' + short + '》已记录' + (rating ? ' · ' + rating + ' 分' : ''), () => toggleWatched(sid));
+      return;
+    }
+    if (status === 401){ closeRecord(); sessionExpired(); return; }
+    $('#record-err').textContent = (data && data.error) || '保存失败，请稍后重试';
+  } catch (e){
+    btn.textContent = '保存记录';
+    $('#record-err').textContent = '网络错误，请稍后重试';
+  }
+  btn.disabled = false;
+}
+
+/* ---------- 清空记录 ---------- */
+function openClearConfirm(){
+  if (!me) return;
+  $('#confirm-text').textContent = marks.size
+    ? '将删除 ' + marks.size + ' 条「看过」记录，连同评分与短评一起清除，之后无法恢复。'
+    : '当前没有可清空的记录。';
+  $('#confirm-err').textContent = '';
+  const btn = $('#confirm-go');
+  btn.disabled = marks.size === 0;
+  btn.textContent = '确认清空';
+  confirmEl.classList.add('open');
+  confirmEl.setAttribute('aria-hidden', 'false');
+  syncBodyLock();
+}
+function closeConfirm(){
+  confirmEl.classList.remove('open');
+  confirmEl.setAttribute('aria-hidden', 'true');
+  syncBodyLock();
+}
+async function doClearMarks(){
+  const btn = $('#confirm-go');
+  btn.disabled = true;
+  btn.textContent = '正在清空…';
+  try {
+    const { status, data } = await api('/api/marks/clear', {});
+    if (status === 200){
+      marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map();
+      cacheMarks();
+      update();
+      if (profileOn) renderProfile();
+      closeConfirm();
+      toast('已清空 ' + ((data && data.count) || 0) + ' 条记录');
+      return;
+    }
+    if (status === 401){ closeConfirm(); sessionExpired(); return; }
+    $('#confirm-err').textContent = (data && data.error) || '清空失败，请稍后重试';
+  } catch (e){
+    $('#confirm-err').textContent = '网络错误，请稍后重试';
+  }
+  btn.disabled = false;
+  btn.textContent = '确认清空';
+}
+
+/* ---------- 阅览证 ---------- */
+let authMode = 'login';
 function setAuthMode(mode){
   authMode = mode;
-  $('#auth-title').textContent = mode === 'register' ? '注册' : '登录';
-  $('#auth-submit').textContent = mode === 'register' ? '创建账号' : '登录';
-  $('#auth-form').classList.toggle('auth-mode-register', mode === 'register');
-  $('#auth-form [name=password]').setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+  $('#auth-title').textContent = mode === 'register' ? '新办阅览证' : '阅览证';
+  $('#auth-submit').textContent = mode === 'register' ? '办证并登录' : '登录';
+  $('#auth-form').classList.toggle('register', mode === 'register');
+  const pw = $('#auth-form [name=password]');
+  pw.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
   [...document.querySelectorAll('#auth-tabs button')].forEach(b => b.classList.toggle('on', b.dataset.authTab === mode));
   $('#auth-err').textContent = '';
 }
@@ -927,13 +1953,13 @@ function openAuth(mode){
   setAuthMode(mode || 'login');
   authEl.classList.add('open');
   authEl.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyLock();
   setTimeout(() => { const el = $('#auth-form [name=username]'); if (el) el.focus(); }, 60);
 }
 function closeAuth(){
   authEl.classList.remove('open');
   authEl.setAttribute('aria-hidden', 'true');
-  if (!modal.classList.contains('open')) document.body.style.overflow = '';
+  syncBodyLock();
 }
 async function submitAuth(e){
   e.preventDefault();
@@ -946,21 +1972,19 @@ async function submitAuth(e){
   err.textContent = '';
   const btn = $('#auth-submit');
   btn.disabled = true;
-  btn.textContent = '正在校验…';
+  btn.textContent = '正在核对…';
   try {
     const verifier = await deriveVerifier(username, password);
     const { status, data } = await api(authMode === 'login' ? '/api/login' : '/api/register',
       { username, verifier, iterations: AUTH_ITER });
     if (status === 200 && data.user){
-      me = { username: data.user.username };
-      marks = new Set((data.marks || []).map(String));
-      cacheMarks();
+      applyServerMarks(data);
       localStorage.setItem('tspdt-last-user', me.username);
       closeAuth();
       renderAccount();
       update();
-      showToast(authMode === 'login' ? '已登录：' + me.username : '注册成功：' + me.username);
-      if (pendingSid){ const sid = pendingSid; pendingSid = null; setTimeout(() => toggleWatched(sid), 120); }
+      toast(authMode === 'login' ? '已登录：' + me.username : '个人空间已就绪：' + me.username);
+      if (pendingSid){ const sid = pendingSid; pendingSid = null; setTimeout(() => toggleWatched(sid), 150); }
     } else {
       err.textContent = (data && data.error) || '操作失败，请重试';
     }
@@ -968,57 +1992,66 @@ async function submitAuth(e){
     err.textContent = '网络错误，请检查连接后重试';
   } finally {
     btn.disabled = false;
-    btn.textContent = authMode === 'register' ? '创建账号' : '登录';
+    btn.textContent = authMode === 'register' ? '办证并登录' : '登录';
   }
 }
-async function logout(){
-  try { await api('/api/logout', {}); } catch (e) {}
-  me = null; marks = new Set();
+function sessionExpired(){
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map();
   localStorage.removeItem('tspdt-last-user');
   renderAccount();
   update();
-  showToast('已退出登录');
+  closeImport();
+  if (profileOn) closeProfile();
+  openAuth('login');
+  toast('登录已过期，请重新登录');
+}
+async function logout(){
+  try { await api('/api/logout', {}); } catch (e) {}
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map();
+  localStorage.removeItem('tspdt-last-user');
+  if (profileOn) closeProfile();
+  renderAccount();
+  update();
+  toast('已退出登录');
 }
 async function initAuth(){
   const last = localStorage.getItem('tspdt-last-user');
   if (last){
     me = { username: last };
-    marks = loadMarks(last);
+    const cached = loadMarks(last);
+    marks = new Set(cached.sids);
+    markTimes = cached.times;
+    markRatings = cached.ratings;
+    markComments = new Map();
     renderAccount();
     update();
   }
   try {
     const { status, data } = await api('/api/me');
     if (status === 200 && data.user){
-      me = { username: data.user.username };
-      marks = new Set((data.marks || []).map(String));
-      cacheMarks();
+      applyServerMarks(data);
       localStorage.setItem('tspdt-last-user', me.username);
     } else {
-      me = null; marks = new Set();
+      me = null; marks = new Set(); markTimes = new Map();
       localStorage.removeItem('tspdt-last-user');
     }
   } catch (e) {
-    if (!last){ me = null; marks = new Set(); }
+    if (!last){ me = null; marks = new Set(); markTimes = new Map(); }
   }
   renderAccount();
   update();
+  if (profileOn) renderProfile();
 }
-$('#auth-tabs').addEventListener('click', e => {
-  const b = e.target.closest('button[data-auth-tab]');
-  if (b) setAuthMode(b.dataset.authTab);
-});
-authEl.addEventListener('click', e => { if (e.target.closest('[data-auth-close]')) closeAuth(); });
-$('#auth-form').addEventListener('submit', submitAuth);
 
-/* ---------- douban import ---------- */
-const importEl = $('#import');
+/* ---------- 导入记录（豆瓜） ---------- */
 let importAbort = false;
 let importMatched = new Set();
+let importTimes = new Map();
+let importRatings = new Map();
+let importComments = new Map();
 let importScanned = 0;
 let importTotal = null;
 let importNewSids = [];
-
 function parseUidInput(value){
   const s = String(value || '').trim();
   if (!s) return '';
@@ -1033,14 +2066,14 @@ function showImportStep(step){
 function renderImportProgress(){
   const pct = importTotal ? Math.min(99, Math.round(importScanned * 100 / importTotal)) : (importScanned ? 40 : 0);
   $('#import-bar').style.width = pct + '%';
-  $('#import-status').textContent = '已读取 ' + importScanned + (importTotal ? ' / ' + importTotal : '') +
-    ' 部，片库内匹配 ' + importMatched.size + ' 部';
+  $('#import-status').textContent = '已查阅 ' + importScanned + (importTotal ? ' / ' + importTotal : '') +
+    ' 部，馆藏匹配 ' + importMatched.size + ' 部';
 }
 function openImport(){
   importAbort = true;
   importEl.classList.add('open');
   importEl.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  syncBodyLock();
   $('#import-uid').value = localStorage.getItem('tspdt-douban-uid') || '';
   $('#import-err').textContent = '';
   showImportStep('uid');
@@ -1050,21 +2083,18 @@ function closeImport(){
   importAbort = true;
   importEl.classList.remove('open');
   importEl.setAttribute('aria-hidden', 'true');
-  if (!modal.classList.contains('open') && !authEl.classList.contains('open')) document.body.style.overflow = '';
-}
-function sessionExpired(){
-  me = null; marks = new Set();
-  localStorage.removeItem('tspdt-last-user');
-  renderAccount();
-  update();
-  closeImport();
-  openAuth('login');
-  showToast('登录已过期，请重新登录');
+  syncBodyLock();
 }
 async function scanDouban(){
   const uid = parseUidInput($('#import-uid').value);
-  if (!uid){ $('#import-err').textContent = '请输入豆瓣 ID 或主页链接'; return; }
-  importAbort = false; importMatched = new Set(); importScanned = 0; importTotal = null;
+  if (!uid){ $('#import-err').textContent = '请输入豆瓜 ID 或主页链接'; return; }
+  importAbort = false;
+  importMatched = new Set();
+  importTimes = new Map();
+  importRatings = new Map();
+  importComments = new Map();
+  importScanned = 0;
+  importTotal = null;
   $('#import-err').textContent = '';
   showImportStep('progress');
   renderImportProgress();
@@ -1073,7 +2103,7 @@ async function scanDouban(){
   try {
     while (!importAbort){
       const starts = [];
-      for (let i = 0; i < CONC; i++) starts.push(start + i * 15);
+      for (let i = 0; i < CONC; i++) starts.push(start + i * 30);
       const results = await Promise.all(starts.map(s =>
         api('/api/import/douban?uid=' + encodeURIComponent(uid) + '&start=' + s)));
       let done = false;
@@ -1081,12 +2111,19 @@ async function scanDouban(){
         if (importAbort) return;
         if (r.status === 401){ sessionExpired(); return; }
         if (r.status !== 200) throw new Error((r.data && r.data.error) || '读取失败，请稍后重试');
+        for (const it of (r.data.items || [])){
+          const sid = String(it.sid);
+          importMatched.add(sid);
+          if (it.at != null) importTimes.set(sid, Number(it.at));
+          if (it.rating != null) importRatings.set(sid, Number(it.rating));
+          if (it.comment) importComments.set(sid, String(it.comment));
+        }
         for (const s of (r.data.matched || [])) importMatched.add(String(s));
         importScanned += Number(r.data.scanned || 0);
         if (r.data.total && !importTotal) importTotal = Number(r.data.total);
         if (r.data.done) done = true;
       }
-      start += CONC * 15;
+      start += CONC * 30;
       renderImportProgress();
       if (done || start > 4500) break;
     }
@@ -1099,63 +2136,94 @@ async function scanDouban(){
     $('#import-err').textContent = (e && e.message) || '读取失败，请稍后重试';
   }
 }
-function checkedHiddenSids(){
-  return [...document.querySelectorAll('#import-hidden-list input:checked:not(:disabled)')].map(i => i.value);
+function importSyncSids(){
+  const out = [];
+  if (!me) return out;
+  for (const sid of importMatched){
+    if (!marks.has(sid)) continue;
+    const at = importTimes.get(sid);
+    const rt = importRatings.get(sid);
+    const needRating = rt != null && !markRatings.has(sid);
+    const needDate = at != null && (!markTimes.has(sid) || fmtYmd(markTimes.get(sid)) !== fmtYmd(at));
+    if (needRating || needDate) out.push(sid);
+  }
+  return out;
 }
 function refreshImportConfirm(){
-  const total = importNewSids.length + checkedHiddenSids().length;
+  const syncN = importSyncSids().length;
   const btn = $('#import-confirm');
-  btn.disabled = total === 0;
-  btn.textContent = total ? '导入 ' + total + ' 部' : '无需导入';
+  const parts = [];
+  if (importNewSids.length) parts.push('记录 ' + importNewSids.length + ' 部');
+  if (syncN) parts.push('校正 ' + syncN + ' 部');
+  btn.disabled = parts.length === 0;
+  btn.textContent = parts.length ? parts.join(' · ') : '无需记录';
 }
 function renderImportResult(){
   importNewSids = [...importMatched].filter(s => !marks.has(s));
+  const syncSids = importSyncSids();
   const newSet = new Set(importNewSids);
-  const fresh = MOVIES.filter(m => newSet.has(m.sid)).sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9));
-  const hidden = MOVIES.filter(m => HIDDEN.has(m.sid)).sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9));
-  const pendingHidden = hidden.filter(m => !marks.has(m.sid) && !importMatched.has(m.sid)).length;
-  $('#import-result-text').textContent = '豆瓣看过 ' + importScanned + ' 部，片库中匹配 ' + importMatched.size + ' 部' +
-    (importNewSids.length ? '，其中 ' + importNewSids.length + ' 部尚未标记。' : '，全部已经标记过了。') +
-    (pendingHidden ? '另有 ' + pendingHidden + ' 部匿名隐藏条目待确认。' : '');
+  const fresh = ALL_MOVIES.filter(m => newSet.has(String(m.sid))).sort((a,b) => (rankOf(a)||1e9)-(rankOf(b)||1e9));
+  const dated = importNewSids.filter(s => importTimes.get(s)).length;
+  const ratedN = importNewSids.filter(s => importRatings.get(s) != null).length;
+  const commentN = importNewSids.filter(s => importComments.get(s)).length;
+  let text = '豆瓜看过 ' + importScanned + ' 部，馆藏匹配 ' + importMatched.size + ' 部';
+  if (importNewSids.length){
+    const detail = [];
+    if (dated) detail.push(dated + ' 部带豆瓜「看过」日期');
+    if (ratedN) detail.push(ratedN + ' 部带个人评分');
+    if (commentN) detail.push(commentN + ' 部带短评');
+    text += '，其中 ' + importNewSids.length + ' 部尚未记录' + (detail.length ? '（' + detail.join('、') + '）' : '') + '。';
+  } else {
+    text += '，全部已经记录过。';
+  }
+  if (syncSids.length) text += '另有 ' + syncSids.length + ' 部已记录，可按豆瓜记录校正日期或补录评分。';
+  $('#import-result-text').textContent = text;
   const shown = fresh.slice(0, 12);
-  $('#import-list').innerHTML = shown.map(m =>
-    '<li><span class="rank">#' + (m.rank || '—') + '</span><span>' + E(m.title) + '</span></li>').join('') +
+  $('#import-list').innerHTML = shown.map(m => {
+    const sid = String(m.sid);
+    const at = importTimes.get(sid);
+    const rt = importRatings.get(sid);
+    const cm = importComments.get(sid);
+    const stars = rt != null ? '<span class="imp-stars" title="豆瓜个人评分">' + '★'.repeat(Math.round(rt / 2)) + '</span>' : '';
+    const cmTag = cm ? '<span class="imp-tag" title="' + E(cm) + '">短评</span>' : '';
+    return '<li><span class="rank">' + archiveCode(m) + '</span><span>' + E(m.title) + '</span>' +
+      '<span class="imp-date">' + stars + cmTag + (at ? fmtYmd(at) : '—') + '</span></li>';
+  }).join('') +
     (fresh.length > shown.length ? '<li class="more">等 ' + fresh.length + ' 部</li>' : '');
   $('#import-list').hidden = fresh.length === 0;
-  const hiddenBox = $('#import-hidden');
-  if (hidden.length){
-    hiddenBox.hidden = false;
-    $('#import-hidden-h').textContent = '豆瓣对未登录访问隐藏了以下 ' + hidden.length +
-      ' 部榜单影片（多为限制级或仅自己可见），无法自动判断。请勾选你实际看过的：';
-    $('#import-hidden-list').innerHTML = hidden.map(m => {
-      const done = marks.has(m.sid) || importMatched.has(m.sid);
-      return '<label class="import-hidden-item' + (done ? ' done' : '') + '">' +
-        '<input type="checkbox" value="' + E(m.sid) + '"' + (done ? ' checked disabled' : '') + '>' +
-        '<span class="rank">#' + (m.rank || '—') + '</span><span>' + E(m.title) + '</span></label>';
-    }).join('');
-  } else {
-    hiddenBox.hidden = true;
-    $('#import-hidden-list').innerHTML = '';
-  }
   $('#import-result-err').textContent = '';
   refreshImportConfirm();
   showImportStep('result');
 }
 async function confirmImport(){
-  const sids = [...importNewSids, ...checkedHiddenSids()];
-  if (!sids.length) return;
+  const syncSids = importSyncSids();
+  const pack = sid => ({
+    sid,
+    at: importTimes.get(sid) || null,
+    rating: importRatings.get(sid) != null ? importRatings.get(sid) : null,
+    comment: importComments.get(sid) || null,
+  });
+  const items = importNewSids.slice().map(pack).concat(syncSids.map(pack));
+  if (!items.length) return;
   const btn = $('#import-confirm');
   btn.disabled = true;
   btn.textContent = '正在导入…';
   try {
-    const { status, data } = await api('/api/marks/import', { sids });
+    const { status, data } = await api('/api/marks/import', { items, sids: items.map(x => x.sid) });
     if (status === 200){
-      for (const s of sids) marks.add(s);
+      for (const it of items){
+        const sid = String(it.sid);
+        marks.add(sid);
+        if (it.at) markTimes.set(sid, it.at);
+        else if (!markTimes.has(sid)) markTimes.set(sid, Date.now());
+        if (it.rating != null && !markRatings.has(sid)) markRatings.set(sid, it.rating);
+        markComments.delete(sid);
+      }
       cacheMarks();
-      renderAccount();
       update();
+      if (profileOn) renderProfile();
       closeImport();
-      showToast('已导入 ' + sids.length + ' 部已看');
+      toast('已导入 ' + items.length + ' 部' + (syncSids.length ? '（含 ' + syncSids.length + ' 部校正）' : ''));
       return;
     }
     if (status === 401){ sessionExpired(); return; }
@@ -1166,26 +2234,183 @@ async function confirmImport(){
   btn.disabled = false;
   refreshImportConfirm();
 }
-$('#import-scan').addEventListener('click', scanDouban);
-$('#import-hidden-list').addEventListener('change', refreshImportConfirm);
-$('#import-cancel').addEventListener('click', closeImport);
-$('#import-confirm').addEventListener('click', confirmImport);
-importEl.addEventListener('click', e => { if (e.target.closest('[data-import-close]')) closeImport(); });
-$('#import-uid').addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); scanDouban(); }
-});
 
-/* ---------- events ---------- */
-function toggle(dim, value){
-  if (dim === 'q'){ state.q = ''; $('#q').value = ''; }
-  else {
-    if (dim === 'year') state.decade = null;
-    if (dim === 'decade') state.year = null;
-    state[dim] = (state[dim] === value) ? null : value;
+/* ---------- 个人空间 ---------- */
+let profileOn = false, profAll = false;
+const MILESTONES = [['第一部',1],['破百',100],['五百',500],['千卷',1000]];
+function watchedMovies(){
+  return ALL_MOVIES.filter(m => marks.has(String(m.sid)))
+    .map(m => ({ m, at: Number(markTimes.get(String(m.sid))) || 0 }))
+    .sort((a,b) => b.at - a.at || (a.m.rank||1e9) - (b.m.rank||1e9));
+}
+function renderProfDecade(entries){
+  const el = $('#prof-decade');
+  const c = new Map();
+  for (const {m} of entries){ const d = decadeOf(m.year); if (d) c.set(d, (c.get(d)||0)+1); }
+  const keys = [...c.keys()].sort((a,b) => a-b);
+  if (!keys.length){ el.innerHTML = '<div class="prof-empty">还没有足够的观影记录。</div>'; return; }
+  const max = Math.max(...c.values());
+  const H = Math.max(50, (el.clientHeight || 232) - 42);
+  el.innerHTML = keys.map(k => {
+    const v = c.get(k) || 0;
+    const h = Math.max(2, Math.round(v/max*H));
+    const label = k % 20 === 0 ? k + 's' : '';
+    return '<div class="dec-col" title="' + k + 's · ' + v + ' 部">' +
+      '<span class="v">' + v + '</span>' +
+      '<span class="col" style="height:' + h + 'px;background:var(--seal);opacity:.8"></span>' +
+      '<span class="x">' + label + '</span></div>';
+  }).join('');
+}
+function renderProfBars(sel, key, entries, topN, twoCols){
+  const el = $(sel);
+  const c = new Map();
+  for (const {m} of entries) for (const v of new Set(dimValues(m, key))) c.set(v, (c.get(v)||0)+1);
+  const keys = [...c.entries()].sort((a,b) => b[1]-a[1] || String(a[0]).localeCompare(String(b[0]),'zh-Hans-CN')).slice(0, topN);
+  if (!keys.length){ el.innerHTML = '<div class="prof-empty">还没有足够的观影记录。</div>'; return; }
+  const max = keys[0][1];
+  const rows = keys.map(([k,v]) =>
+    '<div class="bar-row plain"><span class="lbl">' + E(k) + '</span>' +
+    '<span class="track"><span class="fill" style="width:' + Math.max(2, v/max*100) + '%"></span></span>' +
+    '<span class="num">' + v + '</span></div>');
+  if (twoCols){
+    const half = Math.ceil(rows.length/2);
+    el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
+  } else el.innerHTML = rows.join('');
+}
+function renderProfile(){
+  if (!me) return;
+  const entries = watchedMovies();
+  const total = ALL_MOVIES.length, w = entries.length;
+  const pct = total ? w/total*100 : 0;
+  $('#profSeal').textContent = me.username.slice(0,1);
+  $('#profName').textContent = me.username;
+  $('#profCert').textContent = '个人空间 NO.CF-' + (1000 + sidHash(me.username) % 9000) + ' · 观看记录跨设备同步';
+  $('#profMilestones').innerHTML = MILESTONES.map(([name, need]) => {
+    const on = w >= need;
+    return '<div class="mile ' + (on ? 'on' : 'off') + '"><span class="mile-stamp">' + name + '</span>' +
+      '<span class="mile-cap">' + (on ? need + ' 部' : '还差 ' + Math.max(0, need - w)) + '</span></div>';
+  }).join('');
+  $('#profWatched').textContent = w.toLocaleString('en-US');
+  $('#profAll').textContent = total.toLocaleString('en-US');
+  $('#profBar').style.width = (pct ? Math.max(0.8, pct) : 0) + '%';
+  $('#profCap').textContent = '已看 ' + pct.toFixed(1) + '% · 未看 ' + (total - w).toLocaleString('en-US') + ' 部';
+  $('#profCats').innerHTML = CATALOGS.map((c,i) => {
+    const sids = (c.sids || []).map(String);
+    const done = sids.reduce((a,s) => a + (marks.has(s) ? 1 : 0), 0);
+    const pr = done && sids.length ? done / sids.length * 100 : 0;
+    return '<button type="button" class="pcat" data-prof-cat="' + E(c.slug) + '">' +
+      '<span class="k">卷' + (ROMAN[i] || '') + '</span>' +
+      '<span class="n">' + E(c.title) + '</span>' +
+      '<span class="t"><i style="width:' + pr.toFixed(2) + '%' + (done ? ';min-width:5px' : '') + '"></i></span>' +
+      '<span class="c">' + done + ' / ' + sids.length + '</span></button>';
+  }).join('');
+  renderProfDecade(entries);
+  renderProfBars('#prof-country', 'country', entries, 8);
+  renderProfBars('#prof-director', 'director', entries, 12, true);
+  /* 观影日志：真实 watched_at 倒序，按月分组 */
+  const LOG_N = 30;
+  const shown = entries.slice(0, LOG_N);
+  $('#profRecentNote').textContent = entries.length
+    ? (entries.length > shown.length ? '最近 ' + shown.length + ' 条 · 共 ' + w + ' 条记录' : '共 ' + w + ' 条记录')
+    : '共 0 条记录';
+  if (!shown.length){
+    $('#profLog').innerHTML = '<div class="prof-empty">还没有观影记录。去馆藏里，把看过的影片记录下来，这里会按时间排列。</div>';
+  } else {
+    const groups = [];
+    for (const it of shown){
+      const key = it.at ? fmtMonth(it.at) : '时间未记录';
+      let g = groups.find(x => x.key === key);
+      if (!g){ g = {key, items: []}; groups.push(g); }
+      g.items.push(it);
+    }
+    $('#profLog').innerHTML = groups.map(g =>
+      '<div class="tgroup">' +
+        '<div class="tg-head"><span class="tg-m">' + g.key + '</span><span class="tg-c">' + g.items.length + ' 条</span></div>' +
+        g.items.map(it => {
+          const m = it.m;
+          const dir = m.director ? m.director.split(/\s*\/\s*/)[0] : '';
+          const meta = [dir, (m.countries||[])[0], m.year].filter(Boolean).join(' · ');
+          const day = it.at ? String(new Date(it.at).getDate()).padStart(2,'0') + ' 日' : '—';
+          const rt = markRatings.get(String(m.sid));
+          return '<button type="button" class="tentry" data-prof-sid="' + E(m.sid) + '">' +
+            '<span class="te-rail"><i class="te-dot"></i></span>' +
+            '<span class="te-date">' + day + '</span>' +
+            '<span class="te-main"><span class="te-title">' + E(m.title) + '</span>' +
+              '<span class="te-meta">' + E(meta) + '</span></span>' +
+            '<span class="te-side">' + archiveCode(m) +
+              (rt ? '<span class="te-side-rate" title="我的评分">★ ' + rt + '</span>' : '') + '</span></button>';
+        }).join('') +
+      '</div>').join('');
   }
-  update();
+  /* 阅览注记 */
+  const items = [];
+  const decCount = new Map();
+  for (const {m} of entries){ const d = decadeOf(m.year); if (d) decCount.set(d, (decCount.get(d)||0)+1); }
+  const topDec = [...decCount.entries()].sort((a,b) => b[1]-a[1])[0];
+  if (topDec) items.push(['一','年代驻地','观影集中在 <b>' + topDec[0] + 's</b>：' + topDec[1] + ' 部，占已看 ' + Math.round(topDec[1]/Math.max(1,w)*100) + '%。']);
+  const byDir = new Map();
+  for (const {m} of entries) for (const d of dimValues(m, 'director')) byDir.set(d, (byDir.get(d)||0)+1);
+  const topDir = [...byDir.entries()].sort((a,b) => b[1]-a[1])[0];
+  if (topDir) items.push(['二','作者偏好','<b>' + E(topDir[0]) + '</b> 以 ' + topDir[1] + ' 部居首。']);
+  const byCountry = new Map();
+  for (const {m} of entries) for (const c of (m.countries || [])) byCountry.set(c, (byCountry.get(c)||0)+1);
+  const topC = [...byCountry.entries()].sort((a,b) => b[1]-a[1]).slice(0,3);
+  if (topC.length) items.push(['三','国别足迹', topC.map(([k,v]) => E(k) + ' ' + v).join(' · ') + '，共 ' + byCountry.size + ' 个国家/地区。']);
+  if (!items.length) items.push(['一','档案空白','开始记录看过的影片，这里会写下你的观影侧写。']);
+  $('#profNotes').innerHTML = items.map(([n,t,b]) =>
+    '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
+    '<div class="note-b">' + b + '</div></div>').join('');
+  /* 已看片目：默认最近 12 张，可展开为全部记录 */
+  const cards = profAll ? entries.map(x => x.m) : shown.slice(0, 12).map(x => x.m);
+  $('#profGrid').innerHTML = cards.length
+    ? cards.map(m => cardHTML(m, {global: true})).join('')
+    : '<div class="prof-empty">片目还是空的。去馆藏里记录看过的影片。</div>';
+  const allBtn = $('#profAllBtn');
+  allBtn.textContent = profAll ? '收起' : '查看全部 →';
+  allBtn.setAttribute('aria-expanded', String(profAll));
+}
+function openProfile(){
+  if (!me){ openAuth('login'); return; }
+  profileOn = true;
+  profAll = false;
+  document.body.classList.add('profile-on');
+  $('#homeView').hidden = true;
+  $('#profileView').hidden = false;
+  renderProfile();
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+function closeProfile(){
+  profileOn = false;
+  document.body.classList.remove('profile-on');
+  $('#homeView').hidden = false;
+  $('#profileView').hidden = true;
+  window.scrollTo({top: 0, behavior: 'instant'});
 }
 
+/* ---------- 馆藏构成收起 ---------- */
+let explorerNarrow = null;
+function syncCollapse(){
+  const narrow = app.clientWidth < 760;
+  if (narrow === explorerNarrow) return;
+  explorerNarrow = narrow;
+  explorer.classList.toggle('collapsed', narrow);
+  $('#explorerToggle').textContent = narrow ? '展开' : '收起';
+  $('#explorerToggle').setAttribute('aria-expanded', String(!narrow));
+}
+$('#explorerToggle').addEventListener('click', () => {
+  const collapsed = explorer.classList.toggle('collapsed');
+  $('#explorerToggle').textContent = collapsed ? '展开' : '收起';
+  $('#explorerToggle').setAttribute('aria-expanded', String(!collapsed));
+  if (!collapsed) renderTimeChart();
+});
+
+/* ---------- 事件 ---------- */
+$('#volTabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  setCatalog(b.dataset.cat, true);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
 $('#time-seg').addEventListener('click', e => {
   const b = e.target.closest('button[data-view]');
   if (!b) return;
@@ -1193,17 +2418,15 @@ $('#time-seg').addEventListener('click', e => {
   [...document.querySelectorAll('#time-seg button')].forEach(x => x.classList.toggle('on', x === b));
   update();
 });
-
-$('#explorer').addEventListener('click', e => {
+$('#explorerBody').addEventListener('click', e => {
   const btn = e.target.closest('[data-key]');
   if (!btn) return;
   const box = btn.closest('[data-dim]');
   if (!box) return;
   const dim = box.dataset.dim;
   const key = btn.dataset.key;
-  toggle(dim, dim === 'decade' || dim === 'year' ? Number(key) : key);
+  toggleDim(dim, (dim === 'decade' || dim === 'year') ? Number(key) : key);
 });
-
 $('#chips').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (!chip) return;
@@ -1212,65 +2435,138 @@ $('#chips').addEventListener('click', e => {
   else state[dim] = null;
   update();
 });
-
 $('#grid').addEventListener('click', e => {
   const wb = e.target.closest('[data-watch]');
-  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
+  if (wb){ e.preventDefault(); e.stopPropagation(); toggleWatched(wb.dataset.watch); return; }
   const card = e.target.closest('.card');
   if (!card) return;
-  const m = MOVIES.find(x => x.sid === card.dataset.sid);
-  if (m) openModal(m);
-});
-modal.addEventListener('click', e => {
-  const wb = e.target.closest('[data-watch]');
-  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); }
-});
-$('#status-seg').addEventListener('click', e => {
-  const b = e.target.closest('button[data-status]');
-  if (!b) return;
-  state.status = b.dataset.status;
-  [...document.querySelectorAll('#status-seg button')].forEach(x => x.classList.toggle('on', x === b));
-  update();
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m, {mode: searchOn() ? 'search' : 'list'});
 });
 $('#grid').addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest('.card');
   if (!card) return;
   e.preventDefault();
-  const m = MOVIES.find(x => x.sid === card.dataset.sid);
-  if (m) openModal(m);
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m, {mode: searchOn() ? 'search' : 'list'});
 });
-
-modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeAuth(); closeModal(); closeImport(); } });
-
+modalEl.addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed){ e.preventDefault(); openRecord(ed.dataset.edit); return; }
+  const wb = e.target.closest('[data-watch]');
+  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
+  if (e.target.closest('[data-close]')) closeModal();
+});
+$('#status-seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-status]');
+  if (b) setStatus(b.dataset.status);
+});
 $('#q').addEventListener('input', e => {
   state.q = e.target.value;
   clearTimeout(window.__qT);
   window.__qT = setTimeout(update, 120);
 });
-$('#sel-year').addEventListener('change', e => {
-  state.year = e.target.value ? Number(e.target.value) : null; update();
+$('#sel-year').addEventListener('change', e => { state.year = e.target.value ? Number(e.target.value) : null; update(); });
+$('#sel-director').addEventListener('change', e => { state.director = e.target.value || null; update(); });
+$('#sel-country').addEventListener('change', e => { state.country = e.target.value || null; update(); });
+$('#sel-sort').addEventListener('change', e => { state.sort = e.target.value; update(); });
+$('#reset').addEventListener('click', resetAll);
+$('#empty-reset').addEventListener('click', resetAll);
+
+$('#auth-tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-auth-tab]');
+  if (b) setAuthMode(b.dataset.authTab);
 });
-$('#sel-director').addEventListener('change', e => {
-  state.director = e.target.value || null; update();
+authEl.addEventListener('click', e => { if (e.target.closest('[data-auth-close]')) closeAuth(); });
+$('#auth-form').addEventListener('submit', submitAuth);
+
+$('#import-scan').addEventListener('click', scanDouban);
+$('#import-cancel').addEventListener('click', closeImport);
+$('#import-confirm').addEventListener('click', confirmImport);
+importEl.addEventListener('click', e => { if (e.target.closest('[data-import-close]')) closeImport(); });
+$('#import-uid').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); scanDouban(); } });
+
+$('#record-stars').addEventListener('click', e => {
+  const b = e.target.closest('[data-star]');
+  if (!b) return;
+  const v = Number(b.dataset.star) || 0;
+  recordStars = (recordStars === v) ? 0 : v;
+  $('#record-err').textContent = '';
+  recordStarsHTML();
 });
-$('#sel-country').addEventListener('change', e => {
-  state.country = e.target.value || null; update();
+$('#record-comment-toggle').addEventListener('click', () => {
+  const box = $('#record-comment-box');
+  showCommentBox(box.hidden);
+  if (!box.hidden) $('#record-comment').focus();
 });
-$('#sel-sort').addEventListener('change', e => {
-  state.sort = e.target.value; update();
+$('#record-comment').addEventListener('input', updateCommentCount);
+$('#record-save').addEventListener('click', saveRecord);
+recordEl.addEventListener('click', e => { if (e.target.closest('[data-record-close]')) closeRecord(); });
+
+$('#confirm-go').addEventListener('click', doClearMarks);
+confirmEl.addEventListener('click', e => { if (e.target.closest('[data-confirm-close]')) closeConfirm(); });
+
+$('#account').addEventListener('click', e => { if (e.target.closest('[data-profile]')) openProfile(); });
+
+$('#profClear').addEventListener('click', openClearConfirm);
+$('#profBack').addEventListener('click', closeProfile);
+$('#profAllBtn').addEventListener('click', () => {
+  profAll = !profAll;
+  renderProfile();
+  const panel = $('#profAllBtn').closest('.panel');
+  if (panel) panel.scrollIntoView({block: 'start', behavior: 'smooth'});
 });
-$('#reset').addEventListener('click', () => {
-  for (const k of DIMS) state[k] = null;
-  state.q = ''; $('#q').value = ''; state.sort = 'rank'; $('#sel-sort').value = 'rank';
-  update();
+$('#profCats').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-cat]');
+  if (!b) return;
+  setCatalog(b.dataset.profCat, true);
+  closeProfile();
+  setStatus('watched');
+  setTimeout(() => document.querySelector('.toolbar').scrollIntoView({block: 'start'}), 60);
+});
+$('#profLog').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-sid]');
+  if (!b) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
+  if (m) openModal(m, {mode: 'global'});
+});
+$('#profGrid').addEventListener('click', e => {
+  const wb = e.target.closest('[data-watch]');
+  if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
+  if (m) openModal(m, {mode: 'global'});
 });
 
-fillSelects();
-renderCatalogBar();
-update();
-initAuth();
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ closeAuth(); closeModal(); closeImport(); closeRecord(); closeConfirm(); }
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
+    e.preventDefault(); $('#q').focus();
+  }
+});
+
+let rzT = null;
+window.addEventListener('resize', () => {
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    syncCollapse();
+    renderTimeChart();
+    if (profileOn) renderProfile();
+  }, 150);
+});
+
+/* ---------- 启动 ---------- */
+(function boot(){
+  initGlobalScope();
+  const params = new URLSearchParams(location.search);
+  const slug = params.get('catalog');
+  setCatalog(slug || CATALOGS[0].slug, false);
+  syncCollapse();
+  renderAccount();
+  initAuth();
+})();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

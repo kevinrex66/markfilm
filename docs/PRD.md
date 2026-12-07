@@ -3,9 +3,9 @@
 | 项目 | 内容 |
 | --- | --- |
 | 产品名称 | TSPDT 千部佳片（TSPDT Watchlist） |
-| 文档版本 | v1.1 |
+| 文档版本 | v1.5 |
 | 文档状态 | 生效（MVP 已上线） |
-| 更新日期 | 2026-11-27 |
+| 更新日期 | 2026-11-30 |
 | 关联站点 | https://tspdt-watchlist.pages.dev/ |
 | 技术栈 | Cloudflare Pages + Pages Functions（`_worker.js`）+ D1（SQLite）+ Service Worker（PWA） |
 | 数据来源 | 豆瓣豆列《TSPDT 1000 Greatest Films（2025 年 1 月版）》（doulist 160639482）+ 豆瓣电影条目 |
@@ -19,6 +19,10 @@
 | v0.2 | 2026-11-27 | — | PWA 化、单机“已看”标记 |
 | v1.0 | 2026-11-27 | — | 多用户注册登录、云端标记、1000 部完整片库、可扩展表结构；本文档首版 |
 | v1.1 | 2026-11-27 | — | 注册用户自助导入豆瓣已看（公开收藏逐页抓取 + 预览确认 + 匿名隐藏条目勾选） |
+| v1.2 | 2026-11-30 | — | 代码对照评审后的事实修正：SW 版本、隐藏条目数、多片库切换现状、旧站点状态、关闭已解决问题 |
+| v1.3 | 2026-11-30 | — | 部署与仓库卫生：API 收敛为 `_src/_worker.js` 单入口（删除重复的 `functions/api/health.js`）；`dist/` 移出 git、部署前由构建脚本现生成；清理旧站点归档 `.待看片库.qoder.site` |
+| v1.4 | 2026-11-30 | — | 指标归属调整：API p95 与埋点事件表标为 Phase 2 目标，MVP 只用 Cloudflare 自带统计 |
+| v1.5 | 2026-11-30 | — | 代码事实校正：§11.2 SW 版本改为 v4；FR-LIB-08 / FR-CAT-02 / §7 反映 `?catalog=` 读取端已实现，剩余多片单数据与计数归 initiative-catalog-progress（状态仍为 🚧） |
 
 ---
 
@@ -76,7 +80,7 @@
 | 留存 | 次周留存 | ≥ 25% | 标记/影评驱动回访 |
 | 社区 | 有影评的用户占比 | ≥ 10% | Phase 2 起考核 |
 | 内容 | 每片平均影评数 | ≥ 0.2 | Phase 2 起考核 |
-| 质量 | API p95 延迟 | < 400ms | 全球边缘节点 |
+| 质量 | API p95 延迟 | Phase 2 目标（< 400ms） | MVP 不考核；全球边缘节点 |
 | 成本 | 月基础设施成本 | ≤ $0（免费额度内） | Cloudflare 免费计划 |
 
 ### 2.4 非目标（明确不做）
@@ -96,7 +100,7 @@
 | 片库 / 豆列（Catalog） | 一个由权威来源（如 TSPDT）定义的电影集合，带独立排名与说明。可并存多个。 |
 | 条目（Catalog Item） | 某部电影在某个片库中的位置（排名、备注）。同一电影可在多个片库中。 |
 | 电影（Movie） | 豆瓣条目级别的作品实体（豆瓣 ID 唯一），含标题、年份、评分、海报、类型、国家、导演、演员等。 |
-| 标记（Mark） | 用户对某部电影的个人状态：想看 / 在看 / 已看；可附个人评分、收藏、观看时间。每人每片仅一条。 |
+| 记录（Mark，界面称「记录」） | 用户对某部电影的个人状态：想看 / 在看 / 已看；可附个人评分（0–10，支持半星粒度）、短评、收藏、观看时间。每人每片仅一条。 |
 | 进度（Progress） | 用户在某个片库中“已看条目数 / 总条目数”。 |
 | 影评（Review） | 用户对某部电影的长文评价，含可见性（公开/仅关注者/私密）、评分、点赞。每人每片一条（MVP 规划）。 |
 | 片单（List） | 用户自建的收藏集（可与片库无关），支持排序与备注。 |
@@ -168,7 +172,7 @@ flowchart LR
   F --> G[进度更新]
 ```
 
-> 已实现（v1.1）：登录后点「导入豆瓣已看」，输入豆瓣 ID 或主页链接；服务端逐页读取其**公开**「看过」列表，按豆瓣条目 ID 匹配本片库，预览新增数量后确认写入。要求对方豆瓣收藏对所有人可见。豆瓣会把限制级条目对匿名访问隐藏，结果页会列出片库中已知匿名隐藏的 10 部供用户勾选：实测 1 例站点账号 1450 条可见部分匹配 257 部，勾选 4 部隐藏已看后为 261 部。
+> 已实现：登录后点「导入记录」，输入豆瓜 ID 或主页链接；服务端逐页读取其**公开**「看过」列表，按条目 ID 匹配本片库，预览新增数量后确认写入；同时导入个人星级、短评与看过日期。要求豆瓜收藏对所有人可见。2026-12-04 起不再展示匿名隐藏条目的勾选区。
 
 ---
 
@@ -208,7 +212,7 @@ flowchart LR
 | FR-LIB-05 | 搜索 | P0 | ✅ | 片名/导演/演员/类型/国家/年份；忽略大小写、全半角及 `·` `/` 空格等分隔符；空格分隔的多关键词需同时命中；≥4 字中文、≥3 位英文支持跳字容错；有搜索词时按相关度排序；输入防抖 120ms；因「已看/未看」状态被隐藏时提示「全部」中的匹配数 |
 | FR-LIB-06 | 排序 | P0 | ✅ | TSPDT 排名 / 年份 / 评分 / 片名 |
 | FR-LIB-07 | 状态筛选 | P0 | ✅ | 未看 / 已看 / 全部（登录后计数） |
-| FR-LIB-08 | 多片库切换 | P1 | 🚧 | 数据层已支持 `catalogs`；前端选择器代码已预留，当前仅 1 个片库 |
+| FR-LIB-08 | 多片库切换 | P1 | 🚧 | 数据层已支持 `catalogs`；选择器与 `?catalog=` 读取端已实现，可切换片库；剩余缺口是真实多片单数据的 `sids` 与选项计数（归 initiative-catalog-progress）；当前仅 1 个片库 |
 | FR-LIB-09 | 虚拟滚动/分页 | P1 | 📋 | 1000 部尚可全量渲染；万级片库需虚拟列表 |
 | FR-LIB-10 | 票房/时长/语言等扩展字段 | P2 | 📋 | 表中已预留 `runtime_minutes`、`summary` |
 
@@ -225,11 +229,13 @@ flowchart LR
 | FR-MARK-01 | 标记「已看」 | P0 | ✅ | 卡片右上角按钮；乐观更新 + 失败回滚；Toast 撤销 |
 | FR-MARK-02 | 取消标记 | P0 | ✅ | 同按钮切换；详情弹窗内可操作 |
 | FR-MARK-03 | 想看/在看 | P1 | 📋 | 表字段 `status` 已支持；需 UI/筛选/计数 |
-| FR-MARK-04 | 个人评分（0–10） | P1 | 📋 | 表字段 `marks.rating` 已支持 |
+| FR-MARK-04 | 个人评分（0–10） | P1 | ✅ | `marks.rating` 0–10；UI 5 星、支持 0.5 星粒度（1 星=2 分）；记录弹层内打分，档案可「编辑记录」改/清；「导入记录」导入个人星级×2 |
 | FR-MARK-05 | 收藏（喜欢） | P1 | 📋 | `is_favorite` |
-| FR-MARK-06 | 观看时间/重看次数 | P2 | 📋 | `watched_at` 已有；重看次数需扩展列 |
-| FR-MARK-07 | 批量标记/导入 | P1 | ✅ | 账号区「导入豆瓣已看」；见 6.14 FR-IMPORT 与 FR-AUTH-08 |
+| FR-MARK-06 | 观看时间/重看次数 | P2 | 📋 | `watched_at` 已有（「导入记录」写入「看过」日期）；重看次数需扩展列 |
+| FR-MARK-07 | 批量记录/导入 | P1 | ✅ | 账号区「导入记录」：豆瓜已看 + 个人评分 + 短评 + 看过日期；见 6.14 FR-IMPORT 与 FR-AUTH-08 |
 | FR-MARK-08 | 标记隐私 | P1 | 📋 | 默认公开；支持仅关注者/私密 |
+| FR-MARK-09 | 清空记录 | P1 | ✅ | 个人空间「清空记录」，二次确认；`POST /api/marks/clear` 删除该用户全部记录（含评分/短评） |
+| FR-MARK-10 | 个人短评 | P1 | ✅ | `marks.comment`；「导入记录」解析导入，记录弹层可写/改（≤1000 字），档案详情展示 |
 
 **并发与一致性**
 
@@ -288,7 +294,7 @@ flowchart LR
 | 编号 | 需求 | 优先级 | 状态 |
 | --- | --- | --- | --- |
 | FR-CAT-01 | 多片库数据模型 | P0 | ✅（`catalogs` + `catalog_items`） |
-| FR-CAT-02 | 片库选择器 | P1 | 🚧（前端预留） |
+| FR-CAT-02 | 片库选择器 | P1 | 🚧（选择器与 `?catalog=` 读取端已实现；剩余缺口为真实多片单数据的 `sids` 与选项计数，归 initiative-catalog-progress） |
 | FR-CAT-03 | 站内导入豆列（后台脚本/管理端） | P1 | 📋 |
 | FR-CAT-04 | 用户自定义片库 | P2 | 📋 |
 
@@ -335,20 +341,20 @@ flowchart LR
 | FR-PWA-03 | 离线队列（标记待同步） | P2 | 📋（当前离线只读） |
 | FR-PWA-04 | 更新提示/版本管理 | P1 | 📋 |
 
-### 6.14 豆瓣导入（FR-IMPORT）
+### 6.14 导入记录（FR-IMPORT）
 
 | 编号 | 需求 | 优先级 | 状态 | 说明 |
 | --- | --- | --- | --- | --- |
-| FR-IMPORT-01 | 按豆瓣 ID 读取公开「看过」 | P1 | ✅ | 输入豆瓣 ID 或主页链接；服务端逐页抓取 `movie.douban.com/people/:uid/collect`（15 条/页），仅返回与本片库匹配的 sid |
-| FR-IMPORT-02 | 预览后确认 | P1 | ✅ | 显示扫描数 / 匹配数 / 新增数及片名列表；仅新增「已看」，不删除已有标记 |
-| FR-IMPORT-03 | 幂等与错误反馈 | P1 | ✅ | 重复导入提示「全部已标记」；收藏未公开 / 豆瓣验证 / 用户不存在分别提示 |
-| FR-IMPORT-04 | 匿名隐藏条目勾选 | P1 | ✅ | 结果页列出片库中 10 部匿名隐藏影片（多限制级），用户勾选实际看过的；已标记项置灰勾选、不重复计数 |
+| FR-IMPORT-01 | 按豆瓜 ID 读取公开「看过」 | P1 | ✅ | 输入豆瓜 ID 或主页链接；服务端逐页抓取 `movie.douban.com/people/:uid/collect`（30 条/页），仅返回与本片库匹配的 sid |
+| FR-IMPORT-02 | 预览后确认 | P1 | ✅ | 显示扫描数 / 匹配数 / 新增数及片名列表；仅新增「已看」，不删除已有记录 |
+| FR-IMPORT-03 | 幂等与错误反馈 | P1 | ✅ | 重复导入提示「全部已记录」；收藏未公开 / 豆瓜验证 / 用户不存在分别提示 |
+| FR-IMPORT-04 | 匿名隐藏条目勾选 | P1 | ❌（2026-12-04 移除） | 不再展示匿名隐藏条目；仅导入豆瓜可见的匹配项 |
 
 **边界与异常**
 
 - 仅读取公开收藏；豆瓣返回 404/403 或权限页时提示「用户不存在」或「收藏不公开」。
 - 豆瓣可能对高频访问返回安全验证（跳转 `sec.douban.com`），提示稍后再试；客户端按 4 页并发、逐批推进，失败即中止且不写入。
-- 匿名抓取看不到限制级条目：2026-11-27 实测某站点账号 1450 部收藏，匿名可读 1420 条、匹配 257 部；片库中已知的 10 部匿名隐藏条目由用户在结果页勾选，勾选 4 部后为 261 部。
+- 匿名抓取看不到限制级条目；2026-12-04 起不再在结果页展示隐藏条目勾选，仅导入豆瓜可见的匹配项。
 - 单次导入上限 1000 部；写入用 `INSERT … SELECT json_each(?)` 单语句完成，幂等 upsert。
 
 ---
@@ -358,7 +364,7 @@ flowchart LR
 | 路由 | 页面 | 权限 | 状态 |
 | --- | --- | --- | --- |
 | `/` | 片库主页（海报墙 + 分析 + 工具栏） | 公开 | ✅ |
-| `/?catalog=<slug>` | 指定片库 | 公开 | 🚧 |
+| `/?catalog=<slug>` | 指定片库（读取端已实现；剩余为真实多片单 `sids` 与计数，归 initiative-catalog-progress） | 公开 | 🚧 |
 | 影片详情（弹窗） | 元数据、标记、豆瓣链接 | 公开 | ✅ |
 | 登录/注册（弹窗） | 账号流程 | 公开 | ✅ |
 | `/u/<username>` | 用户主页 | 公开/按隐私 | 📋 |
@@ -430,13 +436,13 @@ erDiagram
 | `users` | 账号 | `username`、`username_lc`、`verifier_hash`、`kdf_iterations`、`display_name`、`bio`、`avatar_url`、`status`、`created_at/updated_at/last_login_at` | `username_lc` 唯一；`status` 枚举 |
 | `sessions` | 会话 | `token_hash` PK、`user_id`、`expires_at`、`last_seen_at`、`ua`、`ip_hash` | `user_id`、`expires_at` 索引 |
 | `follows` | 关注 | `follower_id`、`followee_id`、`created_at` | 复合 PK；禁止自关注 |
-| `movies` | 电影 | `douban_id` 唯一、`title`、`original_title`、`year`、`douban_rating`、`douban_votes`、`poster_path`、`genres_json`、`countries_json`、`director_text`、`cast_text`、`summary`、`runtime_minutes`、`douban_url` | `year` 索引 |
+| `movies` | 电影 | `douban_id` 唯一、`title`、`original_title`、`year`、`douban_rating`（豆瓣聚合分）、`cinefold_rating`（Cinefold 分数，预留，暂不展示）、`douban_votes`、`poster_path`、`genres_json`、`countries_json`、`director_text`、`cast_text`、`summary`、`runtime_minutes`、`douban_url` | `year` 索引 |
 | `catalogs` | 片库/豆列 | `slug` 唯一、`title`、`description`、`source`、`source_id`、`cover_path`、`item_count`、`is_public` | — |
 | `catalog_items` | 片库-电影 | `catalog_id`、`movie_id`、`rank`、`note`、`added_at` | 复合 PK；`(catalog_id, rank)` 索引 |
 | `genres` / `movie_genres` | 类型 | `name` 唯一 | 多对多 |
 | `countries` / `movie_countries` | 国家 | `name` 唯一 | 多对多 |
 | `people` / `movie_credits` | 人物/演职员 | `name` 唯一；`role`（director/actor/writer）、`billing` | 复合 PK |
-| `marks` | 个人标记 | `user_id`、`movie_id`、`status`（wish/watching/watched）、`rating` 0–10、`is_favorite`、`watched_at`、`created_at/updated_at` | 复合 PK；电影/用户状态索引 |
+| `marks` | 个人标记 | `user_id`、`movie_id`、`status`（wish/watching/watched）、`rating` 0–10（个人评分，1 星=2 分）、`comment`（个人短评）、`is_favorite`、`watched_at`、`created_at/updated_at` | 复合 PK；电影/用户状态索引 |
 | `reviews` | 影评 | `user_id`、`movie_id`、`content`、`rating`、`visibility`、`deleted_at` | `unique(user_id, movie_id)` |
 | `review_likes` | 影评点赞 | `user_id`、`review_id`、`created_at` | 复合 PK |
 | `lists` / `list_items` | 片单 | `title`、`visibility`；`position`、`note` | 复合 PK |
@@ -473,6 +479,8 @@ erDiagram
 
 ### 10.2 现有接口
 
+全部接口由 Pages 高级模式 worker `_src/_worker.js` 单一入口提供；仓库根目录不再有 `functions/` 目录（2026-11-30 删除重复的 `functions/api/health.js`）。
+
 | 方法 | 路径 | 鉴权 | 说明 |
 | --- | --- | --- | --- |
 | GET | `/api/health` | 否 | D1 连通性检查 |
@@ -480,10 +488,12 @@ erDiagram
 | POST | `/api/register` | 否 | `{username, verifier, iterations}` → 建号 + 会话 |
 | POST | `/api/login` | 否 | `{username, verifier}` → 会话 + 已看 sid 列表 |
 | POST | `/api/logout` | 是 | 删除会话并清 Cookie |
-| GET | `/api/me` | 是 | `{user:{username}, marks:[douban_id]}`；未登录 401 |
-| POST | `/api/marks` | 是 | `{sid, watched}`；upsert/删除；返回计数 |
-| GET | `/api/import/douban?uid=&start=` | 是 | 读取豆瓣公开「看过」一页（15 条），返回 `{matched, scanned, total, done}` |
-| POST | `/api/marks/import` | 是 | `{sids:[douban_id]}` 批量标记已看（≤1000）；只新增，返回计数 |
+| GET | `/api/me` | 是 | `{user:{username}, marks:[douban_id], markTimes:[[sid, ms]], ratings:[[sid, 0–10]]}`；未登录 401 |
+| GET | `/api/marks?sid=` | 是 | 单条记录 `{mark:{watched, at, rating, comment}}`；档案详情与记录弹层按需读取 |
+| POST | `/api/marks` | 是 | `{sid, watched, rating?, comment?}`；upsert/删除；`rating` 0–10 或 `null` 清除，`comment` ≤1000 字或 `null` 清除；返回计数 |
+| POST | `/api/marks/clear` | 是 | 删除该用户全部标记，返回删除条数 |
+| GET | `/api/import/douban?uid=&start=` | 是 | 读取豆瓣公开「看过」一页（30 条，`start` 为 30 的倍数），返回 `{matched, items:[{sid, at, rating, comment}], scanned, total, done}` |
+| POST | `/api/marks/import` | 是 | `{items:[{sid, at, rating, comment}]}` 批量标记/校正（≤1000）；`rating`/`comment` 只补空缺不覆盖；返回计数 |
 
 ### 10.3 规划接口（Phase 2/3）
 
@@ -507,7 +517,7 @@ erDiagram
 | --- | --- | --- |
 | 400 | `bad_json` / `invalid_sid` / `invalid_iterations` / `invalid_start` / `豆瓣 ID 格式不正确` | 参数非法 |
 | 401 | `login_required` | 未登录/会话过期 |
-| 403 | `bad_origin` / `该用户的收藏不公开，无法读取` | 跨站请求 / 豆瓣隐藏收藏 |
+| 403 | `bad_origin` / `该用户的收藏不公开，无法读取` | 跨站请求 / 豆瓜隐藏收藏 |
 | 404 | `movie_not_found` / `没有找到这个豆瓣用户` | 片库无此片 / 豆瓣 uid 不存在 |
 | 409 | `该用户名已被注册` | 注册冲突 |
 | 429 | `尝试次数过多，请 10 分钟后再试` | 登录限流 |
@@ -524,13 +534,13 @@ erDiagram
 | --- | --- |
 | 首屏（4G） | < 2.5s 可交互；HTML ~400KB（含内嵌数据） |
 | 海报 | 懒加载；单张 < 50KB（WebP 420px）；已浏览海报缓存 |
-| API p95 | < 400ms（D1 查询 < 50ms） |
+| API p95 | Phase 2 目标：< 400ms（D1 查询 < 50ms）；MVP 不考核，仅用 Cloudflare 自带统计 |
 | 长列表 | 1000 张卡片全量渲染可用；> 2000 需虚拟列表 |
 | 静态资源 | 全量约 35MB；Cloudflare 边缘缓存 |
 
 ### 11.2 可用性与 PWA
 
-- Service Worker：`tspdt-watchlist-v2`；核心壳预缓存；海报运行时缓存；API 永不缓存。
+- Service Worker：`tspdt-watchlist-v4`；核心壳预缓存；海报运行时缓存；API 永不缓存。
 - 导航网络优先、离线回退缓存；登录页/错误页不写缓存。
 - 版本升级：新 SW `skipWaiting` + 清理旧 cache；Phase 2 提供“有新版本”提示。
 - 离线：片库可浏览；标记离线只读（Phase 2 支持队列同步）。
@@ -592,6 +602,8 @@ erDiagram
 
 ## 12. 指标与埋点
 
+> 本节的埋点事件与漏斗为 **Phase 2 目标**；MVP 不接入自建埋点，只使用 Cloudflare 自带统计（PV/UV、错误率）。
+
 ### 12.1 关键事件
 
 | 事件 | 触发 | 属性 |
@@ -609,7 +621,7 @@ erDiagram
 
 ### 12.2 漏斗
 
-访问 → 注册 → 首次标记 → 3 部标记 → 7 日回访 → 首次影评/关注。
+（Phase 2 起基于上述事件计算）访问 → 注册 → 首次标记 → 3 部标记 → 7 日回访 → 首次影评/关注。
 
 ---
 
@@ -617,7 +629,7 @@ erDiagram
 
 ### 13.1 当前 MVP（2026-11-27 已上线）
 
-- 1000 部完整片库（含 4 部豆瓣匿名隐藏条目）
+- 1000 部完整片库（含 10 部豆瓣匿名隐藏条目）
 - 用户名密码注册登录、30 天会话
 - 每人独立“已看”标记 + 进度
 - 类型/年代/年份/导演/国家/状态筛选、搜索、排序
@@ -674,11 +686,10 @@ erDiagram
 
 1. 是否将“标记”默认公开？建议默认公开，提供一键私密。
 2. 影评是否需要“已看”前置？建议不强制，但提示。
-3. 站长 261 部导入方式：按用户名一次性 SQL，还是做通用豆瓣导入？
-4. 多片库的排名/备注展示规则：切换片库后个人进度是否按片库分别计算（建议是）。
-5. 是否引入邮箱/手机号（影响找回与通知）。
-6. 域名与品牌：是否使用自有域名（如 tspdt.example.com）。
-7. 商业化与运营主体：个人项目 vs 社区运营（影响合规与内容审核投入）。
+3. 多片库的排名/备注展示规则：切换片库后个人进度是否按片库分别计算（建议是）。
+4. 是否引入邮箱/手机号（影响找回与通知）。
+5. 域名与品牌：是否使用自有域名（如 tspdt.example.com）。
+6. 商业化与运营主体：个人项目 vs 社区运营（影响合规与内容审核投入）。
 
 ---
 
@@ -686,14 +697,14 @@ erDiagram
 
 | # | 验收项 | 结果 |
 | --- | --- | --- |
-| 1 | 片库 1000 部、排名/元数据/海报完整 | ✅（4 部隐藏条目已补） |
+| 1 | 片库 1000 部、排名/元数据/海报完整 | ✅（10 部匿名隐藏条目已补齐） |
 | 2 | 匿名浏览与筛选（类型/年代/年份/导演/国家/搜索/排序） | ✅ |
 | 3 | 注册/登录/退出，会话 30 天 | ✅ |
 | 4 | 标记已看、取消、进度更新、刷新保持 | ✅ |
 | 5 | 多账号隔离（A 的标记不影响 B） | ✅（smoke test） |
 | 6 | 手机 390px 布局无横向溢出 | ✅ |
 | 7 | PWA 安装、离线打开片库与已看海报 | ✅ |
-| 8 | 旧 Qoder 站点下线 | ✅（已删除） |
+| 8 | 旧 Qoder 站点下线 | ✅（已下线；仓库内 `.待看片库.qoder.site` 归档已清理） |
 | 9 | 站长 261 部导入 | ✅（已导入 `sungh66`：261/261，含 4 部隐藏条目） |
 | 10 | 关注/影评 UI | ⏳ Phase 2 |
 | 11 | 注册用户自助导入豆瓣已看 | ✅（公开收藏逐页抓取 + 预览确认；实测 257 部自动匹配 + 勾选 4 部隐藏 = 261，服务端计数一致） |
@@ -704,6 +715,8 @@ erDiagram
 
 ### 17.1 部署
 
+`dist/` 不入库（见 `.gitignore`），每次部署前必须在干净检出上依次重建；`package_dist.py` 会先清空 `dist/` 再重新组装，并断言产物小于 50 MiB。
+
 ```bash
 # 构建 1000 部片库（读取 _src/catalog.json 与数据文件）
 python3 _src/build_library.py
@@ -712,7 +725,7 @@ python3 _src/build_library.py
 python3 _src/package_dist.py
 
 # 部署到 Cloudflare Pages
-wrangler pages deploy dist --project-name=tspdt-watchlist --branch=main
+wrangler pages deploy dist --project-name=cinefold --branch=main
 ```
 
 ### 17.2 数据库

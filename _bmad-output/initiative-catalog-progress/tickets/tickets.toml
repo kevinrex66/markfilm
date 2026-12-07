@@ -1,0 +1,35 @@
+# Epic breakdown for initiative-catalog-progress; table order is build order.
+# id 1 is delivered and closed; 4, 5, 3 are the open build order.
+
+[[epic]]
+id = 1
+slug = "epic-per-catalog-marks"
+title = "List switching and per-list progress"
+description = "全局电影库上切换 6 个官方片单，每个片单显示自己的列表与已看计数（标记源全局唯一），顶部显示去重总数。"
+covers = ["R1"]
+risk = "medium"
+
+[[epic]]
+id = 4
+slug = "epic-cross-catalog-search"
+title = "Cross-catalog search"
+description = "搜索词非空时跨全部官方片单检索电影（去重），结果标注所属片单；清空后回到当前片单。"
+covers = ["R2"]
+risk = "low"
+
+[[epic]]
+id = 5
+slug = "epic-data-truth"
+title = "Data and copy truth"
+description = "导入与记录只落在片单并集；清理孤儿电影与不可见记录；计数/统计单源；PRD/AGENTS 事实与代码一致。"
+covers = ["R4"]
+risk = "high"
+
+[[epic]]
+id = 3
+slug = "epic-user-lists"
+title = "User-built lists"
+description = "用户可创建、维护私有自建片单；自建片单与官方片单同属“片单”，出现在同一选择器并显示各自已看计数，且可被搜索。"
+covers = ["R3"]
+after = [{ epic = 4, needs = "跨片单搜索的检索态与片单标注" }]
+risk = "medium"

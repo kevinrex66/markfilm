@@ -1,0 +1,53 @@
+{
+ "harakiri": [],
+ "mother": [
+  {
+   "episode": "11",
+   "img": "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2590122846.jpg",
+   "title": "母亲",
+   "url": "https://movie.douban.com/subject/4303624/?suggest=Mother",
+   "type": "movie",
+   "year": "2010",
+   "sub_title": "Mother",
+   "id": "4303624"
+  }
+ ],
+ "the killer": [
+  {
+   "episode": "",
+   "img": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2897454450.jpg",
+   "title": "杀手",
+   "url": "https://movie.douban.com/subject/2998451/?suggest=The+Killer",
+   "type": "movie",
+   "year": "2023",
+   "sub_title": "The Killer",
+   "id": "2998451"
+  }
+ ],
+ "hope": [
+  {
+   "episode": "",
+   "img": "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2933326871.jpg",
+   "title": "希望",
+   "url": "https://movie.douban.com/subject/36179101/?suggest=Hope",
+   "type": "movie",
+   "year": "2026",
+   "sub_title": "HOPE",
+   "id": "36179101"
+  }
+ ],
+ "fireworks": [
+  {
+   "episode": "",
+   "img": "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2889099037.jpg",
+   "title": "爱是一场烟火",
+   "url": "https://movie.douban.com/subject/36178164/?suggest=Fireworks",
+   "type": "movie",
+   "year": "2023",
+   "sub_title": "Stranizza d’amuri",
+   "id": "36178164"
+  }
+ ],
+ "poetry": [],
+ "spring summer fall winter and spring": []
+}

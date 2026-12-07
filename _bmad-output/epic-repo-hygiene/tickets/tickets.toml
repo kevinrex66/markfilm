@@ -1,0 +1,49 @@
+# Story draft for epic-repo-hygiene; table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Catalog switch and page metadata"
+description = "页面按 `?catalog=` 选择对应片库渲染，生成的 meta 描述与片库实际总数一致。"
+verify = "在产物临时副本中打开 `?catalog=<第二片库>` 显示该片库的标题与列表；index.html 的 meta description 写 1000 部。"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Single API entry and repo hygiene"
+description = "删除重复的 `functions/api/health.js`，把 `dist/` 移出 git，删除旧站点归档，并同步 AGENTS.md 与 PRD 的部署、验收表述。"
+verify = "`git ls-files` 不再列出 dist/ 与归档文件；干净检出按文档命令构建成功，部署后 `/api/health` 正常。"
+covers = ["R3", "R4", "R5"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Phase 2 metrics scope"
+description = "PRD 把 API p95 与埋点事件表明确为 Phase 2 目标，并写明 MVP 只用 Cloudflare 自带统计。"
+verify = "PRD §2.3 与 §12 读起来不再承诺 MVP 实现；修订记录有对应条目。"
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "PRD truth pass and deterministic build"
+description = "更正 PRD 中 SW 版本与 `?catalog=` 现状，选择器选项计数改用真实 count，构建排序确定化以停止无意义 churn。"
+verify = "连续两次构建 index.html 字节相同；PRD 不再写 SW v3；选择器选项计数等于片单 count。"
+covers = ["R7"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

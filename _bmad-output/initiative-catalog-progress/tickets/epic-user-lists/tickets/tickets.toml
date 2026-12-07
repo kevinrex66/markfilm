@@ -1,0 +1,37 @@
+# Story breakdown for epic-user-lists; table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Create and manage a personal list"
+description = "登录用户可创建、重命名、删除私有片单，并从档案详情添加或移除电影；所有操作只对自己生效。"
+verify = "登录后新建片单、加入两部电影、改名、移除一部、再删除片单；非所有者访问返回拒绝；390px 流程可用。"
+covers = ["R1", "R3"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Personal lists join the selector and counts"
+description = "自建片单出现在与官方片单相同的选择器里，切换后显示片单电影与“已看 / 总数”，计数来自全局记录。"
+verify = "新建含 2 部已看、1 部未看的片单，选择器显示 2 / 3；切换后列表正确；空片单有空状态；390px 无溢出。"
+covers = ["R2", "R3"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Personal lists are searchable"
+description = "搜索可命中自建片单名称及其中的电影，结果标注片单；点击片单结果直接切换到该片单。"
+verify = "搜索片单名与片单内独有电影均能命中并标注片单；他人片单不出现在结果；清空后回到当前片单。"
+covers = ["R2", "R3"]
+after = [2, "4.1"]
+hitl = false
+risk = "medium"
+refine = true
