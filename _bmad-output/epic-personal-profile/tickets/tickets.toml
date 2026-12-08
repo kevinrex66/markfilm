@@ -1,0 +1,79 @@
+# Story breakdown for epic-personal-profile; table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Personal profile page with avatar and bio"
+description = "每位用户拥有可分享的 /u/<username> 主页：本人与访客同一版面，含摘要行、最近观看横条与分享动作；本人可编辑显示名/简介并快捷更换头像。"
+verify = "打开自己的 /u/<username>：改显示名/简介、在头像上快捷更换头像后刷新仍在；移除头像回退首字方印；点「分享」得到可复制的链接；另一账号与游客打开同一链接看到该主页；390px 无横向溢出。"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.1 报头账户区、§4.9 个人空间", "prd — docs/PRD.md, §6.6 FR-SOCIAL-03、§7 路由"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Follow and neighbors"
+description = "在他人主页可关注/取关（单向生效、无需批准），主页显示友邻与粉丝的计数与列表；独立的「找人」入口可按用户名搜索并进入主页。"
+verify = "A/B 两账号：B 按用户名或显示名搜索到 A 并打开主页关注；A 出现在 B 的友邻列表、B 出现在 A 的粉丝列表且计数一致；取关后消失；A 不能关注自己；游客可搜索与浏览主页，点关注弹登录。"
+covers = ["R3", "R5"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.9 个人空间（列表沿用页面语言）", "prd — docs/PRD.md, §6.6 FR-SOCIAL-01/02、§10.3"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Each record chooses its audience"
+description = "每条记录可设为公开/仅关注者/私密（默认公开）；他人主页的统计、横条、日志、片目、评分与最爱架只包含对查看者可见的记录。"
+verify = "A 将一条记录设私密：B 打开 /u/A 的统计、横条、日志、片目、评分均不含该条；设仅关注者：未关注的 C 不含、已关注的 B 含；A 本人视角与片单进度不变。"
+covers = ["R4"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.8 记录弹层", "prd — docs/PRD.md, §4 隐私原则、FR-SOCIAL-05、FR-MARK-08"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Neighbor feed"
+description = "Feed 按时间倒序展示我关注的友邻与我自己最近的记录（谁、电影、评分、日期），游标分页；只含对我可见的记录，有独立入口、直链与空态。"
+verify = "A 记录一部片后，关注 A 的 B 在 Feed 顶部看到该条（含评分与日期）；B 自己的记录也出现；A 设私密后该条从 B 的 Feed 消失；取关后 A 的记录消失；翻两页无重复或丢失；无记录时显示空态；390px 可用。"
+covers = ["R6"]
+after = [2, 3]
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.8 弹层、§4.9 个人空间", "prd — docs/PRD.md, §3 Feed、§6.6 FR-SOCIAL-04"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Neighbor average rating"
+description = "档案详情评分区在豆瓣评分外显示「友邻均分 X.X（N 人）」：我关注的友邻中对本片有评分且对我可见的记录均值，不含自己。"
+verify = "两位友邻分别给 8 与 10 分，详情显示 9.0（2 人）；其中一条设私密后均分与人数按剩余可见记录更新；无友邻评分的电影不显示该行；游客与未登录不显示。"
+covers = ["R7"]
+after = [2, 3]
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.8 档案详情", "prd — docs/PRD.md, §6.6 FR-SOCIAL-03/04"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Favorites shelf"
+description = "记录弹层可标记/取消「喜欢」；主页展示最爱片架，访客只看到对其可见的最爱记录，无喜欢时隐藏。"
+verify = "标记两部影片为喜欢，主页最爱片架出现两片；取消后消失；把一条最爱记录设私密后，访客的架上看不到该片；390px 可用。"
+covers = ["R4", "R8"]
+after = [1, 3]
+hitl = false
+risk = "medium"
+references = ["design — docs/DESIGN.md, §4.8 记录弹层、§4.9 个人空间", "prd — docs/PRD.md, FR-MARK-05"]
+refine = true

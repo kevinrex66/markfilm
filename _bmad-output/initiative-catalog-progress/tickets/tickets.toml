@@ -21,7 +21,7 @@ risk = "low"
 id = 5
 slug = "epic-data-truth"
 title = "Data and copy truth"
-description = "导入与记录只落在片单并集；清理孤儿电影与不可见记录；计数/统计单源；PRD/AGENTS 事实与代码一致。"
+description = "总条目库是唯一电影源，片单只是选取；完整电影即使未被片单收录也可被搜索/记录；按数据质量清理错误与重复；计数/统计单源；PRD/AGENTS 事实与代码一致。"
 covers = ["R4"]
 risk = "high"
 

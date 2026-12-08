@@ -1,9 +1,9 @@
 <!-- bmad:context -->
-<!-- Verified 2026-11-30 against edd45d7. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-07 against the working tree. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
-## TSPDT 千部佳片 (tspdt-watchlist)
+## Cinefold 影卷 (cinefold)
 
-中文影迷的 TSPDT 1000 观影进度 PWA。无框架单页 `index.html`（数据内联），部署在 Cloudflare Pages + D1（`wrangler.toml` 绑定 `tspdt_users`），API 由 Pages 高级模式 worker `_src/_worker.js` 提供。产品与运维规范见 `docs/PRD.md`。
+中文影迷的影史榜单观影进度 PWA（Cinefold 影卷）：6 个官方片单（TSPDT 1000 / 金棕榈 / 奥斯卡 / 威尼斯 / 视与听 / Letterboxd，并集 1353 部）共享一个总条目库（1388 部，含片单外独立影片）与一套全局「记录」；跨片单检索、评分、短评、豆瓣导入与个人空间已上线。无框架单页 `index.html`（数据内联），部署在 Cloudflare Pages + D1（`wrangler.toml` 绑定 `tspdt_users`），API 由 Pages 高级模式 worker `_src/_worker.js` 提供。产品与运维规范见 `docs/PRD.md`。
 
 ## Policy
 

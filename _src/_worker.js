@@ -72,6 +72,11 @@ const USER_RE = /^[\p{L}\p{N}_-]{2,20}$/u;
 const VERIFIER_RE = /^[A-Za-z0-9+/]{43}=?$/;
 const SID_RE = /^\d{1,12}$/;
 const UID_RE = /^[A-Za-z0-9._-]{1,40}$/;
+const USER_PATH_RE = /^\/api\/users\/([^/]+)(\/avatar)?$/;
+const AVATAR_RE = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
+const AVATAR_MAX_BYTES = 100 * 1024;
+const DISPLAY_NAME_MAX = 20;
+const BIO_MAX = 140;
 
 const DOUBAN_PAGE_SIZE = 30;
 const DOUBAN_MAX_START = 4500;
@@ -131,6 +136,34 @@ async function readJson(request) {
   const type = request.headers.get('content-type') || '';
   if (!type.includes('application/json')) return null;
   try { return await request.json(); } catch (e) { return null; }
+}
+
+/* 头像以 data URL 存在 users.avatar_url：存时校验前缀/类型/解码体积，取时再验一次 */
+function parseAvatarDataUrl(value) {
+  if (typeof value === 'string' && value.length > 140000) return { error: '头像需压缩到 100KB 以内' };
+  const m = typeof value === 'string' ? AVATAR_RE.exec(value) : null;
+  if (!m) return { error: '头像仅支持 JPEG / PNG / WebP' };
+  let bin;
+  try { bin = atob(m[2]); } catch (e) { return { error: '头像数据无效' }; }
+  if (bin.length > AVATAR_MAX_BYTES) return { error: '头像需压缩到 100KB 以内' };
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const mime = m[1];
+  const isJpeg = bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  const isWebp = bytes.length > 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46
+    && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+  const ok = mime === 'image/jpeg' ? isJpeg : (mime === 'image/png' ? isPng : isWebp);
+  if (!ok) return { error: '头像文件与格式不符' };
+  return { data: m[0], mime, bytes };
+}
+
+async function watchedRows(env, userId) {
+  const rows = await env.tspdt_users.prepare(
+    'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating ' +
+    'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
+  ).bind(userId, 'watched').all();
+  return rows.results || [];
 }
 
 export default {
@@ -240,17 +273,89 @@ export default {
         if (path === '/api/me' && request.method === 'GET') {
           const user = await currentUser(request, env);
           if (!user) return json({ user: null }, 401);
-          const marks = await env.tspdt_users.prepare(
-            'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating ' +
-            'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?'
-          ).bind(user.id, 'watched').all();
-          const rows = marks.results || [];
+          const rows = await watchedRows(env, user.id);
           return json({
             user: { username: user.username },
             marks: rows.map(r => r.sid),
             markTimes: rows.map(r => [r.sid, r.at]),
             ratings: rows.filter(r => r.rating != null).map(r => [r.sid, r.rating]),
           });
+        }
+
+        const userPath = path.match(USER_PATH_RE);
+        if (userPath && request.method === 'GET') {
+          let username;
+          try { username = decodeURIComponent(userPath[1]); } catch (e) { return json({ error: 'user_not_found' }, 404); }
+          if (!USER_RE.test(username)) return json({ error: 'user_not_found' }, 404);
+          const profile = await env.tspdt_users.prepare(
+            'SELECT id, username, display_name, bio, avatar_url, updated_at FROM users WHERE username_lc = ? AND status = ?'
+          ).bind(username.toLowerCase(), 'active').first();
+          if (!profile) return json({ error: 'user_not_found' }, 404);
+          if (userPath[2]) {
+            const av = parseAvatarDataUrl(profile.avatar_url);
+            if (!av.data) return json({ error: 'avatar_not_found' }, 404);
+            return new Response(av.bytes, {
+              status: 200,
+              headers: {
+                'content-type': av.mime,
+                'content-length': String(av.bytes.length),
+                'cache-control': 'public, max-age=300',
+              },
+            });
+          }
+          const social = await env.tspdt_users.prepare(
+            'SELECT (SELECT COUNT(*) FROM follows WHERE follower_id = ?) AS following, ' +
+            '(SELECT COUNT(*) FROM follows WHERE followee_id = ?) AS followers'
+          ).bind(profile.id, profile.id).first();
+          const rows = await watchedRows(env, profile.id);
+          return json({
+            user: {
+              username: profile.username,
+              display_name: profile.display_name || null,
+              bio: profile.bio || null,
+              avatar_ver: profile.avatar_url ? profile.updated_at : 0,
+              following: (social && social.following) || 0,
+              followers: (social && social.followers) || 0,
+            },
+            marks: rows.map(r => r.sid),
+            markTimes: rows.map(r => [r.sid, r.at]),
+            ratings: rows.filter(r => r.rating != null).map(r => [r.sid, r.rating]),
+          });
+        }
+
+        if (path === '/api/me/profile' && request.method === 'POST') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          const body = await readJson(request);
+          if (!body) return json({ error: 'bad_json' }, 400);
+          const rawName = typeof body.display_name === 'string' ? body.display_name.trim() : '';
+          const rawBio = typeof body.bio === 'string' ? body.bio.trim() : '';
+          if ([...rawName].length > DISPLAY_NAME_MAX) return json({ error: '显示名最多 ' + DISPLAY_NAME_MAX + ' 个字符' }, 400);
+          if ([...rawBio].length > BIO_MAX) return json({ error: '简介最多 ' + BIO_MAX + ' 个字符' }, 400);
+          const displayName = rawName || null;
+          const bio = rawBio.replace(/\s+/g, ' ') || null;
+          await env.tspdt_users.prepare('UPDATE users SET display_name = ?, bio = ?, updated_at = ? WHERE id = ?')
+            .bind(displayName, bio, Date.now(), user.id).run();
+          return json({ ok: true, user: { username: user.username, display_name: displayName, bio } });
+        }
+
+        if (path === '/api/me/avatar' && request.method === 'POST') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          const body = await readJson(request);
+          if (!body) return json({ error: 'bad_json' }, 400);
+          if (!Object.prototype.hasOwnProperty.call(body, 'data')) return json({ error: 'bad_json' }, 400);
+          const now = Date.now();
+          if (body.data == null) {
+            await env.tspdt_users.prepare('UPDATE users SET avatar_url = NULL, updated_at = ? WHERE id = ?')
+              .bind(now, user.id).run();
+            return json({ ok: true, has_avatar: false, avatar_ver: 0 });
+          }
+          const av = parseAvatarDataUrl(body.data);
+          if (av.error) return json({ error: av.error }, 400);
+          await env.tspdt_users.prepare('UPDATE users SET avatar_url = ?, updated_at = ? WHERE id = ?')
+            .bind(av.data, now, user.id).run();
+          return json({ ok: true, has_avatar: true, avatar_ver: now });
         }
 
         if (path === '/api/marks' && request.method === 'GET') {
@@ -451,6 +556,14 @@ export default {
       }
     } catch (e) {
       return json({ error: 'server_error' }, 500);
+    }
+
+    /* 公开主页 /u/<username>：交给同一份 index.html，由客户端按路径渲染（不做子路径） */
+    if (request.method === 'GET' && /^\/u(?:\/[^/]+)?\/?$/.test(path)) {
+      const indexUrl = new URL(url.toString());
+      indexUrl.pathname = '/';
+      indexUrl.search = '';
+      return env.ASSETS.fetch(new Request(indexUrl.toString(), request));
     }
 
     return env.ASSETS.fetch(request);

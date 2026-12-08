@@ -3,7 +3,7 @@ title: 'Cross-catalog search'
 type: feature
 ticket: '1'
 created: '2026-12-07'
-status: built
+status: done
 baseline_revision: 'edd45d7d4903d70afaaf3b66dcee4d69cc336546'
 route: full
 route_source: auto

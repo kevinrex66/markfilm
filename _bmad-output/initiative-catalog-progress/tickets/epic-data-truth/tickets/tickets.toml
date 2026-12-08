@@ -3,9 +3,9 @@
 [[entry]]
 id = 1
 type = "story"
-title = "Import and records stay within catalogs"
-description = "把豆瓣导入的匹配范围从 movies 全表改为片单并集；清理片单外的 147 部电影与 11 条不可见记录，之后新增记录只落在片单内。"
-verify = "线上查询 marks 片单外 = 0；导入匹配集合等于片单并集；六片单计数与页面一致；清理脚本可重复执行且幂等。"
+title = "Master library search coverage"
+description = "总条目库是唯一电影源；完整电影即使不被任何片单收录也可被搜索/记录；把有效独立电影纳入主库，按数据质量清理错误/重复/占位条目。"
+verify = "搜索《机器人之梦》《海上钢琴师》可命中并记录；个人空间可见；错误/占位条目不出现在搜索；六片单计数不变；不删除有效记录。"
 covers = ["R1"]
 after = []
 hitl = true

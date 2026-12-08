@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>影卷 · 正典片单</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#f5f5f1">
 <meta name="description" content="Cinefold 影卷：TSPDT 1000、戛纳金棕榈、奥斯卡最佳影片、威尼斯金狮、Sight & Sound、Letterboxd 等片单的观影进度，可筛选、搜索并记录看过，带观影日志。">
 <meta name="robots" content="noindex, nofollow">
@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="影卷">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
 <style>
 
 /* ============================================================
@@ -87,8 +87,6 @@ img{display:block}
 .acct-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
 .acct-prog{font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink3);white-space:nowrap}
 .acct-prog b{color:var(--seal)}
-.acct-rule{width:104px;height:3px;background:var(--line-soft);position:relative;border-radius:1px;overflow:hidden}
-.acct-rule i{position:absolute;inset:0 right:auto;background:var(--seal);border-radius:1px}
 
 /* ---------- 卷宗 tabs ---------- */
 .vol-tabs{
@@ -392,12 +390,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
 .mile.off .mile-stamp{border:1.5px dashed var(--line-strong);outline:0;color:var(--ink3);opacity:.75}
 .mile-cap{font:9px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink3);text-align:center;white-space:nowrap}
 .mile.on .mile-cap{color:var(--seal)}
-.prof-total{display:grid;grid-template-columns:290px 1fr;gap:12px 34px;padding:10px 2px 4px;align-items:start}
-.big-n{display:flex;align-items:baseline;gap:9px;font:700 46px/1 var(--serif);letter-spacing:.01em}
-.big-n span{font:11px/1.4 var(--mono);letter-spacing:.06em;color:var(--ink3);font-weight:400}
-.big-bar{height:10px;background:var(--line-soft);border:1px solid var(--line);border-radius:2px;padding:1px;margin:10px 0 7px}
-.big-bar i{display:block;height:100%;border-radius:1px;background:repeating-linear-gradient(-55deg,var(--seal) 0 2.4px,rgba(90,107,47,.25) 2.4px 4.6px);transition:width .4s cubic-bezier(.2,.7,.3,1)}
-.big-cap{font:10px/1.7 var(--mono);color:var(--ink3);letter-spacing:.04em}
+.prof-total{display:grid;grid-template-columns:1fr;padding:10px 2px 4px;align-items:start}
 .prof-cats{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
 .pcat{display:grid;grid-template-columns:28px minmax(96px,1fr) 76px 66px;align-items:center;gap:8px;padding:6px 8px;border:0;background:none;text-align:left;cursor:pointer;border-radius:2px;min-width:0}
 .pcat:hover{background:var(--well)}
@@ -435,6 +428,46 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
 .acct-name[data-profile]:hover{color:var(--seal)}
 .bar-row.plain{cursor:default}
 .bar-row.plain:hover{background:none}
+/* 公开主页：简介 / 摘要 / 头像 / 最近观看 */
+.prof-id > div{min-width:0}
+.prof-name{overflow-wrap:anywhere}
+.prof-bio{font:12.5px/1.8 var(--sans);color:var(--ink2);margin:6px 0 0;max-width:560px;overflow-wrap:anywhere}
+.prof-bio.ph{font:10.5px/1.7 var(--mono);letter-spacing:.03em;color:var(--ink3)}
+.prof-sum{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font:10px/1.6 var(--mono);letter-spacing:.05em;color:var(--ink3)}
+.prof-sum b{color:var(--seal);font-weight:600}
+.prof-seal{appearance:none;border:0;padding:0;position:relative;overflow:hidden;cursor:default}
+.prof-seal.editable{cursor:pointer}
+.prof-seal.editable:hover{background:var(--seal-deep)}
+.prof-seal:disabled{opacity:1}
+.prof-seal img{width:100%;height:100%;object-fit:cover}
+.prof-seal.has-avatar::after{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:inset 0 0 0 2px var(--card);pointer-events:none}
+.seal-badge{position:absolute;left:0;right:0;bottom:0;background:rgba(20,22,16,.66);color:#fff;
+  font:600 8px/1.6 var(--mono);letter-spacing:.1em;text-align:center;pointer-events:none}
+.prof-recent{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.prof-recent-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+.prof-recent-t{font:600 13px/1.4 var(--serif);letter-spacing:.08em;display:flex;align-items:baseline;gap:9px}
+.prof-recent-t .lat{font:600 8.5px/1 var(--mono);letter-spacing:.24em;color:var(--ink3);text-transform:uppercase}
+.prof-recent-n{font:9.5px/1.5 var(--mono);color:var(--ink3);letter-spacing:.05em}
+.rstrip{display:flex;gap:10px;overflow-x:auto;padding:0 0 4px;scrollbar-width:thin}
+.ritem{flex:0 0 88px;min-width:0;appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.rimg{display:block;aspect-ratio:2/3;background:var(--well);border:1px solid var(--line);border-radius:2px;overflow:hidden;position:relative}
+.rimg img{width:100%;height:100%;object-fit:cover}
+.rimg.noimg::after{content:"暂无海报";position:absolute;inset:0;display:grid;place-items:center;font:8px/1 var(--mono);letter-spacing:.14em;color:var(--ink3)}
+.ritem .rt{display:block;margin-top:4px;font:11px/1.45 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ritem:hover .rt{color:var(--seal)}
+.pcat.static{cursor:default}
+.pcat.static:hover{background:none}
+.pcat.static:hover .n{color:inherit}
+.prof-404 .btn{margin:4px 5px 0}
+/* 编辑资料弹层 */
+.f-field textarea{width:100%;background:transparent;border:1px solid var(--line-strong);border-radius:2px;
+  padding:9px 10px;font:13px/1.75 var(--sans);color:var(--ink);outline:none;resize:vertical;min-height:74px}
+.f-field textarea:focus{border-color:var(--seal)}
+.f-field input[readonly]{color:var(--ink3);border-bottom-style:dashed;cursor:default}
+.f-counter{display:block;text-align:right;font:9.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:5px}
+.avatar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px;padding-bottom:14px;border-bottom:1px dashed var(--line-strong)}
+.avatar-row .flabel{margin:0;flex:1 1 auto}
+.avatar-row .btn{padding:7px 11px}
 
 /* ============================================================
    9. Modal 弹层
@@ -605,7 +638,6 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .wrap{padding-left:18px;padding-right:18px}
   .mast-top{padding:16px 0 12px;align-items:center;flex-wrap:wrap;row-gap:10px}
   .account.is-user{width:100%;justify-content:flex-start}
-  .acct-rule{width:88px}
   .brand-tag{display:none}
   .vol-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .vol-tabs::-webkit-scrollbar{display:none}
@@ -635,6 +667,8 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .prof-band{gap:14px}
   .prof-mile{margin-left:0;order:3;width:100%}
   .prof-actions{order:2;margin-left:auto}
+  .prof-sum{gap:2px 10px}
+  .ritem{flex-basis:74px}
   .prof-total{grid-template-columns:1fr}
   .prof-cats{grid-template-columns:1fr}
   .pcat{grid-template-columns:26px minmax(84px,1fr) 70px 62px;padding:6px 4px}
@@ -674,6 +708,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .rate-film{font-size:14px}
   .comment-toggle{font-size:11px}
   .record-comment textarea{font-size:16px;line-height:1.7;min-height:72px}
+  .f-field textarea{font-size:16px;line-height:1.7}
 }
 </style>
 </head>
@@ -702,11 +737,11 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
         <span class="kicker-sub" id="heroKickerSub">2025 年 1 月版</span>
       </div>
       <div class="hero-line">
-        <h1 class="hero-title" id="heroTitle">TSPDT<em><b>__TOTAL__</b> 部</em></h1>
+        <h1 class="hero-title" id="heroTitle">影卷<em><b>—</b> 部</em></h1>
         <span class="hero-seal" id="heroSeal" aria-hidden="true">正典</span>
       </div>
       <p class="hero-desc" id="heroDesc">TSPDT 1000 Greatest Films（2025 年 1 月版）完整片库。浏览无须登录；看过的影片可记为「看过」，只属于你、跨设备同步。</p>
-      <div class="ledger" id="stats">__STATS__</div>
+      <div class="ledger" id="stats"></div>
     </div>
   </header>
 
@@ -717,7 +752,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
         <button class="sec-collapse" id="explorerToggle" type="button" aria-expanded="true">收起</button>
       </div>
       <div class="explorer-body" id="explorerBody">
-        <div class="notes" id="notes">__INSIGHTS__</div>
+        <div class="notes" id="notes"></div>
         <div class="panels">
           <div class="panel s12">
             <div class="panel-h">
@@ -764,7 +799,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
         <input id="q" type="search" placeholder="检索 片名 / 导演 / 演员 / 类型 / 年份" autocomplete="off" spellcheck="false" aria-label="检索片库">
       </div>
       <div class="seg" id="status-seg" role="group" aria-label="观看状态">
-        <button type="button" data-status="unwatched" class="on">未看<b id="n-unwatched">__TOTAL__</b></button>
+        <button type="button" data-status="unwatched" class="on">未看<b id="n-unwatched">0</b></button>
         <button type="button" data-status="watched">已看<b id="n-watched">0</b></button>
         <button type="button" data-status="all">全部</button>
       </div>
@@ -805,83 +840,88 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   </main>
 
   <main class="wrap profile" id="profileView" hidden>
-    <div class="prof-band">
+    <div class="prof-band" id="profBand">
       <div class="prof-id">
-        <div class="prof-seal serif" id="profSeal">卷</div>
+        <button type="button" class="prof-seal serif" id="profSeal" aria-label="头像" disabled>卷</button>
         <div>
           <div class="prof-kicker">Personal Space · 个人空间</div>
           <h1 class="prof-name" id="profName">—</h1>
           <div class="prof-sub" id="profCert"></div>
+          <p class="prof-bio" id="profBio" hidden></p>
+          <div class="prof-sum" id="profSummary"></div>
         </div>
       </div>
       <div class="prof-mile" id="profMilestones"></div>
       <div class="prof-actions">
-        <button class="btn btn-line" type="button" id="profClear">清空记录</button>
+        <button class="btn btn-line" type="button" id="profEdit" hidden>编辑资料</button>
+        <button class="btn btn-line" type="button" id="profShare">分享</button>
+        <button class="btn btn-line" type="button" id="profClear" hidden>清空记录</button>
         <button class="btn btn-line" type="button" id="profBack">← 返回馆藏</button>
       </div>
     </div>
 
-    <div class="panels" style="margin-top:16px">
-      <div class="panel s12">
-        <div class="panel-h">
-          <h3>总进度 <span class="lat">Overall</span></h3>
-          <span class="ph-note">点击卷宗，查看该卷的看片进度</span>
-        </div>
-        <div class="prof-total">
-          <div>
-            <div class="big-n"><b id="profWatched">0</b><span>/ <span id="profAll">0</span> 部已看</span></div>
-            <div class="big-bar"><i id="profBar" style="width:0"></i></div>
-            <div class="big-cap mono" id="profCap"></div>
+    <div class="prof-recent" id="profRecent" hidden></div>
+
+    <div id="profBody">
+      <div class="panels" style="margin-top:16px">
+        <div class="panel s12">
+          <div class="panel-h">
+            <h3>片单进度 <span class="lat">Lists</span></h3>
+            <span class="ph-note" id="profCatsNote">点击卷宗，查看该卷的看片进度</span>
           </div>
-          <div class="prof-cats" id="profCats"></div>
+          <div class="prof-total">
+            <div class="prof-cats" id="profCats"></div>
+          </div>
         </div>
-      </div>
 
-      <div class="panel s5">
-        <div class="panel-h">
-          <h3>年代 <span class="lat">Decades</span></h3>
-          <span class="ph-note">已看影片的年代落点</span>
+        <div class="panel s5">
+          <div class="panel-h">
+            <h3>年代 <span class="lat">Decades</span></h3>
+            <span class="ph-note">已看影片的年代落点</span>
+          </div>
+          <div class="decades" id="prof-decade"></div>
         </div>
-        <div class="decades" id="prof-decade"></div>
-      </div>
-      <div class="panel s7">
-        <div class="panel-h">
-          <h3>国家 / 地区 <span class="lat">Countries</span></h3>
-          <span class="ph-note">已看影片 Top 8</span>
+        <div class="panel s7">
+          <div class="panel-h">
+            <h3>国家 / 地区 <span class="lat">Countries</span></h3>
+            <span class="ph-note">已看影片 Top 8</span>
+          </div>
+          <div class="bars" id="prof-country"></div>
         </div>
-        <div class="bars" id="prof-country"></div>
-      </div>
 
-      <div class="panel s12">
-        <div class="panel-h">
-          <h3>导演 <span class="lat">Directors</span></h3>
-          <span class="ph-note">已看影片 Top 12 · 你的作者地图</span>
+        <div class="panel s12">
+          <div class="panel-h">
+            <h3>导演 <span class="lat">Directors</span></h3>
+            <span class="ph-note" id="profDirNote">已看影片 Top 12 · 你的作者地图</span>
+          </div>
+          <div class="bars-two" id="prof-director"></div>
         </div>
-        <div class="bars-two" id="prof-director"></div>
-      </div>
 
-      <div class="panel s7">
-        <div class="panel-h">
-          <h3>观影日志 <span class="lat">Viewing Log</span></h3>
-          <span class="ph-note" id="profRecentNote"></span>
+        <div class="panel s7">
+          <div class="panel-h">
+            <h3>观影日志 <span class="lat">Viewing Log</span></h3>
+            <span class="ph-note" id="profRecentNote"></span>
+          </div>
+          <div class="timeline" id="profLog"></div>
         </div>
-        <div class="timeline" id="profLog"></div>
-      </div>
-      <div class="panel s5">
-        <div class="panel-h">
-          <h3>阅览注记 <span class="lat">Marginalia</span></h3>
+        <div class="panel s5">
+          <div class="panel-h">
+            <h3>阅览注记 <span class="lat">Marginalia</span></h3>
+          </div>
+          <div class="notes one" id="profNotes"></div>
         </div>
-        <div class="notes one" id="profNotes"></div>
-      </div>
 
-      <div class="panel s12">
-        <div class="panel-h">
-          <h3>已看片目 <span class="lat">Watched</span></h3>
-          <button class="btn btn-line" type="button" id="profAllBtn" style="padding:6px 11px">查看全部 →</button>
+        <div class="panel s12">
+          <div class="panel-h">
+            <h3>已看片目 <span class="lat">Watched</span></h3>
+            <button class="btn btn-line" type="button" id="profAllBtn" style="padding:6px 11px">查看全部 →</button>
+          </div>
+          <div class="grid prof-grid" id="profGrid"></div>
         </div>
-        <div class="grid prof-grid" id="profGrid"></div>
       </div>
     </div>
+
+    <div class="empty prof-404" id="profNotFound" hidden></div>
   </main>
 
   <footer class="colophon wrap">
@@ -905,6 +945,38 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <div id="modal-body"></div>
   </div>
 </div>
+
+<div class="modal" id="editProfile" aria-hidden="true">
+  <div class="modal-mask" data-edit-close></div>
+  <div class="modal-panel sheet" role="dialog" aria-modal="true" aria-label="编辑资料">
+    <button class="modal-x" type="button" data-edit-close aria-label="关闭">×</button>
+    <div class="sheet-head">
+      <h2>编辑资料</h2>
+      <p>显示名与简介 · 用户名不可更改</p>
+    </div>
+    <div class="sheet-body">
+      <label class="f-field"><span class="flabel">用户名</span>
+        <input id="edit-username" readonly disabled></label>
+      <label class="f-field"><span class="flabel">显示名 · 最多 20 字符</span>
+        <input id="edit-display" maxlength="20" autocomplete="off" placeholder="留空则显示用户名"></label>
+      <label class="f-field"><span class="flabel">简介 · 最多 140 字</span>
+        <textarea id="edit-bio" maxlength="140" placeholder="一句话介绍你自己…"></textarea>
+        <span class="f-counter" id="edit-bio-count">0 / 140</span></label>
+      <div class="avatar-row">
+        <span class="flabel">头像</span>
+        <button class="btn btn-line" type="button" id="edit-avatar-change">更换头像</button>
+        <button class="btn btn-line" type="button" id="edit-avatar-remove">移除头像</button>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-line" type="button" data-edit-close>取消</button>
+        <button class="btn btn-seal sheet-submit" type="button" id="edit-save">保存资料</button>
+      </div>
+      <p class="sheet-err" id="edit-err"></p>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" hidden>
 
 <div class="modal" id="auth" aria-hidden="true">
   <div class="modal-mask" data-auth-close></div>
@@ -1046,7 +1118,7 @@ for (const c of CATALOGS){
   }
 }
 const DIMS = ['genre','decade','year','country','director'];
-const POSTER = 'posters/';
+const POSTER = '/posters/';
 const ROMAN = ['壹','贰','叁','肆','伍','陆'];
 const GROUP_ORDER = ['正典','奖项','观众'];
 const DIM_LABEL = {genre:'类型', decade:'年代', year:'年份', country:'国家', director:'导演'};
@@ -1061,8 +1133,8 @@ const authEl = $('#auth');
 const importEl = $('#import');
 const recordEl = $('#record');
 const confirmEl = $('#confirm');
+const editEl = $('#editProfile');
 const toastEl = $('#toast');
-const NOTES_TSPDT_HTML = $('#notes') ? $('#notes').innerHTML : '';
 
 let activeCat = CATALOGS[0];
 let MOVIES = [];
@@ -1171,7 +1243,7 @@ function renderTabs(){
         const on = c.slug === activeCat.slug;
         return '<button type="button" class="vol-tab' + (on ? ' on' : '') + '" data-cat="' + E(c.slug) +
           '" aria-pressed="' + on + '">' + E(c.title) +
-          '<span class="n">' + (c.count || catalogMovies(c).length) + '</span></button>';
+          '<span class="n">' + catalogMovies(c).length + '</span></button>';
       }).join('') + '</div>';
   }).join('');
 }
@@ -1208,29 +1280,89 @@ function applyCatalogChrome(){
   $('#stats').innerHTML = statBlock();
   renderNotes();
 }
+/* 片名显示：有中文时取首个拉丁词之前的中文段；无中文时完整显示原名 */
+const CJK_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
+function fullTitle(t){
+  t = String(t || '').trim();
+  if (!CJK_RE.test(t)) return t;
+  const cut = t.match(/^([\s\S]*?)(?=\s+[0-9A-Za-z\u00c0-\u024f])/);
+  if (!cut) return t;
+  const cn = cut[1]
+    .replace(/[\s:：·,，.。;；\-–—]+$/, '')
+    .replace(/\s+\d{1,4}$/, '')
+    .trim();
+  return cn || t;
+}
+/* 注记与台账同源：一律对当前片单 MOVIES 运行时生成，检索态不改变其口径 */
 function renderNotes(){
   const el = $('#notes');
-  if (activeCat.slug === 'tspdt-1000' && NOTES_TSPDT_HTML){
-    el.innerHTML = NOTES_TSPDT_HTML;
-    return;
+  const n = MOVIES.length;
+  const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+  /* 与图表同源排序：计数降序，同数取词典序——名词与计数出自同一次排序 */
+  const dimList = key => [...(OVERALL[key] || new Map()).entries()]
+    .filter(kv => kv[1] > 0)
+    .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'zh-Hans-CN'));
+  const items = [];
+
+  const gs = dimList('genre');
+  items.push(['类型格局', gs.length
+    ? '<b>' + E(gs[0][0]) + ' ' + gs[0][1] + ' 部（' + pct(gs[0][1], n) + '%）</b>' +
+      (gs.length > 1 ? '，其次是' + gs.slice(1, 3).map(([g, c]) => E(g) + ' ' + c + ' 部').join('、') : '') +
+      '。全卷共 ' + gs.length + ' 类类型标签。'
+    : '类型数据暂缺。']);
+
+  const decs = (OVERALL.decade ? [...OVERALL.decade.entries()] : [])
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const ys = MOVIES.map(m => m.year).filter(Boolean);
+  items.push(['年代剖面', decs.length && ys.length
+    ? '<b>' + decs[0][0] + 's 最多，' + decs[0][1] + ' 部（' + pct(decs[0][1], n) + '%）</b>；全卷覆盖 ' +
+      Math.min(...ys) + '–' + Math.max(...ys) + ' 年。'
+    : '年代数据暂缺。']);
+
+  const ds = dimList('director');
+  items.push(['导演版图', ds.length
+    ? '<b>' + E(ds[0][0]) + ' ' + ds[0][1] + ' 部</b>' +
+      (ds.length > 1 ? '、' + ds.slice(1, 3).map(([d, c]) => E(d) + ' ' + c + ' 部').join('、') : '') +
+      '。共 ' + ds.length + ' 位导演，其中 ' + ds.filter(kv => kv[1] === 1).length + ' 位只出现一次。'
+    : '导演数据暂缺。']);
+
+  const cs = dimList('country');
+  items.push(['国家/地区', cs.length
+    ? '<b>' + E(cs[0][0]) + ' ' + cs[0][1] + ' 部（' + pct(cs[0][1], n) + '%）</b>' +
+      (cs.length > 1 ? '、' + cs.slice(1, 3).map(([c, v]) => E(c) + ' ' + v + ' 部').join('、') : '') +
+      '，共覆盖 ' + cs.length + ' 个国家/地区。'
+    : '国家/地区数据暂缺。']);
+
+  const best = MOVIES.filter(m => m.rating)
+    .sort((a, b) => b.rating - a.rating || (b.votes || 0) - (a.votes || 0))
+    .slice(0, 3);
+  items.push(['评分最高', best.length
+    ? best.map(m => '《' + E(fullTitle(m.title)) + '》' + m.rating.toFixed(1) + ' 分').join('、') +
+      '——豆瓣评分最高的' + (best.length >= 3 ? '三部' : best.length + ' 部') + '，适合作为入门路线。'
+    : '评分数据暂缺。']);
+
+  /* 第 6 则仅在片单自带排名时出现；阈值按卷长比例（TSPDT：前 100 / 501–1000 名） */
+  const ranked = MOVIES.map(m => ({ m, rank: rankOf(m) }));
+  if (activeCat.ranked && n > 0 && ranked.every(x => x.rank > 0)){
+    const topN = Math.ceil(n * 0.1);
+    const tailFrom = Math.floor(n / 2) + 1;
+    const avgIn = (lo, hi) => {
+      const rs = ranked.filter(x => x.rank >= lo && x.rank <= hi && x.m.rating).map(x => x.m.rating);
+      return rs.length ? (rs.reduce((s, r) => s + r, 0) / rs.length).toFixed(2) : '—';
+    };
+    const topAvg = avgIn(1, topN), tailAvg = avgIn(tailFrom, n);
+    const verdict = Number(topAvg) < Number(tailAvg)
+      ? '名次与口碑并不完全同向，后半程藏着更多合豆瓣口味的高分片。'
+      : '名次与口碑大体同向，但后半程仍藏着不少高分作者电影。';
+    items.push(['榜单结构', (topAvg === '—' || tailAvg === '—')
+      ? '评分数据暂缺。'
+      : '前 ' + topN + ' 名平均 <b>' + topAvg + ' 分</b>，' + tailFrom + '–' + n + ' 名平均 ' + tailAvg +
+        ' 分；' + verdict]);
   }
-  const decCount = new Map();
-  for (const m of MOVIES){ const d = decadeOf(m.year); if (d) decCount.set(d, (decCount.get(d)||0)+1); }
-  const topDec = [...decCount.entries()].sort((a,b)=>b[1]-a[1])[0];
-  const byDir = new Map();
-  for (const m of MOVIES) for (const d of dimValues(m,'director')) byDir.set(d,(byDir.get(d)||0)+1);
-  const topDir = [...byDir.entries()].sort((a,b)=>b[1]-a[1])[0];
-  const ys = MOVIES.map(m=>m.year).filter(Boolean);
-  const best = MOVIES.filter(m=>m.rating).sort((a,b)=>b.rating-a.rating)[0];
-  const rated = MOVIES.filter(m=>m.rating);
-  const avg = rated.length ? (rated.reduce((s,m)=>s+m.rating,0)/rated.length).toFixed(2) : '—';
-  const items = [
-    ['一','年代剖面', topDec && ys.length ? '<b>' + topDec[0] + 's 最多，' + topDec[1] + ' 部</b>；全卷覆盖 ' + Math.min(...ys) + '–' + Math.max(...ys) + ' 年。' : '年代数据暂缺。'],
-    ['二','导演版图', topDir ? '共 ' + byDir.size + ' 位导演；<b>' + E(topDir[0]) + ' 以 ' + topDir[1] + ' 部居首</b>。' : '导演数据暂缺。'],
-    ['三','评分坐标', best ? '《' + E(best.title.split(/\s+[A-Za-z]/)[0]) + '》<b>' + best.rating.toFixed(1) + ' 分</b>居首；全卷平均 ' + avg + ' 分。' : '评分数据暂缺。'],
-  ];
-  el.innerHTML = items.map(([n,t,b]) =>
-    '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
+
+  const NUMS = ['一','二','三','四','五','六'];
+  el.innerHTML = items.map(([t, b], i) =>
+    '<div class="note"><div class="note-h"><span class="note-n serif">' + NUMS[i] + '</span><span class="note-t">' + t + '</span></div>' +
     '<div class="note-b">' + b + '</div></div>').join('');
 }
 
@@ -1413,9 +1545,9 @@ function cardHTML(m, opts){
         (cats.length > 2 ? '<span class="cat-more">+' + (cats.length - 2) + '</span>' : '') +
       '</div>'
     : '';
-  const isW = marks.has(String(m.sid));
+  const isW = (opts.watchedSet || marks).has(String(m.sid));
   const stampHTML = isW ? '<span class="stamp">已看</span>' : '';
-  const tgl = '<button type="button" class="watch-tgl" data-watch="' + E(m.sid) + '" aria-pressed="' + isW +
+  const tgl = opts.readonly ? '' : '<button type="button" class="watch-tgl" data-watch="' + E(m.sid) + '" aria-pressed="' + isW +
     '" title="' + (isW ? '撤销「看过」记录' : '记录《' + E(m.title) + '》看过') + '">' + (isW ? '撤销' : '看过') + '</button>';
   return '<article class="card' + (isW?' watched':'') + '" data-sid="' + E(m.sid) + '" tabindex="0" role="button" aria-label="' + E(m.title) + '">' +
     '<div class="card-no"><span class="no">' + noHTML + '</span><span class="ldr"></span><span class="yr">' + (m.year || '——') + '</span></div>' +
@@ -1587,7 +1719,7 @@ function closeModal(){
   syncBodyLock();
 }
 function syncBodyLock(){
-  const anyOpen = [modalEl, authEl, importEl, recordEl, confirmEl]
+  const anyOpen = [modalEl, authEl, importEl, recordEl, confirmEl, editEl]
     .some(el => el.classList.contains('open'));
   document.body.style.overflow = anyOpen ? 'hidden' : '';
 }
@@ -1597,20 +1729,24 @@ function update(){
   const list = filtered();
   const search = searchOn();
   const watchedInCat = MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0);
-  const watchedAll = search ? ALL_MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0) : watchedInCat;
-  /* 口径分层：结果、状态计数、下拉为检索范围；台账、注记、图表、卷宗 tabs 保持当前片单 */
-  $('#n-unwatched').textContent = (search ? ALL_MOVIES.length : MOVIES.length) - watchedAll;
-  $('#n-watched').textContent = watchedAll;
+  let scopeSize = MOVIES.length, watchedScope = watchedInCat;
+  if (search){
+    const base = ALL_MOVIES.filter(m => pass(m, 'status'));
+    scopeSize = base.length;
+    watchedScope = base.reduce((a,m)=> a + (marks.has(String(m.sid)) ? 1 : 0), 0);
+  }
+  /* 口径分层：结果/状态计数/下拉按检索范围；台账、注记、图表、卷宗 tabs 保持当前片单 */
+  $('#n-unwatched').textContent = scopeSize - watchedScope;
+  $('#n-watched').textContent = watchedScope;
   $('#count').innerHTML = search
-    ? '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> / 全站 ' + ALL_MOVIES.length.toLocaleString('en-US') +
-      ' 部<span class="scope-note">全站检索</span>'
+    ? '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> 部<span class="scope-note">全站检索</span>'
     : '<b>显示 ' + list.length.toLocaleString('en-US') + '</b> / 全卷 ' + MOVIES.length.toLocaleString('en-US') + ' 部';
   $('#grid').innerHTML = list.map(m => cardHTML(m, {search})).join('');
   const emptyEl = $('#empty');
   const emptyText = $('#empty-text');
   emptyEl.hidden = list.length !== 0;
   if (state.status === 'watched' && !me) emptyText.textContent = '登录后可以记录属于你自己的观看进度。';
-  else if (state.status === 'watched' && watchedAll === 0) emptyText.textContent = '还没有任何观看记录。在卡片右下角点「看过」，或用账号旁的「导入记录」从豆瓜导入。';
+  else if (state.status === 'watched' && watchedScope === 0) emptyText.textContent = '还没有任何观看记录。在卡片右下角点「看过」，或用账号旁的「导入记录」从豆瓜导入。';
   else if (list.length === 0 && state.q.trim() && state.status !== 'all'){
     const tokens = queryTokens();
     const alt = scopeMovies().filter(m => pass(m, 'q') && matchScore(m, tokens) > 0).length;
@@ -1693,16 +1829,14 @@ function renderAccount(){
   el.classList.toggle('is-user', !!me);
   if (me){
     const watchedAll = ALL_MOVIES.reduce((a,m)=> a + (marks.has(String(m.sid))?1:0), 0);
-    const pct = ALL_MOVIES.length ? Math.round(watchedAll/ALL_MOVIES.length*100) : 0;
     el.innerHTML = '<div class="acct-card">' +
       '<div class="acct-meta"><span class="acct-name" data-profile title="打开个人空间">' + E(me.username) + '</span>' +
-        '<span class="acct-prog">已看 <b>' + watchedAll + '</b> / ' + ALL_MOVIES.length + '（' + pct + '%）</span>' +
-        '<span class="acct-rule"><i style="width:' + Math.max(2,pct) + '%"></i></span></div>' +
+        '<span class="acct-prog">已看 <b>' + watchedAll + '</b> 部</span></div>' +
       '</div>' +
       '<button type="button" class="btn btn-line" id="btn-space" style="padding:7px 11px">个人空间</button>' +
       '<button type="button" class="btn btn-line" id="btn-import" style="padding:7px 11px">导入记录</button>' +
       '<button type="button" class="btn btn-text" id="btn-logout">退出</button>';
-    $('#btn-space').addEventListener('click', openProfile);
+    $('#btn-space').addEventListener('click', () => openProfile());
     $('#btn-logout').addEventListener('click', logout);
     $('#btn-import').addEventListener('click', openImport);
   } else {
@@ -1983,6 +2117,7 @@ async function submitAuth(e){
       closeAuth();
       renderAccount();
       update();
+      if (profileOn) renderProfile();
       toast(authMode === 'login' ? '已登录：' + me.username : '个人空间已就绪：' + me.username);
       if (pendingSid){ const sid = pendingSid; pendingSid = null; setTimeout(() => toggleWatched(sid), 150); }
     } else {
@@ -2235,13 +2370,38 @@ async function confirmImport(){
   refreshImportConfirm();
 }
 
-/* ---------- 个人空间 ---------- */
+/* ---------- 个人空间 / 公开主页 ---------- */
 let profileOn = false, profAll = false;
+let profData = null;            /* {user, marks:Set, markTimes:Map, ratings:Map}；null = 加载中/未找到 */
+let profSeq = 0;                /* 丢弃过期的载入结果 */
 const MILESTONES = [['第一部',1],['破百',100],['五百',500],['千卷',1000]];
-function watchedMovies(){
-  return ALL_MOVIES.filter(m => marks.has(String(m.sid)))
-    .map(m => ({ m, at: Number(markTimes.get(String(m.sid))) || 0 }))
+function profileIsSelf(){
+  return !!(me && profData && profData.user &&
+    me.username.toLowerCase() === profData.user.username.toLowerCase());
+}
+function profileMarks(){
+  return profileIsSelf() ? marks : (profData ? profData.marks : new Set());
+}
+function profileTimes(){
+  return profileIsSelf() ? markTimes : (profData ? profData.markTimes : new Map());
+}
+function profileRatings(){
+  return profileIsSelf() ? markRatings : (profData ? profData.ratings : new Map());
+}
+function profileEntries(){
+  const mk = profileMarks(), mt = profileTimes();
+  return ALL_MOVIES.filter(m => mk.has(String(m.sid)))
+    .map(m => ({ m, at: Number(mt.get(String(m.sid))) || 0 }))
     .sort((a,b) => b.at - a.at || (a.m.rank||1e9) - (b.m.rank||1e9));
+}
+function avatarURL(user){
+  if (!user || !user.avatar_ver) return '';
+  return '/api/users/' + encodeURIComponent(user.username) + '/avatar?v=' + encodeURIComponent(user.avatar_ver);
+}
+function profileRouteUser(){
+  const m = location.pathname.match(/^\/u\/([^/]+)\/?$/);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
 }
 function renderProfDecade(entries){
   const el = $('#prof-decade');
@@ -2277,33 +2437,94 @@ function renderProfBars(sel, key, entries, topN, twoCols){
     el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
   } else el.innerHTML = rows.join('');
 }
-function renderProfile(){
-  if (!me) return;
-  const entries = watchedMovies();
-  const total = ALL_MOVIES.length, w = entries.length;
-  const pct = total ? w/total*100 : 0;
-  $('#profSeal').textContent = me.username.slice(0,1);
-  $('#profName').textContent = me.username;
-  $('#profCert').textContent = '个人空间 NO.CF-' + (1000 + sidHash(me.username) % 9000) + ' · 观看记录跨设备同步';
-  $('#profMilestones').innerHTML = MILESTONES.map(([name, need]) => {
+function renderProfRecent(entries){
+  const el = $('#profRecent');
+  const recent = entries.slice(0, 8);
+  if (!recent.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="prof-recent-h"><span class="prof-recent-t">最近观看 <span class="lat">Recent</span></span>' +
+    '<span class="prof-recent-n">按观看时间倒序 · ' + recent.length + ' 部</span></div>' +
+    '<div class="rstrip">' + recent.map(({m}) =>
+      '<button type="button" class="ritem" data-prof-sid="' + E(m.sid) + '" title="' + E(m.title) + '">' +
+        '<span class="rimg"><img loading="lazy" src="' + POSTER + E(m.sid) + '.webp" alt=""' +
+          ' onerror="this.closest(\'.rimg\').classList.add(\'noimg\');this.remove()"></span>' +
+        '<span class="rt">' + E(m.title) + '</span>' +
+      '</button>').join('') + '</div>';
+}
+/* 本人与访客同一版面：profileData 决定内容，profileIsSelf() 决定编辑入口 */
+function renderProfile(profileData){
+  if (profileData && profileData.user) profData = profileData;
+  if (!profileOn || !profData || !profData.user) return;
+  const u = profData.user;
+  const self = profileIsSelf();
+  const entries = profileEntries();
+  const w = entries.length;
+  const rated = profileRatings().size;
+  const name = u.display_name || u.username;
+  document.title = name + ' · Cinefold 影卷';
+
+  $('#profBand').hidden = false;
+  $('#profBody').hidden = false;
+  $('#profRecent').hidden = true;
+  const nf = $('#profNotFound');
+  nf.hidden = true;
+  nf.innerHTML = '';
+
+  /* 头像：无则首字方印；本人点击即可更换 */
+  const seal = $('#profSeal');
+  const av = avatarURL(u);
+  seal.innerHTML = (av ? '<img src="' + E(av) + '" alt="' + E(name) + ' 头像">' : E(u.username.slice(0,1).toUpperCase())) +
+    (self ? '<span class="seal-badge">更换</span>' : '');
+  seal.classList.toggle('editable', self);
+  seal.classList.toggle('has-avatar', !!av);
+  seal.disabled = !self;
+  seal.title = self ? '点击更换头像' : '';
+  seal.setAttribute('aria-label', self ? '更换头像' : name + ' 的头像');
+
+  $('#profName').textContent = name;
+  const cert = [];
+  if (u.display_name) cert.push('@' + u.username);
+  cert.push('个人空间 NO.CF-' + (1000 + sidHash(u.username) % 9000));
+  cert.push(self ? '观看记录跨设备同步' : '公开主页');
+  $('#profCert').textContent = cert.join(' · ');
+
+  const bioEl = $('#profBio');
+  if (u.bio){ bioEl.textContent = u.bio; bioEl.hidden = false; bioEl.classList.remove('ph'); }
+  else if (self){ bioEl.textContent = '还没有简介 · 点「编辑资料」写一句'; bioEl.hidden = false; bioEl.classList.add('ph'); }
+  else { bioEl.textContent = ''; bioEl.hidden = true; }
+
+  $('#profSummary').innerHTML = '已看 <b>' + w + '</b> 部 · 评分 <b>' + rated + '</b>' +
+    ' · 友邻 <b>' + (Number(u.following) || 0) + '</b> · 粉丝 <b>' + (Number(u.followers) || 0) + '</b>';
+  $('#profCatsNote').textContent = self ? '点击卷宗，查看该卷的看片进度' : '该用户各卷宗的看片进度';
+  $('#profDirNote').textContent = self ? '已看影片 Top 12 · 你的作者地图' : '已看影片 Top 12';
+
+  $('#profEdit').hidden = !self;
+  $('#profClear').hidden = !self;
+  $('#profShare').hidden = false;
+
+  $('#profMilestones').innerHTML = MILESTONES.map(([name2, need]) => {
     const on = w >= need;
-    return '<div class="mile ' + (on ? 'on' : 'off') + '"><span class="mile-stamp">' + name + '</span>' +
+    return '<div class="mile ' + (on ? 'on' : 'off') + '"><span class="mile-stamp">' + name2 + '</span>' +
       '<span class="mile-cap">' + (on ? need + ' 部' : '还差 ' + Math.max(0, need - w)) + '</span></div>';
   }).join('');
-  $('#profWatched').textContent = w.toLocaleString('en-US');
-  $('#profAll').textContent = total.toLocaleString('en-US');
-  $('#profBar').style.width = (pct ? Math.max(0.8, pct) : 0) + '%';
-  $('#profCap').textContent = '已看 ' + pct.toFixed(1) + '% · 未看 ' + (total - w).toLocaleString('en-US') + ' 部';
+
+  const mk = profileMarks();
   $('#profCats').innerHTML = CATALOGS.map((c,i) => {
     const sids = (c.sids || []).map(String);
-    const done = sids.reduce((a,s) => a + (marks.has(s) ? 1 : 0), 0);
+    const done = sids.reduce((a,s) => a + (mk.has(s) ? 1 : 0), 0);
     const pr = done && sids.length ? done / sids.length * 100 : 0;
-    return '<button type="button" class="pcat" data-prof-cat="' + E(c.slug) + '">' +
-      '<span class="k">卷' + (ROMAN[i] || '') + '</span>' +
+    const inner = '<span class="k">卷' + (ROMAN[i] || '') + '</span>' +
       '<span class="n">' + E(c.title) + '</span>' +
       '<span class="t"><i style="width:' + pr.toFixed(2) + '%' + (done ? ';min-width:5px' : '') + '"></i></span>' +
-      '<span class="c">' + done + ' / ' + sids.length + '</span></button>';
+      '<span class="c">' + done + ' / ' + sids.length + '</span>';
+    /* 访客视角：进度行只展示，不可跳转 */
+    return self
+      ? '<button type="button" class="pcat" data-prof-cat="' + E(c.slug) + '">' + inner + '</button>'
+      : '<div class="pcat static">' + inner + '</div>';
   }).join('');
+
+  renderProfRecent(entries);
   renderProfDecade(entries);
   renderProfBars('#prof-country', 'country', entries, 8);
   renderProfBars('#prof-director', 'director', entries, 12, true);
@@ -2314,7 +2535,7 @@ function renderProfile(){
     ? (entries.length > shown.length ? '最近 ' + shown.length + ' 条 · 共 ' + w + ' 条记录' : '共 ' + w + ' 条记录')
     : '共 0 条记录';
   if (!shown.length){
-    $('#profLog').innerHTML = '<div class="prof-empty">还没有观影记录。去馆藏里，把看过的影片记录下来，这里会按时间排列。</div>';
+    $('#profLog').innerHTML = '<div class="prof-empty">' + (self ? '还没有观影记录。去馆藏里，把看过的影片记录下来，这里会按时间排列。' : '该用户还没有观影记录。') + '</div>';
   } else {
     const groups = [];
     for (const it of shown){
@@ -2331,14 +2552,14 @@ function renderProfile(){
           const dir = m.director ? m.director.split(/\s*\/\s*/)[0] : '';
           const meta = [dir, (m.countries||[])[0], m.year].filter(Boolean).join(' · ');
           const day = it.at ? String(new Date(it.at).getDate()).padStart(2,'0') + ' 日' : '—';
-          const rt = markRatings.get(String(m.sid));
+          const rt = profileRatings().get(String(m.sid));
           return '<button type="button" class="tentry" data-prof-sid="' + E(m.sid) + '">' +
             '<span class="te-rail"><i class="te-dot"></i></span>' +
             '<span class="te-date">' + day + '</span>' +
             '<span class="te-main"><span class="te-title">' + E(m.title) + '</span>' +
               '<span class="te-meta">' + E(meta) + '</span></span>' +
             '<span class="te-side">' + archiveCode(m) +
-              (rt ? '<span class="te-side-rate" title="我的评分">★ ' + rt + '</span>' : '') + '</span></button>';
+              (rt ? '<span class="te-side-rate" title="' + (self ? '我的评分' : '评分') + '">★ ' + rt + '</span>' : '') + '</span></button>';
         }).join('') +
       '</div>').join('');
   }
@@ -2356,36 +2577,313 @@ function renderProfile(){
   for (const {m} of entries) for (const c of (m.countries || [])) byCountry.set(c, (byCountry.get(c)||0)+1);
   const topC = [...byCountry.entries()].sort((a,b) => b[1]-a[1]).slice(0,3);
   if (topC.length) items.push(['三','国别足迹', topC.map(([k,v]) => E(k) + ' ' + v).join(' · ') + '，共 ' + byCountry.size + ' 个国家/地区。']);
-  if (!items.length) items.push(['一','档案空白','开始记录看过的影片，这里会写下你的观影侧写。']);
+  if (!items.length) items.push(['一','档案空白', self ? '开始记录看过的影片，这里会写下你的观影侧写。' : '还没有足够的观影记录。']);
   $('#profNotes').innerHTML = items.map(([n,t,b]) =>
     '<div class="note"><div class="note-h"><span class="note-n serif">' + n + '</span><span class="note-t">' + t + '</span></div>' +
     '<div class="note-b">' + b + '</div></div>').join('');
   /* 已看片目：默认最近 12 张，可展开为全部记录 */
   const cards = profAll ? entries.map(x => x.m) : shown.slice(0, 12).map(x => x.m);
+  const cardOpts = self ? {global: true} : {global: true, watchedSet: profileMarks(), readonly: true};
   $('#profGrid').innerHTML = cards.length
-    ? cards.map(m => cardHTML(m, {global: true})).join('')
-    : '<div class="prof-empty">片目还是空的。去馆藏里记录看过的影片。</div>';
+    ? cards.map(m => cardHTML(m, cardOpts)).join('')
+    : '<div class="prof-empty">' + (self ? '片目还是空的。去馆藏里记录看过的影片。' : '该用户还没有已看片目。') + '</div>';
   const allBtn = $('#profAllBtn');
   allBtn.textContent = profAll ? '收起' : '查看全部 →';
   allBtn.setAttribute('aria-expanded', String(profAll));
 }
-function openProfile(){
-  if (!me){ openAuth('login'); return; }
+
+/* ---------- 主页载入 / 路由 ---------- */
+function renderProfileLoading(username){
+  profData = null;
+  document.title = '正在读取主页 · Cinefold 影卷';
+  $('#profBand').hidden = false;
+  $('#profBody').hidden = true;
+  $('#profRecent').hidden = true;
+  const seal = $('#profSeal');
+  seal.innerHTML = E(String(username).slice(0,1).toUpperCase());
+  seal.classList.remove('editable', 'has-avatar');
+  seal.disabled = true;
+  $('#profName').textContent = username;
+  $('#profCert').textContent = '正在读取主页…';
+  const bio = $('#profBio'); bio.hidden = true; bio.textContent = '';
+  $('#profSummary').innerHTML = '';
+  $('#profMilestones').innerHTML = '';
+  $('#profEdit').hidden = true;
+  $('#profClear').hidden = true;
+  $('#profShare').hidden = true;
+  const nf = $('#profNotFound');
+  nf.hidden = false;
+  nf.innerHTML = '<p class="prof-empty" style="text-align:center">正在读取主页…</p>';
+}
+function renderProfileMissing(username, kind){
+  profData = null;
+  document.title = (kind === 'notfound' ? '未找到该用户' : '主页暂时打不开') + ' · Cinefold 影卷';
+  $('#profBand').hidden = true;
+  $('#profBody').hidden = true;
+  $('#profRecent').hidden = true;
+  const nf = $('#profNotFound');
+  nf.hidden = false;
+  const boxSVG = '<svg width="120" height="86" viewBox="0 0 120 86" fill="none" stroke="var(--ink3)" stroke-width="1.3" aria-hidden="true">' +
+    '<path d="M14 30h92v44a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V30Z"/>' +
+    '<path d="M14 30 22 12h76l8 18" stroke-dasharray="3 3"/>' +
+    '<path d="M32 30v-8h44v8"/>' +
+    '<path d="M26 46h34M26 55h26M26 64h18" stroke="var(--seal)" stroke-width="1.6"/>' +
+    '<circle cx="92" cy="56" r="9" stroke="var(--seal)"/>' +
+    '<path d="M88 56h8M92 52v8" stroke="var(--seal)"/></svg>';
+  nf.innerHTML = kind === 'notfound'
+    ? boxSVG + '<h3>未找到该用户</h3><p>「' + E(username) + '」不存在，或该账号已停用。检查用户名后再试，或返回馆藏继续翻阅。</p>' +
+      '<button class="btn btn-seal" type="button" data-prof-route="/">← 返回馆藏</button>'
+    : '<h3>主页暂时打不开</h3><p>网络或服务异常，请稍后重试。</p>' +
+      '<button class="btn btn-seal" type="button" data-prof-retry="' + E(username) + '">重试</button>' +
+      '<button class="btn btn-line" type="button" data-prof-route="/">← 返回馆藏</button>';
+}
+async function loadProfile(username){
+  const seq = ++profSeq;
+  renderProfileLoading(username);
+  let res;
+  try { res = await api('/api/users/' + encodeURIComponent(username)); }
+  catch (e){ res = { status: 0, data: {} }; }
+  if (!profileOn || seq !== profSeq) return;
+  if (res.status === 200 && res.data && res.data.user){
+    const d = res.data, u = d.user;
+    const data = { user: u, marks: new Set((d.marks || []).map(String)), markTimes: new Map(), ratings: new Map() };
+    for (const pair of (d.markTimes || [])){
+      if (Array.isArray(pair) && pair[0] != null && Number(pair[1])) data.markTimes.set(String(pair[0]), Number(pair[1]));
+    }
+    for (const pair of (d.ratings || [])){
+      if (Array.isArray(pair) && pair[0] != null && Number.isFinite(Number(pair[1]))) data.ratings.set(String(pair[0]), Number(pair[1]));
+    }
+    profData = data;
+    renderProfile();
+    return;
+  }
+  if (res.status === 404){ renderProfileMissing(username, 'notfound'); return; }
+  renderProfileMissing(username, 'error');
+}
+function openProfile(username, opts){
+  opts = opts || {};
+  const asked = (typeof username === 'string' && username) ? username : (me ? me.username : '');
+  if (!asked){ openAuth('login'); return; }
   profileOn = true;
   profAll = false;
+  closeEditProfile();
   document.body.classList.add('profile-on');
   $('#homeView').hidden = true;
   $('#profileView').hidden = false;
-  renderProfile();
+  if (opts.push !== false){
+    const path = '/u/' + encodeURIComponent(asked);
+    if (location.pathname !== path) history.pushState({ profile: asked }, '', path);
+  }
   window.scrollTo({top: 0, behavior: 'instant'});
+  loadProfile(asked);
 }
-function closeProfile(){
+function homePath(){
+  const slug = activeCat ? activeCat.slug : '';
+  return slug && slug !== CATALOGS[0].slug ? '/?catalog=' + encodeURIComponent(slug) : '/';
+}
+function closeProfile(opts){
+  opts = opts || {};
   profileOn = false;
+  profData = null;
+  profSeq++;
+  closeEditProfile();
   document.body.classList.remove('profile-on');
   $('#homeView').hidden = false;
   $('#profileView').hidden = true;
+  document.title = '影卷 · ' + activeCat.title;
+  if (opts.push !== false && /^\/u(\/|$)/.test(location.pathname)){
+    const target = homePath();
+    if ((location.pathname + location.search) !== target) history.pushState(null, '', target);
+  }
   window.scrollTo({top: 0, behavior: 'instant'});
 }
+function syncRoute(){
+  const u = profileRouteUser();
+  if (u !== null) openProfile(u, {push: false});
+  else closeProfile({push: false});
+}
+
+/* ---------- 编辑资料 / 头像 / 分享 ---------- */
+function canEditProfile(){
+  return !!(profileOn && profData && profData.user && profileIsSelf());
+}
+function updateEditBioCount(){
+  $('#edit-bio-count').textContent = [...$('#edit-bio').value].length + ' / 140';
+}
+function openEditProfile(){
+  if (!canEditProfile()) return;
+  const u = profData.user;
+  $('#edit-username').value = u.username;
+  $('#edit-display').value = u.display_name || '';
+  $('#edit-bio').value = u.bio || '';
+  updateEditBioCount();
+  $('#edit-err').textContent = '';
+  $('#edit-avatar-remove').hidden = !u.avatar_ver;
+  const btn = $('#edit-save');
+  btn.disabled = false;
+  btn.textContent = '保存资料';
+  editEl.classList.add('open');
+  editEl.setAttribute('aria-hidden', 'false');
+  syncBodyLock();
+  setTimeout(() => { const el = $('#edit-display'); if (el) el.focus(); }, 60);
+}
+function closeEditProfile(){
+  editEl.classList.remove('open');
+  editEl.setAttribute('aria-hidden', 'true');
+  syncBodyLock();
+}
+/* 会话过期：提示登录并保留输入，重新登录后可继续保存 */
+function profileAuthExpired(){
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map();
+  localStorage.removeItem('tspdt-last-user');
+  update();
+  if (profileOn) renderProfile();
+  openAuth('login');
+  toast('登录已过期，请重新登录');
+}
+async function saveProfile(){
+  if (!canEditProfile()){ toast('请先登录本人账号'); openAuth('login'); return; }
+  const name = $('#edit-display').value.trim();
+  const bio = $('#edit-bio').value.trim();
+  const err = $('#edit-err');
+  if ([...name].length > 20){ err.textContent = '显示名最多 20 个字符'; return; }
+  if ([...bio].length > 140){ err.textContent = '简介最多 140 个字符'; return; }
+  err.textContent = '';
+  const btn = $('#edit-save');
+  btn.disabled = true;
+  btn.textContent = '正在保存…';
+  try {
+    const { status, data } = await api('/api/me/profile', { display_name: name, bio });
+    btn.disabled = false;
+    btn.textContent = '保存资料';
+    if (status === 200 && data.user){
+      profData.user.display_name = data.user.display_name || null;
+      profData.user.bio = data.user.bio || null;
+      closeEditProfile();
+      renderProfile();
+      toast('资料已保存');
+      return;
+    }
+    if (status === 401){ profileAuthExpired(); return; }
+    err.textContent = (data && data.error) || '保存失败，请稍后重试';
+  } catch (e){
+    btn.disabled = false;
+    btn.textContent = '保存资料';
+    err.textContent = '网络错误，请稍后重试';
+  }
+}
+const AVATAR_MAX_BYTES = 100 * 1024;
+function dataUrlBytes(data){
+  const b64 = String(data).split(',')[1] || '';
+  const pad = b64.endsWith('==') ? 2 : (b64.endsWith('=') ? 1 : 0);
+  return Math.floor(b64.length * 3 / 4) - pad;
+}
+function canvasJpeg(img, w, h, q){
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('当前浏览器不支持图片处理');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  return canvas.toDataURL('image/jpeg', q);
+}
+/* 512px 最长边 + JPEG 质量阶梯；仍超限再缩尺寸，直到 ≤100KB */
+function compressAvatar(file){
+  return new Promise((resolve, reject) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type || '')){
+      reject(new Error('仅支持 JPEG / PNG / WebP 图片')); return;
+    }
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      try {
+        const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+        const scale = Math.min(1, 512 / Math.max(sw, sh));
+        const w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+        for (const q of [0.86, 0.8, 0.72, 0.66, 0.6, 0.54]){
+          const data = canvasJpeg(img, w, h, q);
+          if (dataUrlBytes(data) <= AVATAR_MAX_BYTES){ resolve(data); return; }
+        }
+        for (const side of [384, 320, 256]){
+          const s2 = Math.min(1, side / Math.max(w, h));
+          const w2 = Math.max(1, Math.round(w * s2)), h2 = Math.max(1, Math.round(h * s2));
+          for (const q of [0.82, 0.72, 0.62]){
+            const data = canvasJpeg(img, w2, h2, q);
+            if (dataUrlBytes(data) <= AVATAR_MAX_BYTES){ resolve(data); return; }
+          }
+        }
+        reject(new Error('图片压缩后仍超过 100KB，请换一张'));
+      } catch (e){ reject(new Error((e && e.message) || '图片处理失败，请换一张')); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error('图片读取失败，请换一张')); };
+    img.src = objectUrl;
+  });
+}
+async function postAvatar(data){
+  if (!canEditProfile()){ toast('请先登录本人账号'); openAuth('login'); return; }
+  try {
+    const { status, data: res } = await api('/api/me/avatar', { data });
+    if (status === 200){
+      profData.user.avatar_ver = res.has_avatar ? (Number(res.avatar_ver) || 0) : 0;
+      renderProfile();
+      if (editEl.classList.contains('open')) $('#edit-avatar-remove').hidden = !profData.user.avatar_ver;
+      toast(res.has_avatar ? '头像已更新' : '头像已移除');
+      return;
+    }
+    if (status === 401){ profileAuthExpired(); return; }
+    toast((res && res.error) || '头像保存失败，请稍后重试');
+  } catch (e){
+    toast('网络错误，请稍后重试');
+  }
+}
+async function uploadAvatarFile(file){
+  if (!canEditProfile()){ toast('请先登录本人账号'); openAuth('login'); return; }
+  if (offline()) return;
+  let data;
+  try { data = await compressAvatar(file); }
+  catch (e){ toast((e && e.message) || '图片处理失败，请换一张'); return; }
+  await postAvatar(data);
+}
+function legacyCopy(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand && document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e){ return false; }
+}
+async function shareProfile(){
+  const u = profData && profData.user;
+  const username = u ? u.username : (me ? me.username : '');
+  if (!username){ toast('请先打开一个主页'); return; }
+  const url = location.origin + '/u/' + encodeURIComponent(username);
+  const name = u ? (u.display_name || u.username) : username;
+  if (navigator.share){
+    try {
+      await navigator.share({ title: name + ' · Cinefold 影卷', text: '观影档案：' + name, url });
+      return;
+    } catch (e){
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(url);
+      toast('主页链接已复制');
+      return;
+    }
+  } catch (e){}
+  if (legacyCopy(url)){ toast('主页链接已复制'); return; }
+  toast('分享失败：请手动复制地址栏链接');
+}
+window.addEventListener('popstate', syncRoute);
 
 /* ---------- 馆藏构成收起 ---------- */
 let explorerNarrow = null;
@@ -2509,8 +3007,11 @@ confirmEl.addEventListener('click', e => { if (e.target.closest('[data-confirm-c
 
 $('#account').addEventListener('click', e => { if (e.target.closest('[data-profile]')) openProfile(); });
 
+$('#profEdit').addEventListener('click', openEditProfile);
+$('#profShare').addEventListener('click', shareProfile);
+$('#profSeal').addEventListener('click', () => { if (canEditProfile()) $('#avatarFile').click(); });
 $('#profClear').addEventListener('click', openClearConfirm);
-$('#profBack').addEventListener('click', closeProfile);
+$('#profBack').addEventListener('click', () => closeProfile());
 $('#profAllBtn').addEventListener('click', () => {
   profAll = !profAll;
   renderProfile();
@@ -2531,6 +3032,18 @@ $('#profLog').addEventListener('click', e => {
   const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
   if (m) openModal(m, {mode: 'global'});
 });
+$('#profRecent').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-sid]');
+  if (!b) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
+  if (m) openModal(m, {mode: 'global'});
+});
+$('#profNotFound').addEventListener('click', e => {
+  const back = e.target.closest('[data-prof-route]');
+  if (back){ closeProfile(); return; }
+  const retry = e.target.closest('[data-prof-retry]');
+  if (retry) loadProfile(retry.dataset.profRetry);
+});
 $('#profGrid').addEventListener('click', e => {
   const wb = e.target.closest('[data-watch]');
   if (wb){ e.preventDefault(); toggleWatched(wb.dataset.watch); return; }
@@ -2540,8 +3053,19 @@ $('#profGrid').addEventListener('click', e => {
   if (m) openModal(m, {mode: 'global'});
 });
 
+$('#edit-bio').addEventListener('input', updateEditBioCount);
+$('#edit-save').addEventListener('click', saveProfile);
+$('#edit-avatar-change').addEventListener('click', () => $('#avatarFile').click());
+$('#edit-avatar-remove').addEventListener('click', () => { if (offline()) return; postAvatar(null); });
+editEl.addEventListener('click', e => { if (e.target.closest('[data-edit-close]')) closeEditProfile(); });
+$('#avatarFile').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (file) await uploadAvatarFile(file);
+});
+
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ closeAuth(); closeModal(); closeImport(); closeRecord(); closeConfirm(); }
+  if (e.key === 'Escape'){ closeAuth(); closeModal(); closeImport(); closeRecord(); closeConfirm(); closeEditProfile(); }
   if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
     e.preventDefault(); $('#q').focus();
   }
@@ -2565,6 +3089,7 @@ window.addEventListener('resize', () => {
   setCatalog(slug || CATALOGS[0].slug, false);
   syncCollapse();
   renderAccount();
+  syncRoute();
   initAuth();
 })();
 
@@ -2572,7 +3097,7 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
     if (location.protocol === 'https:' || local) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
   });
 }

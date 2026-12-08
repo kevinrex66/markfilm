@@ -44,7 +44,7 @@ def main():
         out.append(
             'INSERT INTO catalogs (slug,title,description,source,source_id,item_count,is_public,created_at,updated_at) VALUES ('
             + ','.join([q(cat['slug']), q(cat['title']), q(cat['desc']), q('douban_lists'),
-                        q(cat['subtitle']), str(cat['count']), '1', str(NOW), str(NOW)]) +
+                        q(cat['subtitle']), str(len(cat['sids'])), '1', str(NOW), str(NOW)]) +
             ') ON CONFLICT(slug) DO UPDATE SET title=excluded.title, description=excluded.description, '
             'source_id=excluded.source_id, item_count=excluded.item_count, updated_at=excluded.updated_at;')
         pairs = [[sid, cat['ranks'][sid]] for sid in cat['sids']]
@@ -64,7 +64,7 @@ def main():
     path = os.path.join(BASE, 'migrate_multi_lists.sql')
     open(path, 'w', encoding='utf-8').write('\n'.join(out))
     print(f'wrote {path}: {len(new_movies)} new movies, {len(catalogs) - 1} catalogs, '
-          f'{sum(c["count"] for c in catalogs[1:])} catalog_items, {os.path.getsize(path)} bytes')
+          f'{sum(len(c["sids"]) for c in catalogs[1:])} catalog_items, {os.path.getsize(path)} bytes')
 
 
 if __name__ == '__main__':
