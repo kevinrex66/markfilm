@@ -68,3 +68,7 @@ Feed 按时间倒序展示我关注的友邻与我自己最近的记录（谁、
 - design — docs/DESIGN.md, §4.8 弹层、§4.9 个人空间
 - prd — docs/PRD.md, §3 Feed、§6.6 FR-SOCIAL-04
 - schema — _src/schema_v3.sql `follows` / `marks`
+
+## Notes
+
+- 复用 story 3 的可见性共享谓词 visibleMarksClause，Feed 查询不得内联可见性条件（用户 2026-12-08）。

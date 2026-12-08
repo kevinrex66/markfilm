@@ -1,4 +1,4 @@
-const VERSION = 'tspdt-watchlist-v23';
+const VERSION = 'tspdt-watchlist-v25';
 const scope = self.registration.scope;
 const abs = p => new URL(p, scope).href;
 const CORE = [abs('./'), abs('index.html'), abs('manifest.webmanifest'),

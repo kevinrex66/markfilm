@@ -146,6 +146,7 @@ CREATE TABLE marks (
   status TEXT NOT NULL DEFAULT 'watched' CHECK (status IN ('wish','watching','watched')),
   rating REAL CHECK (rating IS NULL OR (rating >= 0 AND rating <= 10)),
   comment TEXT,
+  visibility TEXT NOT NULL DEFAULT 'public' CHECK (visibility IN ('public','followers','private')),
   is_favorite INTEGER NOT NULL DEFAULT 0,
   watched_at INTEGER,
   created_at INTEGER NOT NULL,

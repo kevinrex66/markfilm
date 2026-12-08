@@ -56,3 +56,7 @@ risk: medium
 - prd — docs/PRD.md, FR-MARK-05
 - schema — _src/schema_v3.sql `marks.is_favorite`
 - api — _src/_worker.js `POST /api/marks`
+
+## Notes
+
+- 复用 story 3 的可见性共享谓词 visibleMarksClause，最爱片架过滤不得内联可见性条件（用户 2026-12-08）。

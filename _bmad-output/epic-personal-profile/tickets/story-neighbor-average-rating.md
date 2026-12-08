@@ -58,3 +58,7 @@ risk: medium
 - parent — _bmad-output/epic-personal-profile/epic-personal-profile.md, Requirements R7
 - design — docs/DESIGN.md, §4.8 档案详情
 - schema — _src/schema_v3.sql `marks`（rating）/ `follows`
+
+## Notes
+
+- 复用 story 3 的可见性共享谓词 visibleMarksClause，均分统计不得内联可见性条件（用户 2026-12-08）。
