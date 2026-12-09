@@ -82,6 +82,8 @@ context:
 
 - 2026-12-08 评审补丁（编排方，Quick 三发现全部修复）：①撤销记录改由服务端 `DELETE ... RETURNING` 回传档位/评分/短评，「撤销」恢复保持原档（不再降级公开）；②关注/取关成功后改 `loadProfile` 重读资料，仅关注者记录随关系即时出现/消失；③保存时若档位未知且用户未动控件则**不提交** visibility（新增组合不降级）。补丁过程中自验又抓两处：`sendVis` 声明顺序（TDZ）导致保存请求未发出——已修正；未提交档位时错误缓存默认档——改为不缓存强制回读。复验：`node --check`、构建/打包、故事 3 矩阵 23 + 故事 1 回归 26 + 故事 2 回归 25 全过；浏览器复验撤销恢复保私密、快速保存仍私密、重开弹层回读「私密」、关注/取关即时刷新。
 
+- 2026-12-08 已部署：先 `d1 execute --remote --file=_src/migrate_marks_visibility.sql`（列生效、默认 public），再 `pages deploy dist`（cinefold, main, sw v25）；线上冒烟全绿（health、/u/ 深链、资料接口 261 条、404、搜索）。
+
 ## Plan Change Log
 
 ## Review Triage Log

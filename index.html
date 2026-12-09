@@ -377,9 +377,10 @@ img{display:block}
    8.5 个人空间 Profile
    ============================================================ */
 body.profile-on .hero,body.profile-on .vol-tabs{display:none}
+body.feed-on .hero,body.feed-on .vol-tabs{display:none}
 .prof-band{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:30px 0 20px;border-bottom:1px solid var(--line)}
 .prof-id{display:flex;align-items:center;gap:16px;min-width:0}
-.prof-seal{width:58px;height:58px;flex:none;background:var(--seal);color:var(--card);display:grid;place-items:center;border-radius:2px;font:700 30px/1 var(--serif);box-shadow:inset 0 0 0 2px var(--card)}
+.prof-seal{width:78px;height:78px;flex:none;background:var(--seal);color:var(--card);display:grid;place-items:center;border-radius:2px;font:700 38px/1 var(--serif);box-shadow:inset 0 0 0 2px var(--card)}
 .prof-kicker{font:600 9.5px/1.5 var(--mono);letter-spacing:.26em;color:var(--seal);text-transform:uppercase;margin-bottom:3px}
 .prof-name{font:700 clamp(26px,4.2cqw,38px)/1.15 var(--serif);letter-spacing:.05em;margin:0 0 4px}
 .prof-sub{font:10.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--ink3)}
@@ -489,6 +490,44 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
 .avatar-row .btn{padding:7px 11px}
 
 /* ============================================================
+   8.6 友邻动态 Feed
+   ============================================================ */
+.feed-band{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:30px 0 16px;border-bottom:1px solid var(--line)}
+.feed-head{min-width:0}
+.feed-kicker{font:600 9.5px/1.5 var(--mono);letter-spacing:.26em;color:var(--seal);text-transform:uppercase;margin-bottom:4px}
+.feed-title{font:700 clamp(26px,4.2cqw,38px)/1.15 var(--serif);letter-spacing:.05em;margin:0 0 4px}
+.feed-sub{font:10.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--ink3)}
+.feed-actions{display:flex;gap:10px;flex-wrap:wrap}
+.feed-status-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 0 6px}
+.feed-status{margin:0;font:11.5px/1.8 var(--mono);color:var(--ink3);letter-spacing:.04em;text-align:center}
+.feed-list{margin-top:18px;border:1px solid var(--line);border-radius:3px;background:var(--card);overflow:hidden}
+.feed-list:empty{display:none}
+.feed-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;
+  appearance:none;background:none;border:0;border-bottom:1px solid var(--line-soft);
+  padding:11px 14px;text-align:left;cursor:pointer;min-width:0;font:inherit;color:inherit}
+.feed-row:last-child{border-bottom:0}
+.feed-row:hover{background:var(--well)}
+.feed-ava{width:36px;height:36px;border-radius:2px;background:var(--seal);color:var(--card);
+  display:grid;place-items:center;font:700 16px/1 var(--serif);overflow:hidden;user-select:none}
+.feed-ava img{width:100%;height:100%;object-fit:cover}
+.feed-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.feed-who{font:600 12.5px/1.4 var(--serif);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-user{font:400 9.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-left:7px}
+.feed-film{font:12px/1.5 var(--sans);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-yr{font:9.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-left:6px}
+.feed-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  font:9.5px/1.6 var(--mono);letter-spacing:.04em;white-space:nowrap;color:var(--ink3)}
+.feed-rate{color:var(--brass);font-weight:600}
+.feed-date{color:var(--ink3)}
+.feed-foot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 0 46px}
+.feed-end{margin:0;font:10px/1.6 var(--mono);color:var(--ink3);letter-spacing:.06em}
+.feed-empty .btn{margin:4px 5px 0}
+.feed-guest{padding:64px 20px 80px;text-align:center}
+.feed-guest .sheet-seal{margin:0 auto 16px}
+.feed-guest h3{font:700 19px/1.4 var(--serif);letter-spacing:.08em;margin:0 0 8px}
+.feed-guest p{font:12.5px/1.9 var(--sans);color:var(--ink3);margin:0 auto 18px;max-width:400px}
+
+/* ============================================================
    9. Modal 弹层
    ============================================================ */
 .modal{position:fixed;inset:0;z-index:100;display:none}
@@ -526,6 +565,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
 .detail-rate{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
 .detail-rate b{font:700 20px/1 var(--mono);color:var(--brass)}
 .detail-rate span{font:10.5px/1 var(--mono);color:var(--ink3);letter-spacing:.05em}
+.detail-nb{font:10px/1.5 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:2px}
 .fields{margin:16px 0 20px;display:flex;flex-direction:column;gap:9px}
 .field-row{display:flex;align-items:baseline;gap:10px;min-width:0}
 .field-row .k{flex:none;width:44px;font:600 9.5px/1.8 var(--mono);letter-spacing:.18em;color:var(--ink3)}
@@ -584,6 +624,11 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
 .vis-label{font:600 9.5px/1 var(--mono);letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
 .vis-seg button{padding:6px 9px;letter-spacing:.06em}
 .vis-hint{font:9.5px/1.8 var(--mono);color:var(--ink3);letter-spacing:.02em;margin:7px 0 12px}
+/* 记录弹层：喜欢开关（与可见性同组设置行） */
+.fav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:2px}
+.fav-toggle{font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+.fav-toggle:hover{color:var(--seal)}
+.fav-toggle.on{color:var(--seal);font-weight:600}
 .confirm-text{font:12.5px/1.9 var(--sans);color:var(--ink2);margin:0 0 16px}
 .sheet-actions .btn-line{flex:0 0 auto}
 
@@ -669,6 +714,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .vol-group{flex:none}
   .hero{padding:24px 0 18px}
   .hero-seal{display:none}
+  .prof-seal{width:64px;height:64px;font:700 32px/1 var(--serif)}
   .hero-desc{font-size:12.5px;margin-top:10px}
   .ledger{gap:0 18px;row-gap:14px;margin-top:16px;padding-top:12px}
   .stat{padding-right:18px}
@@ -694,6 +740,11 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .prof-actions{order:2;margin-left:auto}
   .prof-sum{gap:2px 10px}
   .ritem{flex-basis:74px}
+  .feed-band{padding:22px 0 12px;gap:12px}
+  .feed-list{margin-top:14px}
+  .feed-row{grid-template-columns:32px minmax(0,1fr) auto;gap:9px;padding:9px 11px}
+  .feed-ava{width:32px;height:32px;font:700 14px/1 var(--serif)}
+  .feed-guest{padding:44px 8px 60px}
   .prof-total{grid-template-columns:1fr}
   .prof-cats{grid-template-columns:1fr}
   .pcat{grid-template-columns:26px minmax(84px,1fr) 70px 62px;padding:6px 4px}
@@ -711,7 +762,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .detail-grid{grid-template-columns:104px minmax(0,1fr);column-gap:14px;row-gap:6px;
     padding:16px 16px 20px;align-items:start}
   .detail-info{display:contents}
-  .detail-mount{grid-column:1;grid-row:1 / span 6;max-width:none;align-self:start}
+  .detail-mount{grid-column:1;grid-row:1 / span 7;max-width:none;align-self:start}
   .detail-mount .stamp{width:28px;font-size:12px;top:6px;right:6px;bottom:auto;
     background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(25,27,21,.22)}
   .detail-kicker{grid-column:2;grid-row:1;font-size:9px;letter-spacing:.16em}
@@ -719,19 +770,21 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
   .detail-sub{grid-column:2;grid-row:3;font-size:10px;line-height:1.6}
   .detail-rate{grid-column:2;grid-row:4;margin:3px 0 0}
   .detail-rate b{font-size:17px}
-  .my-rating{grid-column:2;grid-row:5;margin:3px 0 0;gap:6px}
+  .detail-nb{grid-column:2;grid-row:5;margin:1px 0 0}
+  .my-rating{grid-column:2;grid-row:6;margin:3px 0 0;gap:6px}
   .my-rating .star{font-size:17px}
   .star-cell .star{font-size:34px}
-  .detail-when{grid-column:2;grid-row:6;margin-top:1px}
-  .fields{grid-column:1/-1;grid-row:7;margin:12px 0 14px;gap:7px}
+  .detail-when{grid-column:2;grid-row:7;margin-top:1px}
+  .fields{grid-column:1/-1;grid-row:8;margin:12px 0 14px;gap:7px}
   .field-row .v{max-width:70%}
-  .detail-actions{grid-column:1/-1;grid-row:8;gap:10px}
+  .detail-actions{grid-column:1/-1;grid-row:9;gap:10px}
   .detail-actions .stamp-btn{flex:1;justify-content:center;padding:11px 12px}
-  .detail-note{grid-column:1/-1;grid-row:9;margin-top:9px}
-  .my-comment{grid-column:1/-1;grid-row:10}
+  .detail-note{grid-column:1/-1;grid-row:10;margin-top:9px}
+  .my-comment{grid-column:1/-1;grid-row:11}
   .star-cell .star{font-size:34px}
   .rate-film{font-size:14px}
   .comment-toggle{font-size:11px}
+  .fav-toggle{font-size:11px;padding:9px 2px}
   .vis-seg button{padding:10px 10px}
   .record-comment textarea{font-size:16px;line-height:1.7;min-height:72px}
   .f-field textarea{font-size:16px;line-height:1.7}
@@ -870,7 +923,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
       <div class="prof-id">
         <button type="button" class="prof-seal serif" id="profSeal" aria-label="头像" disabled>卷</button>
         <div>
-          <div class="prof-kicker">Personal Space · 个人空间</div>
+          <div class="prof-kicker">PERSONAL SPACE</div>
           <h1 class="prof-name" id="profName">—</h1>
           <div class="prof-sub" id="profCert"></div>
           <p class="prof-bio" id="profBio" hidden></p>
@@ -890,6 +943,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <div class="prof-recent" id="profRecent" hidden></div>
 
     <div id="profBody">
+      <div class="prof-recent" id="profFaves" hidden></div>
       <div class="panels" style="margin-top:16px">
         <div class="panel s12">
           <div class="panel-h">
@@ -951,6 +1005,54 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <div class="empty prof-404" id="profNotFound" hidden></div>
   </main>
 
+  <main class="wrap feed" id="feedView" hidden>
+    <div class="feed-band">
+      <div class="feed-head">
+        <div class="feed-kicker">Neighbor Feed · 友邻动态</div>
+        <h1 class="feed-title">友邻动态</h1>
+        <div class="feed-sub" id="feedSub">友邻与你自己的最近记录 · 按观看时间倒序</div>
+      </div>
+      <div class="feed-actions">
+        <button class="btn btn-line" type="button" id="feedBack">← 返回馆藏</button>
+      </div>
+    </div>
+
+    <div class="feed-guest" id="feedGuest" hidden>
+      <div class="sheet-seal serif" aria-hidden="true">阅</div>
+      <h3>登录后查看友邻动态</h3>
+      <p>友邻动态汇总你关注的友邻与你自己的最近观看记录；只显示对你可见的记录，游客不读取任何数据。</p>
+      <button class="btn btn-seal" type="button" id="feedLogin">登录 / 注册</button>
+    </div>
+
+    <div id="feedBody" hidden>
+      <div class="feed-status-wrap" id="feedStatusWrap" hidden>
+        <p class="feed-status" id="feedStatus" aria-live="polite">正在读取友邻动态…</p>
+        <button class="btn btn-line" type="button" id="feedRetry" hidden>重试</button>
+      </div>
+      <div class="feed-list" id="feedList"></div>
+
+      <div class="empty feed-empty" id="feedEmpty" hidden>
+        <svg width="120" height="86" viewBox="0 0 120 86" fill="none" stroke="var(--ink3)" stroke-width="1.3">
+          <path d="M14 30h92v44a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V30Z"/>
+          <path d="M14 30 22 12h76l8 18" stroke-dasharray="3 3"/>
+          <path d="M32 30v-8h44v8" />
+          <path d="M26 46h34M26 55h26M26 64h18" stroke="var(--seal)" stroke-width="1.6"/>
+          <circle cx="92" cy="56" r="9" stroke="var(--seal)"/>
+          <path d="M88 56h8M92 52v8" stroke="var(--seal)"/>
+        </svg>
+        <h3>友邻动态还是空的</h3>
+        <p>关注几位同好，他们记录的影片就会出现在这里；你自己记录的影片也会出现。点「去找人」搜索友邻，或回馆藏记录看过的影片。</p>
+        <button class="btn btn-seal" type="button" id="feedGoFind">去找人</button>
+        <button class="btn btn-line" type="button" id="feedGoRecord">去记录</button>
+      </div>
+
+      <div class="feed-foot" id="feedFoot" hidden>
+        <button class="btn btn-line" type="button" id="feedMore">加载更多</button>
+        <p class="feed-end" id="feedEnd" hidden></p>
+      </div>
+    </div>
+  </main>
+
   <footer class="colophon wrap">
     <div class="colo-grid">
       <div class="colo-col">
@@ -979,12 +1081,12 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <button class="modal-x" type="button" data-edit-close aria-label="关闭">×</button>
     <div class="sheet-head">
       <h2>编辑资料</h2>
-      <p>显示名与简介 · 用户名不可更改</p>
+      <p>昵称与简介 · 用户名不可更改</p>
     </div>
     <div class="sheet-body">
       <label class="f-field"><span class="flabel">用户名</span>
         <input id="edit-username" readonly disabled></label>
-      <label class="f-field"><span class="flabel">显示名 · 最多 20 字符</span>
+      <label class="f-field"><span class="flabel">昵称 · 最多 20 字符</span>
         <input id="edit-display" maxlength="20" autocomplete="off" placeholder="留空则显示用户名"></label>
       <label class="f-field"><span class="flabel">简介 · 最多 140 字</span>
         <textarea id="edit-bio" maxlength="140" placeholder="一句话介绍你自己…"></textarea>
@@ -1021,7 +1123,7 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <div class="sheet-body auth-body">
       <form id="auth-form" autocomplete="on">
         <label class="f-field"><span class="flabel">用户名</span>
-          <input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="2–20 位，支持中文"></label>
+          <input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="2–20 位字母/数字/_/-"></label>
         <label class="f-field"><span class="flabel">密码</span>
           <input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="至少 8 位"></label>
         <label class="f-field confirm-row"><span class="flabel">确认密码</span>
@@ -1079,6 +1181,10 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <div class="sheet-body">
       <div class="rate-stars" id="record-stars"></div>
       <p class="rate-hint" id="record-hint">点星打分 · 支持半颗星</p>
+      <div class="fav-row">
+        <span class="vis-label">最爱</span>
+        <button type="button" class="btn-text fav-toggle" id="record-fav" aria-pressed="false">♡ 喜欢</button>
+      </div>
       <button class="btn-text comment-toggle" type="button" id="record-comment-toggle">＋ 写短评</button>
       <div class="record-comment" id="record-comment-box" hidden>
         <textarea id="record-comment" maxlength="1000" placeholder="写一句短评…（可留空）"></textarea>
@@ -1128,12 +1234,12 @@ body.profile-on .hero,body.profile-on .vol-tabs{display:none}
     <button class="modal-x" type="button" data-find-close aria-label="关闭">×</button>
     <div class="sheet-head">
       <h2>找人</h2>
-      <p>按用户名或显示名搜索 · 点击进入对方主页</p>
+      <p>按用户名或昵称搜索 · 点击进入对方主页</p>
     </div>
     <div class="sheet-body">
-      <label class="f-field"><span class="flabel">用户名 / 显示名</span>
-        <input id="find-q" autocomplete="off" spellcheck="false" maxlength="40" placeholder="输入片段，例如 sun 或 影"></label>
-      <p class="find-empty" id="find-hint">输入用户名或显示名的片段，不区分大小写。</p>
+      <label class="f-field"><span class="flabel">用户名 / 昵称</span>
+        <input id="find-q" autocomplete="off" spellcheck="false" maxlength="40" placeholder="输入用户名或昵称的片段"></label>
+      <p class="find-empty" id="find-hint">输入用户名或昵称的片段，不区分大小写。</p>
       <div class="find-list" id="find-list"></div>
     </div>
   </div>
@@ -1222,6 +1328,7 @@ let markTimes = new Map();
 let markRatings = new Map();   /* sid -> 0–10 分（1 星 = 2 分） */
 let markComments = new Map();  /* sid -> 个人短评 | null（按需从服务端取） */
 let markVis = new Map();       /* sid -> 可见性 'public' | 'followers' | 'private'（按需从服务端取） */
+let markFav = new Map();       /* sid -> 是否「喜欢」（按需从服务端取） */
 const VIS_VALUES = ['public', 'followers', 'private'];
 let pendingSid = null;
 
@@ -1693,6 +1800,7 @@ function setStatus(s){
 /* ---------- 档案详情 ---------- */
 let currentModalSid = null;
 let modalMode = 'list';   /* list | search | global：决定详情显示卷内名次还是馆藏码 */
+let nbSeq = 0;            /* 友邻均分请求序列号：切换/重开详情时丢弃过期响应 */
 function starGlyph(width){
   return '<span class="star"><span class="bg">★</span>' +
     (width ? '<span class="fg" style="width:' + width + '">★</span>' : '') + '</span>';
@@ -1725,7 +1833,32 @@ function fillModalComment(sid){
     const c = data.mark && data.mark.comment ? String(data.mark.comment) : null;
     markComments.set(sid, c);
     if (data.mark && VIS_VALUES.includes(data.mark.visibility)) markVis.set(sid, data.mark.visibility);
+    if (data.mark && typeof data.mark.favorite === 'boolean') markFav.set(sid, data.mark.favorite);
     if (currentModalSid === sid && $('#modal-comment')) paint(c);
+  }).catch(() => {});
+}
+/* 友邻均分：登录后按需拉取；未登录不请求，失败/无数据静默隐藏该行 */
+function fillNeighborRating(sid){
+  const findBox = () => {
+    if (currentModalSid !== sid || !modalEl.classList.contains('open')) return null;
+    return $('#detail-nb');
+  };
+  const box = findBox();
+  if (!box) return;
+  box.hidden = true;
+  box.textContent = '';
+  if (!me){ nbSeq++; return; }
+  const seq = ++nbSeq;
+  api('/api/neighbor-rating?sid=' + encodeURIComponent(sid)).then(({ status, data }) => {
+    if (seq !== nbSeq) return;
+    if (!me){ nbSeq++; return; }
+    const target = findBox();
+    if (!target) return;
+    const count = Number(data && data.count);
+    const avg = data && data.avg != null ? Number(data.avg) : NaN;
+    if (status !== 200 || !(count > 0) || !Number.isFinite(avg)) return;
+    target.textContent = '友邻均分 ' + avg.toFixed(1) + '（' + count + ' 人）';
+    target.hidden = false;
   }).catch(() => {});
 }
 function openModal(m, opts){
@@ -1759,6 +1892,7 @@ function openModal(m, opts){
         '<div class="detail-sub">' + [m.year, (m.countries||[]).join(' / ')].filter(Boolean).join(' · ') +
           (m.votes ? ' · ' + m.votes.toLocaleString('en-US') + ' 人评价' : '') + '</div>' +
         (m.rating ? '<div class="detail-rate"><b>★ ' + m.rating.toFixed(1) + '</b><span>豆瓣评分</span></div>' : '') +
+        '<div class="detail-nb" id="detail-nb" hidden></div>' +
         (isW ? '<div class="my-rating"><span class="lbl">我的评分</span>' +
           (myRating
             ? starsHTML(myRating) + '<span class="my-rating-score">' + myRating + ' 分</span>'
@@ -1785,6 +1919,7 @@ function openModal(m, opts){
   modalEl.setAttribute('aria-hidden', 'false');
   syncBodyLock();
   fillModalComment(sid);
+  fillNeighborRating(sid);
 }
 function closeModal(){
   modalEl.classList.remove('open');
@@ -1890,6 +2025,7 @@ function applyServerMarks(data){
   markRatings = new Map();
   markComments = new Map();
   markVis = new Map();
+  markFav = new Map();
   for (const pair of (data.markTimes || [])){
     if (Array.isArray(pair) && pair[0] != null && Number(pair[1])) markTimes.set(String(pair[0]), Number(pair[1]));
   }
@@ -1908,17 +2044,21 @@ function renderAccount(){
         '<span class="acct-prog">已看 <b>' + watchedAll + '</b> 部</span></div>' +
       '</div>' +
       '<button type="button" class="btn btn-line" id="btn-find" style="padding:7px 11px">找人</button>' +
+      '<button type="button" class="btn btn-line" id="btn-feed" style="padding:7px 11px">友邻动态</button>' +
       '<button type="button" class="btn btn-line" id="btn-space" style="padding:7px 11px">个人空间</button>' +
       '<button type="button" class="btn btn-line" id="btn-import" style="padding:7px 11px">导入记录</button>' +
       '<button type="button" class="btn btn-text" id="btn-logout">退出</button>';
     $('#btn-find').addEventListener('click', openFind);
+    $('#btn-feed').addEventListener('click', () => openFeed());
     $('#btn-space').addEventListener('click', () => openProfile());
     $('#btn-logout').addEventListener('click', logout);
     $('#btn-import').addEventListener('click', openImport);
   } else {
     el.innerHTML = '<button type="button" class="btn btn-line" id="btn-find" style="padding:7px 11px">找人</button>' +
+      '<button type="button" class="btn btn-line" id="btn-feed" style="padding:7px 11px">友邻动态</button>' +
       '<button type="button" class="btn btn-seal" id="btn-auth">登录 / 注册</button>';
     $('#btn-find').addEventListener('click', openFind);
+    $('#btn-feed').addEventListener('click', () => openFeed());
     $('#btn-auth').addEventListener('click', () => openAuth('login'));
   }
 }
@@ -1962,19 +2102,22 @@ async function unwatch(sid){
     rating: markRatings.get(sid) != null ? markRatings.get(sid) : null,
     comment: markComments.get(sid) || null,
     visibility: markVis.get(sid) || null,
+    favorite: markFav.has(sid) ? markFav.get(sid) === true : null,
   };
-  marks.delete(sid); markTimes.delete(sid); markRatings.delete(sid); markComments.delete(sid); markVis.delete(sid);
+  marks.delete(sid); markTimes.delete(sid); markRatings.delete(sid); markComments.delete(sid); markVis.delete(sid); markFav.delete(sid);
+  setSelfFavorite(sid, false);
   cacheMarks();
   update();
   if (profileOn) renderProfile();
   if (modalEl.classList.contains('open') && currentModalSid === sid) openModal(m);
   const { status, data } = await api('/api/marks', { sid, watched: false });
   if (status === 200){
-    /* 服务端回传被删行的档位，撤销恢复时保持原档（本地缓存缺失也不降级为公开） */
+    /* 服务端回传被删行的档位/喜欢，撤销恢复时保持原状态（本地缓存缺失也不降级为公开/去掉喜欢） */
     if (data && data.removed){
       if (VIS_VALUES.includes(data.removed.visibility)) prev.visibility = data.removed.visibility;
       if (prev.rating == null && data.removed.rating != null) prev.rating = data.removed.rating;
       if (!prev.comment && data.removed.comment) prev.comment = data.removed.comment;
+      if (typeof data.removed.favorite === 'boolean') prev.favorite = data.removed.favorite;
     }
     toast('已撤销《' + short + '》的记录', () => restoreRecord(sid, prev));
     return;
@@ -1984,6 +2127,7 @@ async function unwatch(sid){
   if (prev.rating != null) markRatings.set(sid, prev.rating);
   if (prev.comment) markComments.set(sid, prev.comment);
   if (prev.visibility) markVis.set(sid, prev.visibility);
+  if (prev.favorite != null){ markFav.set(sid, prev.favorite); setSelfFavorite(sid, prev.favorite); }
   cacheMarks();
   update();
   if (profileOn) renderProfile();
@@ -1991,13 +2135,18 @@ async function unwatch(sid){
   toast('保存失败，请稍后重试');
 }
 async function restoreRecord(sid, prev){
-  const { status } = await api('/api/marks', { sid, watched: true, rating: prev.rating, comment: prev.comment, visibility: prev.visibility || null });
+  const { status } = await api('/api/marks', {
+    sid, watched: true, rating: prev.rating, comment: prev.comment,
+    visibility: prev.visibility || null,
+    favorite: prev.favorite == null ? null : !!prev.favorite,
+  });
   if (status === 200){
     const m = ALL_MOVIES.find(x => String(x.sid) === sid);
     marks.add(sid); markTimes.set(sid, Date.now());
     if (prev.rating != null) markRatings.set(sid, prev.rating);
     if (prev.comment) markComments.set(sid, prev.comment);
     if (prev.visibility) markVis.set(sid, prev.visibility);
+    if (prev.favorite != null){ markFav.set(sid, prev.favorite); setSelfFavorite(sid, prev.favorite); }
     cacheMarks();
     update();
     if (profileOn) renderProfile();
@@ -2010,6 +2159,7 @@ async function restoreRecord(sid, prev){
 }
 
 let recordSid = null, recordStars = 0, recordVis = 'public', recordVisTouched = false, recordVisKnown = false;
+let recordFav = false, recordFavTouched = false, recordFavKnown = false;
 function recordStarsHTML(){
   let out = '';
   for (let i = 1; i <= 5; i++){
@@ -2040,6 +2190,12 @@ function paintRecordVis(){
     b.setAttribute('aria-pressed', String(on));
   });
 }
+function paintRecordFav(){
+  const b = $('#record-fav');
+  b.classList.toggle('on', recordFav);
+  b.setAttribute('aria-pressed', String(recordFav));
+  b.textContent = recordFav ? '♥ 已喜欢' : '♡ 喜欢';
+}
 async function openRecord(sid){
   sid = String(sid);
   const m = ALL_MOVIES.find(x => String(x.sid) === sid);
@@ -2051,6 +2207,9 @@ async function openRecord(sid){
   recordVis = markVis.get(sid) || 'public';
   recordVisTouched = false;
   recordVisKnown = markVis.has(sid);
+  recordFav = markFav.get(sid) === true;
+  recordFavTouched = false;
+  recordFavKnown = markFav.has(sid);
   $('#record-film').textContent = '《' + m.title + '》';
   $('#record-err').textContent = '';
   const btn = $('#record-save');
@@ -2061,10 +2220,11 @@ async function openRecord(sid){
   showCommentBox(!!$('#record-comment').value);
   recordStarsHTML();
   paintRecordVis();
+  paintRecordFav();
   recordEl.classList.add('open');
   recordEl.setAttribute('aria-hidden', 'false');
   syncBodyLock();
-  if (markComments.has(sid) && markVis.has(sid)) return;
+  if (markComments.has(sid) && markVis.has(sid) && markFav.has(sid)) return;
   try {
     const { status, data } = await api('/api/marks?sid=' + encodeURIComponent(sid));
     if (status === 200 && data.mark && recordSid === sid){
@@ -2073,6 +2233,7 @@ async function openRecord(sid){
       const c = data.mark.comment ? String(data.mark.comment) : null;
       markComments.set(sid, c);
       if (VIS_VALUES.includes(data.mark.visibility)){ markVis.set(sid, data.mark.visibility); recordVisKnown = true; }
+      if (typeof data.mark.favorite === 'boolean'){ markFav.set(sid, data.mark.favorite); recordFavKnown = true; }
       if (c && !$('#record-comment').value){
         $('#record-comment').value = c;
         updateCommentCount();
@@ -2081,6 +2242,10 @@ async function openRecord(sid){
       if (!recordVisTouched){
         recordVis = markVis.get(sid) || recordVis;
         paintRecordVis();
+      }
+      if (!recordFavTouched){
+        recordFav = markFav.get(sid) === true;
+        paintRecordFav();
       }
       recordStars = Math.round(markRatings.get(sid) || 0) / 2;
       recordStarsHTML();
@@ -2104,12 +2269,16 @@ async function saveRecord(){
   const was = marks.has(sid);
   /* 档位未知且用户没动过控件时不提交，避免把已有的仅关注者/私密记录改回公开 */
   const sendVis = !was || recordVisTouched || recordVisKnown;
+  /* 喜欢同理：未知且未动过开关时不提交，避免清掉服务端已有的「喜欢」 */
+  const sendFav = recordFavTouched || recordFavKnown;
   const btn = $('#record-save');
   btn.disabled = true;
   btn.textContent = '正在保存…';
   try {
     const body = { sid, watched: true, rating, comment };
+    const favValue = recordFav;
     if (sendVis) body.visibility = visibility;
+    if (sendFav) body.favorite = favValue;
     const { status, data } = await api('/api/marks', body);
     btn.textContent = '保存记录';
     if (status === 200){
@@ -2119,6 +2288,8 @@ async function saveRecord(){
       markComments.set(sid, comment);
       /* 只有真正提交了档位才缓存；未提交时清掉缓存，下次打开会从服务端回读真实档位 */
       if (sendVis) markVis.set(sid, visibility); else markVis.delete(sid);
+      /* 喜欢同上：未提交时不缓存，等下次回读 */
+      if (sendFav){ markFav.set(sid, favValue); setSelfFavorite(sid, favValue); } else markFav.delete(sid);
       cacheMarks();
       update();
       if (profileOn) renderProfile();
@@ -2168,7 +2339,8 @@ async function doClearMarks(){
   try {
     const { status, data } = await api('/api/marks/clear', {});
     if (status === 200){
-      marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map();
+      marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map(); markFav = new Map();
+      if (profData && profData.favorites && profileIsSelf()) profData.favorites.clear();
       cacheMarks();
       update();
       if (profileOn) renderProfile();
@@ -2194,6 +2366,7 @@ function setAuthMode(mode){
   $('#auth-form').classList.toggle('register', mode === 'register');
   const pw = $('#auth-form [name=password]');
   pw.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+  pw.setAttribute('placeholder', mode === 'register' ? '至少 8 位，须含字母和数字' : '输入密码');
   [...document.querySelectorAll('#auth-tabs button')].forEach(b => b.classList.toggle('on', b.dataset.authTab === mode));
   $('#auth-err').textContent = '';
 }
@@ -2217,6 +2390,7 @@ async function submitAuth(e){
   const err = $('#auth-err');
   if (authMode === 'register' && password !== form.confirm.value){ err.textContent = '两次输入的密码不一致'; return; }
   if (password.length < 8){ err.textContent = '密码至少 8 位'; return; }
+  if (authMode === 'register' && !(/[A-Za-z]/.test(password) && /\d/.test(password))){ err.textContent = '密码需同时包含字母和数字'; return; }
   err.textContent = '';
   const btn = $('#auth-submit');
   btn.disabled = true;
@@ -2237,6 +2411,8 @@ async function submitAuth(e){
         if (pu) loadProfile(pu);
         else renderProfile();
       }
+      /* 登录成功且停留在友邻动态：自动加载 Feed */
+      if (feedOn) openFeed({push: false});
       toast(authMode === 'login' ? '已登录：' + me.username : '个人空间已就绪：' + me.username);
       if (pendingSid){ const sid = pendingSid; pendingSid = null; setTimeout(() => toggleWatched(sid), 150); }
     } else {
@@ -2250,22 +2426,30 @@ async function submitAuth(e){
   }
 }
 function sessionExpired(){
-  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map();
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map(); markFav = new Map();
+  nbSeq++;
+  if ($('#detail-nb')) $('#detail-nb').hidden = true;
   localStorage.removeItem('tspdt-last-user');
   renderAccount();
   update();
   closeImport();
   if (profileOn) closeProfile();
+  /* 会话过期但停留在友邻动态：保持页面，只换成登录引导 */
+  if (feedOn) renderFeedGuest();
   openAuth('login');
   toast('登录已过期，请重新登录');
 }
 async function logout(){
   try { await api('/api/logout', {}); } catch (e) {}
-  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map();
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map(); markFav = new Map();
+  nbSeq++;
+  if ($('#detail-nb')) $('#detail-nb').hidden = true;
   localStorage.removeItem('tspdt-last-user');
   if (profileOn) closeProfile();
   renderAccount();
   update();
+  /* 退出后停留在友邻动态：清空已读行，换成登录引导（不保留他人记录） */
+  if (feedOn) renderFeedGuest();
   toast('已退出登录');
 }
 async function initAuth(){
@@ -2278,6 +2462,7 @@ async function initAuth(){
     markRatings = cached.ratings;
     markComments = new Map();
     markVis = new Map();
+    markFav = new Map();
     renderAccount();
     update();
   }
@@ -2296,6 +2481,7 @@ async function initAuth(){
   renderAccount();
   update();
   if (profileOn) renderProfile();
+  if (feedOn) openFeed({push: false});
 }
 
 /* ---------- 导入记录（豆瓜） ---------- */
@@ -2492,8 +2678,14 @@ async function confirmImport(){
 
 /* ---------- 个人空间 / 公开主页 ---------- */
 let profileOn = false, profAll = false;
-let profData = null;            /* {user, marks:Set, markTimes:Map, ratings:Map}；null = 加载中/未找到 */
+let profData = null;            /* {user, marks:Set, markTimes:Map, ratings:Map, favorites:Set}；null = 加载中/未找到 */
 let profSeq = 0;                /* 丢弃过期的载入结果 */
+let feedOn = false;
+let feedRows = [];              /* 已载入的友邻动态行 {username, display_name, avatar_ver, sid, at, rating} */
+let feedNext = null;            /* 下一页游标；null = 已到底 */
+let feedLoaded = false;         /* 首页是否已返回 */
+let feedBusy = false;
+let feedSeq = 0;                /* 离开/重置 feed 时作废在途请求 */
 const MILESTONES = [['第一部',1],['破百',100],['五百',500],['千卷',1000]];
 function profileIsSelf(){
   return !!(me && profData && profData.user &&
@@ -2507,6 +2699,15 @@ function profileTimes(){
 }
 function profileRatings(){
   return profileIsSelf() ? markRatings : (profData ? profData.ratings : new Map());
+}
+/* 最爱集合来自资料接口（可见性已由服务端谓词过滤）；本人视图保存后本地同步 */
+function profileFavorites(){
+  return profData && profData.favorites ? profData.favorites : new Set();
+}
+function setSelfFavorite(sid, on){
+  if (!profileOn || !profData || !profData.favorites || !profileIsSelf()) return;
+  const key = String(sid);
+  if (on) profData.favorites.add(key); else profData.favorites.delete(key);
 }
 function profileEntries(){
   const mk = profileMarks(), mt = profileTimes();
@@ -2557,6 +2758,14 @@ function renderProfBars(sel, key, entries, topN, twoCols){
     el.innerHTML = '<div class="bar-col">' + rows.slice(0,half).join('') + '</div><div class="bar-col">' + rows.slice(half).join('') + '</div>';
   } else el.innerHTML = rows.join('');
 }
+function profStripHTML(items){
+  return '<div class="rstrip">' + items.map(({m}) =>
+    '<button type="button" class="ritem" data-prof-sid="' + E(m.sid) + '" title="' + E(m.title) + '">' +
+      '<span class="rimg"><img loading="lazy" src="' + POSTER + E(m.sid) + '.webp" alt=""' +
+        ' onerror="this.closest(\'.rimg\').classList.add(\'noimg\');this.remove()"></span>' +
+      '<span class="rt">' + E(m.title) + '</span>' +
+    '</button>').join('') + '</div>';
+}
 function renderProfRecent(entries){
   const el = $('#profRecent');
   const recent = entries.slice(0, 8);
@@ -2565,12 +2774,19 @@ function renderProfRecent(entries){
   el.innerHTML =
     '<div class="prof-recent-h"><span class="prof-recent-t">最近观看 <span class="lat">Recent</span></span>' +
     '<span class="prof-recent-n">按观看时间倒序 · ' + recent.length + ' 部</span></div>' +
-    '<div class="rstrip">' + recent.map(({m}) =>
-      '<button type="button" class="ritem" data-prof-sid="' + E(m.sid) + '" title="' + E(m.title) + '">' +
-        '<span class="rimg"><img loading="lazy" src="' + POSTER + E(m.sid) + '.webp" alt=""' +
-          ' onerror="this.closest(\'.rimg\').classList.add(\'noimg\');this.remove()"></span>' +
-        '<span class="rt">' + E(m.title) + '</span>' +
-      '</button>').join('') + '</div>';
+    profStripHTML(recent);
+}
+/* 最爱片架：资料接口的 favorites ∩ 已按观看时间倒序的条目；无喜欢时整块隐藏 */
+function renderProfFaves(entries){
+  const el = $('#profFaves');
+  const favs = profileFavorites();
+  const list = favs.size ? entries.filter(({m}) => favs.has(String(m.sid))) : [];
+  if (!list.length){ el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="prof-recent-h"><span class="prof-recent-t">最爱片架 <span class="lat">Favorites</span></span>' +
+    '<span class="prof-recent-n">按观看时间倒序 · ' + list.length + ' 部</span></div>' +
+    profStripHTML(list);
 }
 /* 本人与访客同一版面：profileData 决定内容，profileIsSelf() 决定编辑入口 */
 function renderProfile(profileData){
@@ -2587,6 +2803,7 @@ function renderProfile(profileData){
   $('#profBand').hidden = false;
   $('#profBody').hidden = false;
   $('#profRecent').hidden = true;
+  $('#profFaves').hidden = true;
   const nf = $('#profNotFound');
   nf.hidden = true;
   nf.innerHTML = '';
@@ -2605,7 +2822,7 @@ function renderProfile(profileData){
   $('#profName').textContent = name;
   const cert = [];
   if (u.display_name) cert.push('@' + u.username);
-  cert.push('个人空间 NO.CF-' + (1000 + sidHash(u.username) % 9000));
+  cert.push('NO.CF-' + (1000 + sidHash(u.username) % 9000));
   cert.push(self ? '观看记录跨设备同步' : '公开主页');
   $('#profCert').textContent = cert.join(' · ');
 
@@ -2656,6 +2873,7 @@ function renderProfile(profileData){
   }).join('');
 
   renderProfRecent(entries);
+  renderProfFaves(entries);
   renderProfDecade(entries);
   renderProfBars('#prof-country', 'country', entries, 8);
   renderProfBars('#prof-director', 'director', entries, 12, true);
@@ -2778,7 +2996,13 @@ async function loadProfile(username){
   if (!profileOn || seq !== profSeq) return;
   if (res.status === 200 && res.data && res.data.user){
     const d = res.data, u = d.user;
-    const data = { user: u, marks: new Set((d.marks || []).map(String)), markTimes: new Map(), ratings: new Map() };
+    const data = {
+      user: u,
+      marks: new Set((d.marks || []).map(String)),
+      markTimes: new Map(),
+      ratings: new Map(),
+      favorites: new Set((d.favorites || []).map(String)),
+    };
     for (const pair of (d.markTimes || [])){
       if (Array.isArray(pair) && pair[0] != null && Number(pair[1])) data.markTimes.set(String(pair[0]), Number(pair[1]));
     }
@@ -2796,6 +3020,7 @@ function openProfile(username, opts){
   opts = opts || {};
   const asked = (typeof username === 'string' && username) ? username : (me ? me.username : '');
   if (!asked){ openAuth('login'); return; }
+  if (feedOn) closeFeed({push: false});
   profileOn = true;
   profAll = false;
   closeEditProfile();
@@ -2836,7 +3061,172 @@ function closeProfile(opts){
 function syncRoute(){
   const u = profileRouteUser();
   if (u !== null) openProfile(u, {push: false});
-  else closeProfile({push: false});
+  else if (feedRouteOn()) openFeed({push: false});
+  else {
+    if (feedOn) closeFeed({push: false});
+    closeProfile({push: false});
+  }
+}
+
+/* ---------- 友邻动态 Feed ---------- */
+function feedRouteOn(){
+  return /^\/feed\/?$/.test(location.pathname);
+}
+function feedRowHTML(r, m){
+  const name = r.display_name || r.username;
+  const av = avatarURL(r);
+  const rate = r.rating != null
+    ? '<span class="feed-rate" title="评分">★ ' + E(String(r.rating)) + '</span>' : '';
+  return '<button type="button" class="feed-row" data-feed-sid="' + E(m.sid) + '" title="查阅《' + E(m.title) + '》档案">' +
+    '<span class="feed-ava">' +
+      (av ? '<img loading="lazy" src="' + E(av) + '" alt="">' : E(String(name).slice(0, 1) || '·')) +
+    '</span>' +
+    '<span class="feed-main">' +
+      '<span class="feed-who">' + E(name) +
+        (r.display_name && r.display_name !== r.username
+          ? '<span class="feed-user">@' + E(r.username) + '</span>' : '') + '</span>' +
+      '<span class="feed-film">' + E(m.title) +
+        '<span class="feed-yr">' + (m.year || '——') + '</span></span>' +
+    '</span>' +
+    '<span class="feed-side">' + rate +
+      '<span class="feed-date">' + fmtYmd(r.at) + '</span></span>' +
+  '</button>';
+}
+function resetFeedState(){
+  feedSeq++;
+  feedRows = [];
+  feedNext = null;
+  feedLoaded = false;
+  feedBusy = false;
+  $('#feedList').innerHTML = '';
+  $('#feedEmpty').hidden = true;
+  $('#feedFoot').hidden = true;
+  const more = $('#feedMore');
+  more.hidden = false;
+  more.disabled = false;
+  more.textContent = '加载更多';
+  $('#feedEnd').hidden = true;
+  $('#feedEnd').textContent = '';
+  $('#feedStatusWrap').hidden = true;
+  $('#feedRetry').hidden = true;
+  $('#feedStatus').textContent = '正在读取友邻动态…';
+  $('#feedGuest').hidden = true;
+  $('#feedBody').hidden = true;
+}
+/* 游客只显示登录引导：不隐藏 feed 视图，也不发起任何 Feed 请求 */
+function renderFeedGuest(){
+  resetFeedState();
+  $('#feedGuest').hidden = false;
+  $('#feedBody').hidden = true;
+}
+function paintFeed(){
+  /* 行数据只含 sid：片名/年份在客户端解析，查不到片时跳过该行（防御） */
+  $('#feedList').innerHTML = feedRows.map(r => {
+    const m = ALL_MOVIES.find(x => String(x.sid) === String(r.sid));
+    return m ? feedRowHTML(r, m) : '';
+  }).join('');
+  const has = feedRows.length > 0;
+  $('#feedEmpty').hidden = !(feedLoaded && !has);
+  const foot = $('#feedFoot');
+  foot.hidden = !feedLoaded || !has;
+  const more = $('#feedMore');
+  const end = $('#feedEnd');
+  more.hidden = !feedNext;
+  more.disabled = false;
+  more.textContent = '加载更多';
+  end.hidden = !!feedNext;
+  end.textContent = feedNext ? '' : '已经到底了 · 共 ' + feedRows.length + ' 条';
+}
+async function loadFeedPage(cursor){
+  if (!me || !feedOn || feedBusy) return;
+  feedBusy = true;
+  const seq = feedSeq;
+  const moreBtn = $('#feedMore');
+  if (cursor){
+    moreBtn.disabled = true;
+    moreBtn.textContent = '正在读取…';
+  } else {
+    $('#feedStatusWrap').hidden = false;
+    $('#feedStatus').textContent = '正在读取友邻动态…';
+    $('#feedRetry').hidden = true;
+  }
+  let res;
+  try {
+    res = await api('/api/feed' + (cursor ? '?cursor=' + encodeURIComponent(cursor) : ''));
+  } catch (e){
+    res = { status: 0, data: {} };
+  }
+  if (!feedOn || seq !== feedSeq) return;
+  feedBusy = false;
+  if (res.status === 401){
+    sessionExpired();
+    if (feedOn) renderFeedGuest();
+    return;
+  }
+  if (res.status !== 200 || !Array.isArray(res.data.items)){
+    const msg = (res.data && res.data.error) || '读取失败，请稍后重试';
+    if (cursor){
+      moreBtn.disabled = false;
+      moreBtn.textContent = '加载更多';
+      toast(msg);
+    } else {
+      $('#feedStatus').textContent = msg;
+      $('#feedStatusWrap').hidden = false;
+      $('#feedRetry').hidden = false;
+    }
+    return;
+  }
+  feedRows = cursor ? feedRows.concat(res.data.items) : res.data.items.slice();
+  feedNext = res.data.next || null;
+  feedLoaded = true;
+  $('#feedStatusWrap').hidden = true;
+  paintFeed();
+}
+function openFeed(opts){
+  opts = opts || {};
+  if (profileOn) closeProfile({push: false});
+  feedOn = true;
+  document.body.classList.add('feed-on');
+  $('#homeView').hidden = true;
+  $('#profileView').hidden = true;
+  $('#feedView').hidden = false;
+  document.title = '友邻动态 · Cinefold 影卷';
+  if (opts.push !== false && location.pathname !== '/feed') history.pushState({ feed: true }, '', '/feed');
+  window.scrollTo({top: 0, behavior: 'instant'});
+  if (!me){
+    /* 本地有登录痕迹时先显示读取态，避免已登录用户直开 /feed 时闪一下登录引导 */
+    if (localStorage.getItem('tspdt-last-user')){
+      resetFeedState();
+      $('#feedBody').hidden = false;
+      $('#feedStatusWrap').hidden = false;
+      return;
+    }
+    renderFeedGuest();
+    return;
+  }
+  resetFeedState();
+  $('#feedGuest').hidden = true;
+  $('#feedBody').hidden = false;
+  loadFeedPage('');
+}
+function closeFeed(opts){
+  opts = opts || {};
+  feedOn = false;
+  resetFeedState();
+  document.body.classList.remove('feed-on');
+  $('#feedView').hidden = true;
+  $('#homeView').hidden = false;
+  document.title = '影卷 · ' + activeCat.title;
+  if (opts.push !== false && feedRouteOn()){
+    const target = homePath();
+    if ((location.pathname + location.search) !== target) history.pushState(null, '', target);
+  }
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+function goRecordFromFeed(){
+  closeFeed();
+  const tb = document.querySelector('.toolbar');
+  if (tb) setTimeout(() => tb.scrollIntoView({block: 'start'}), 60);
 }
 
 /* ---------- 编辑资料 / 头像 / 分享 ---------- */
@@ -2870,7 +3260,7 @@ function closeEditProfile(){
 }
 /* 会话过期：提示登录并保留输入，重新登录后可继续保存 */
 function profileAuthExpired(){
-  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map();
+  me = null; marks = new Set(); markTimes = new Map(); markRatings = new Map(); markComments = new Map(); markVis = new Map(); markFav = new Map();
   localStorage.removeItem('tspdt-last-user');
   if (profData && profData.user) profData.user.viewer_following = null;
   update();
@@ -2883,7 +3273,7 @@ async function saveProfile(){
   const name = $('#edit-display').value.trim();
   const bio = $('#edit-bio').value.trim();
   const err = $('#edit-err');
-  if ([...name].length > 20){ err.textContent = '显示名最多 20 个字符'; return; }
+  if ([...name].length > 20){ err.textContent = '昵称最多 20 个字符'; return; }
   if ([...bio].length > 140){ err.textContent = '简介最多 140 个字符'; return; }
   err.textContent = '';
   const btn = $('#edit-save');
@@ -3071,7 +3461,7 @@ function openFind(){
   $('#find-list').innerHTML = '';
   const hint = $('#find-hint');
   hint.hidden = false;
-  hint.textContent = '输入用户名或显示名的片段，不区分大小写。';
+  hint.textContent = '输入用户名或昵称的片段，不区分大小写。';
   findEl.classList.add('open');
   findEl.setAttribute('aria-hidden', 'false');
   syncBodyLock();
@@ -3091,7 +3481,7 @@ async function findUsers(q){
     findSeq++;
     list.innerHTML = '';
     hint.hidden = false;
-    hint.textContent = '输入用户名或显示名的片段，不区分大小写。';
+    hint.textContent = '输入用户名或昵称的片段，不区分大小写。';
     return;
   }
   const seq = ++findSeq;
@@ -3285,6 +3675,12 @@ $('#record-vis').addEventListener('click', e => {
   $('#record-err').textContent = '';
   paintRecordVis();
 });
+$('#record-fav').addEventListener('click', () => {
+  recordFav = !recordFav;
+  recordFavTouched = true;
+  $('#record-err').textContent = '';
+  paintRecordFav();
+});
 $('#record-comment-toggle').addEventListener('click', () => {
   const box = $('#record-comment-box');
   showCommentBox(box.hidden);
@@ -3353,6 +3749,12 @@ $('#profRecent').addEventListener('click', e => {
   const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
   if (m) openModal(m, {mode: 'global'});
 });
+$('#profFaves').addEventListener('click', e => {
+  const b = e.target.closest('[data-prof-sid]');
+  if (!b) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === b.dataset.profSid);
+  if (m) openModal(m, {mode: 'global'});
+});
 $('#profNotFound').addEventListener('click', e => {
   const back = e.target.closest('[data-prof-route]');
   if (back){ closeProfile(); return; }
@@ -3367,6 +3769,20 @@ $('#profGrid').addEventListener('click', e => {
   const m = ALL_MOVIES.find(x => String(x.sid) === card.dataset.sid);
   if (m) openModal(m, {mode: 'global'});
 });
+
+/* 友邻动态：返回、翻页、重试、行点击进档案、空态入口、登录引导 */
+$('#feedBack').addEventListener('click', () => closeFeed());
+$('#feedMore').addEventListener('click', () => { if (feedNext && !feedBusy) loadFeedPage(feedNext); });
+$('#feedRetry').addEventListener('click', () => loadFeedPage(''));
+$('#feedList').addEventListener('click', e => {
+  const row = e.target.closest('[data-feed-sid]');
+  if (!row) return;
+  const m = ALL_MOVIES.find(x => String(x.sid) === row.dataset.feedSid);
+  if (m) openModal(m, {mode: 'global'});
+});
+$('#feedGoFind').addEventListener('click', openFind);
+$('#feedGoRecord').addEventListener('click', goRecordFromFeed);
+$('#feedLogin').addEventListener('click', () => openAuth('login'));
 
 $('#edit-bio').addEventListener('input', updateEditBioCount);
 $('#edit-save').addEventListener('click', saveProfile);

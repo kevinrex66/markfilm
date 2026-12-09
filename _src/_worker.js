@@ -68,7 +68,8 @@ async function createSession(env, userId, request) {
   return `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${SESSION_MS / 1000}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-const USER_RE = /^[\p{L}\p{N}_-]{2,20}$/u;
+const USER_RE = /^[\p{L}\p{N}_-]{2,20}$/u;   /* 存量用户名（含历史非 ASCII），用于登录与读取 */
+const USER_REG_RE = /^[A-Za-z0-9_-]{2,20}$/;   /* 新注册用户名只允许 ASCII，中文用于昵称 */
 const VERIFIER_RE = /^[A-Za-z0-9+/]{43}=?$/;
 const SID_RE = /^\d{1,12}$/;
 const UID_RE = /^[A-Za-z0-9._-]{1,40}$/;
@@ -76,6 +77,8 @@ const USER_PATH_RE = /^\/api\/users\/([^/]+)(\/avatar)?$/;
 const USER_FOLLOW_RE = /^\/api\/users\/([^/]+)\/follow$/;
 const USER_REL_RE = /^\/api\/users\/([^/]+)\/(following|followers)$/;
 const FOLLOW_LIST_MAX = 200;
+const FEED_PAGE_SIZE = 20;
+const FEED_CURSOR_RE = /^(\d{1,16})_(\d{1,16})$/;
 const USER_SEARCH_MAX = 20;
 const USER_SEARCH_Q_MAX = 40;
 const AVATAR_RE = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
@@ -177,7 +180,8 @@ function visibleMarksClause(viewerId, viewerFollowsOwner) {
 }
 
 async function watchedRows(env, userId, clause) {
-  let sql = 'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating ' +
+  let sql = 'SELECT m.douban_id AS sid, COALESCE(mk.watched_at, mk.created_at) AS at, mk.rating AS rating, ' +
+    'mk.is_favorite AS is_favorite ' +
     'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ?';
   const binds = [userId, 'watched'];
   if (clause && clause.sql){ sql += ' AND ' + clause.sql; binds.push(...clause.binds); }
@@ -236,7 +240,7 @@ export default {
           const username = String(body.username || '').trim();
           const verifier = String(body.verifier || '');
           const iterations = Number(body.iterations || 0);
-          if (!USER_RE.test(username)) return json({ error: '用户名需为 2–20 位字母、数字、下划线、短横线或中文' }, 400);
+          if (!USER_REG_RE.test(username)) return json({ error: '用户名需为 2–20 位英文字母、数字、下划线或短横线；中文可用于昵称' }, 400);
           if (!VERIFIER_RE.test(verifier)) return json({ error: '客户端密码校验值无效' }, 400);
           if (!(iterations >= 100000 && iterations <= 2000000)) return json({ error: 'invalid_iterations' }, 400);
           const lc = username.toLowerCase();
@@ -369,6 +373,8 @@ export default {
             marks: rows.map(r => r.sid),
             markTimes: rows.map(r => [r.sid, r.at]),
             ratings: rows.filter(r => r.rating != null).map(r => [r.sid, r.rating]),
+            /* 最爱：同一批可见记录里 is_favorite=1 的子集，可见性随共享谓词一并生效 */
+            favorites: rows.filter(r => r.is_favorite).map(r => r.sid),
           });
         }
 
@@ -444,7 +450,7 @@ export default {
           if (!body) return json({ error: 'bad_json' }, 400);
           const rawName = typeof body.display_name === 'string' ? body.display_name.trim() : '';
           const rawBio = typeof body.bio === 'string' ? body.bio.trim() : '';
-          if ([...rawName].length > DISPLAY_NAME_MAX) return json({ error: '显示名最多 ' + DISPLAY_NAME_MAX + ' 个字符' }, 400);
+          if ([...rawName].length > DISPLAY_NAME_MAX) return json({ error: '昵称最多 ' + DISPLAY_NAME_MAX + ' 个字符' }, 400);
           if ([...rawBio].length > BIO_MAX) return json({ error: '简介最多 ' + BIO_MAX + ' 个字符' }, 400);
           const displayName = rawName || null;
           const bio = rawBio.replace(/\s+/g, ' ') || null;
@@ -478,11 +484,14 @@ export default {
           const sid = String(url.searchParams.get('sid') || '');
           if (!SID_RE.test(sid)) return json({ error: 'invalid_sid' }, 400);
           const row = await env.tspdt_users.prepare(
-            'SELECT mk.rating, mk.comment, mk.visibility, COALESCE(mk.watched_at, mk.created_at) AS at ' +
+            'SELECT mk.rating, mk.comment, mk.visibility, mk.is_favorite, COALESCE(mk.watched_at, mk.created_at) AS at ' +
             'FROM marks mk JOIN movies m ON m.id = mk.movie_id WHERE mk.user_id = ? AND mk.status = ? AND m.douban_id = ?'
           ).bind(user.id, 'watched', sid).first();
           return json({
-            mark: row ? { watched: true, at: row.at, rating: row.rating, comment: row.comment || null, visibility: row.visibility || 'public' } : null,
+            mark: row ? {
+              watched: true, at: row.at, rating: row.rating, comment: row.comment || null,
+              visibility: row.visibility || 'public', favorite: !!row.is_favorite,
+            } : null,
           });
         }
 
@@ -512,6 +521,13 @@ export default {
             visibility = String(body.visibility);
             if (!MARK_VISIBILITIES.includes(visibility)) return json({ error: 'invalid_visibility' }, 400);
           }
+          /* 喜欢可选：未携带（旧客户端/导入）或 null 均不改变原值；只接受 boolean */
+          const hasFavorite = Object.prototype.hasOwnProperty.call(body, 'favorite');
+          let favorite = null;
+          if (hasFavorite && body.favorite != null) {
+            if (typeof body.favorite !== 'boolean') return json({ error: 'invalid_favorite' }, 400);
+            favorite = body.favorite;
+          }
           if (!SID_RE.test(sid)) return json({ error: 'invalid_sid' }, 400);
           const movie = await env.tspdt_users.prepare('SELECT id FROM movies WHERE douban_id = ?').bind(sid).first();
           if (!movie) return json({ error: 'movie_not_found' }, 404);
@@ -526,25 +542,28 @@ export default {
             if (hasRating){ sets.push('rating = ?'); binds.push(rating); }
             if (hasComment){ sets.push('comment = ?'); binds.push(comment); }
             if (visibility){ sets.push('visibility = ?'); binds.push(visibility); }
+            if (favorite != null){ sets.push('is_favorite = ?'); binds.push(favorite ? 1 : 0); }
             if (sets.length){
               sets.push('updated_at = ?'); binds.push(now, user.id, movie.id);
               await env.tspdt_users.prepare('UPDATE marks SET ' + sets.join(', ') + ' WHERE user_id = ? AND movie_id = ?')
                 .bind(...binds).run();
             }
           } else {
-            /* 撤销时回传被删行的档位/评分/短评，供「撤销」恢复保留隐私档位 */
+            /* 撤销时回传被删行的档位/评分/短评/喜欢，供「撤销」恢复保留原状态 */
             removedRow = await env.tspdt_users.prepare(
-              'DELETE FROM marks WHERE user_id = ? AND movie_id = ? RETURNING visibility, rating, comment, watched_at AS at'
+              'DELETE FROM marks WHERE user_id = ? AND movie_id = ? RETURNING visibility, rating, comment, is_favorite, watched_at AS at'
             ).bind(user.id, movie.id).first();
           }
           const cnt = await env.tspdt_users.prepare("SELECT COUNT(*) AS n FROM marks WHERE user_id = ? AND status = 'watched'")
             .bind(user.id).first();
           return json({
             ok: true, count: (cnt && cnt.n) || 0, rating, comment, visibility: watched ? visibility : null,
+            favorite: watched ? favorite : null,
             removed: removedRow ? {
               visibility: removedRow.visibility || 'public',
               rating: removedRow.rating == null ? null : removedRow.rating,
               comment: removedRow.comment || null,
+              favorite: !!removedRow.is_favorite,
               at: removedRow.at == null ? null : removedRow.at,
             } : null,
           });
@@ -686,14 +705,74 @@ export default {
           });
         }
 
+        if (path === '/api/feed' && request.method === 'GET') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          /* 游标 <at>_<marks.rowid>：非法游标在任何查询前拒绝 */
+          let cursorAt = null, cursorRowid = null;
+          const rawCursor = String(url.searchParams.get('cursor') || '');
+          if (rawCursor) {
+            const cm = FEED_CURSOR_RE.exec(rawCursor);
+            if (!cm) return json({ error: 'invalid_cursor' }, 400);
+            cursorAt = Number(cm[1]);
+            cursorRowid = Number(cm[2]);
+          }
+          /* 作者集合恒为「我 + 我关注的人」，可见性只经共享谓词（followers 分支对每个作者都成立，私密仅本人可见） */
+          const clause = visibleMarksClause(user.id, true);
+          const atExpr = 'COALESCE(mk.watched_at, mk.created_at)';
+          let sql = 'SELECT u.username, u.display_name, u.avatar_url, u.updated_at, ' +
+            'm.douban_id AS sid, ' + atExpr + ' AS at, mk.rowid AS rid, mk.rating AS rating ' +
+            "FROM marks mk JOIN movies m ON m.id = mk.movie_id JOIN users u ON u.id = mk.user_id AND u.status = 'active' " +
+            "WHERE mk.status = 'watched' " +
+            'AND (mk.user_id = ? OR mk.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?)) ' +
+            'AND ' + clause.sql;
+          const binds = [user.id, user.id, ...clause.binds];
+          if (cursorAt != null) {
+            sql += ' AND (' + atExpr + ' < ? OR (' + atExpr + ' = ? AND mk.rowid < ?))';
+            binds.push(cursorAt, cursorAt, cursorRowid);
+          }
+          sql += ' ORDER BY ' + atExpr + ' DESC, mk.rowid DESC LIMIT ' + (FEED_PAGE_SIZE + 1);
+          const rows = (await env.tspdt_users.prepare(sql).bind(...binds).all()).results || [];
+          const page = rows.slice(0, FEED_PAGE_SIZE);
+          const tail = page[page.length - 1];
+          return json({
+            items: page.map(r => ({
+              username: r.username,
+              display_name: r.display_name || null,
+              avatar_ver: r.avatar_url ? r.updated_at : 0,
+              sid: r.sid,
+              at: r.at,
+              rating: r.rating == null ? null : r.rating,
+            })),
+            next: rows.length > FEED_PAGE_SIZE ? String(tail.at) + '_' + String(tail.rid) : null,
+          });
+        }
+
+        if (path === '/api/neighbor-rating' && request.method === 'GET') {
+          const user = await currentUser(request, env);
+          if (!user) return json({ error: 'login_required' }, 401);
+          const sid = String(url.searchParams.get('sid') || '');
+          if (!SID_RE.test(sid)) return json({ error: 'invalid_sid' }, 400);
+          /* 友邻均分：作者恒取「我关注的人」（天然不含自己），可见性只经共享谓词 */
+          const clause = visibleMarksClause(user.id, true);
+          const row = await env.tspdt_users.prepare(
+            'SELECT COUNT(*) AS n, AVG(mk.rating) AS avg FROM marks mk ' +
+            "JOIN movies m ON m.id = mk.movie_id JOIN users u ON u.id = mk.user_id AND u.status = 'active' " +
+            "WHERE m.douban_id = ? AND mk.status = 'watched' AND mk.rating IS NOT NULL " +
+            'AND mk.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?) ' +
+            'AND ' + clause.sql
+          ).bind(sid, user.id, ...clause.binds).first();
+          return json({ count: (row && row.n) || 0, avg: row && row.avg != null ? row.avg : null });
+        }
+
         return json({ error: 'not_found' }, 404);
       }
     } catch (e) {
       return json({ error: 'server_error' }, 500);
     }
 
-    /* 公开主页 /u/<username>：交给同一份 index.html，由客户端按路径渲染（不做子路径） */
-    if (request.method === 'GET' && /^\/u(?:\/[^/]+)?\/?$/.test(path)) {
+    /* 公开主页 /u/<username> 与友邻动态 /feed：交给同一份 index.html，由客户端按路径渲染（不做子路径） */
+    if (request.method === 'GET' && (/^\/u(?:\/[^/]+)?\/?$/.test(path) || /^\/feed\/?$/.test(path))) {
       const indexUrl = new URL(url.toString());
       indexUrl.pathname = '/';
       indexUrl.search = '';

@@ -84,5 +84,6 @@ risk: medium
 - Decision: 2026-12-07 构建顺序 1→2→3→4→5→6：story 4 先打通友邻可见记录的读取与分页，story 5 复用同一口径；story 6 风险最低、复用 story 1/3 版面与过滤，殿后（表序即构建序）。
 - Decision: 2026-12-07 story 命名与编号以 BMad 现行为准：文件名保持 `story-<slug>.md` 不带数字；id 为 epic 内整数且永久不复用；跨 epic 引用用 `<epic id>.<entry id>` 点号形式（如 `1.3`）；不采用 story11 式命名。
 - Decision: 2026-12-08 隐私通路单一可复用：记录可见性判定收敛为一个服务端共享谓词（本人全见 / 公开全见 / 仅关注者=查看者已关注主人）；Feed、友邻均分、最爱片架与后续「广播」类读取一律复用，不得各自内联条件。
+- Decision: 2026-12-08 用户可见文案统一用「昵称」指代 display_name；示例文案不得使用真实用户名。
 - Assumption: 线上 D1 已存在 `follows` 表（PRD FR-SOCIAL-01 标注「表就绪」）；涉及故事开工前只读核实，缺则增量补建。
 - Source conflict: DESIGN.md §4.9 写个人空间「需登录」，与 R1/R3 的访客可浏览主页冲突；按 C5 在交付时修订 DESIGN.md。

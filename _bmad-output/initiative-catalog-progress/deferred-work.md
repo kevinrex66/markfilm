@@ -23,3 +23,7 @@
 - source_plan: _bmad-output/initiative-catalog-progress/tickets/epic-data-truth/tickets/story-master-library-search-coverage-plan.md
   summary: 35 部片单外独立影片的海报 `posters/*.webp` 仍未纳入版本控制，未来仅提交已跟踪文件会漏掉并导致海报 404。
   evidence: `git ls-files posters` 为 1353 条，目录实际 1388 条；部署从工作区打包不受影响，但提交时需纳入这 35 个文件。
+
+- source_plan: `_bmad-output/epic-personal-profile/tickets/story-favorites-shelf-plan.md`
+  summary: epic 收口时统一同步 DESIGN.md 与 PRD（喜欢行与 favorites 字段、昵称术语、用户名 ASCII 规则、密码合成规则、个人空间头部文案与头像尺寸）
+  evidence: 这些为用户 2026-12-08/09 直接裁定的 UI/API 变更，文档同步按 epic C5 约定集中在收口完成；当前代码是唯一事实源。
